@@ -14,10 +14,7 @@ ActorData* chicywind_entrypoint_0()
 
 void func_8080000C_chicywind(Actor* arg0)
 {
-    if (collectable_isCollected(0x21U, 0U) != 0)
-    {
-        actor_mark_delete(arg0);
-    }
+    //RANDOMIZER CHANGE Removed item check
 }
 
 void func_80800044_chicywind(Actor* arg0)
@@ -28,11 +25,7 @@ void func_80800044_chicywind(Actor* arg0)
     {
         _subaddieaudioloop_entrypoint_4(arg0, arg0->position, temp, &D_80800348_chicywind);
     }
-    if (collectable_isCollected(0x21U, 0U) != 0)
-    {
-        actor_mark_delete(arg0);
-        return;
-    }
+    //RANDOMIZER CHANGE Removed item check
     switch (arg0->unk70_10)
     {
     case 1:
