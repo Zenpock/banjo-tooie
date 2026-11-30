@@ -644,9 +644,9 @@ void func_800F5D44(s32 arg0, f32* arg1)
     func_800A33CC(D_80135490.unk0[arg0],arg1);
 }
 
-void func_800F5D70(s32 arg0, f32* arg1)
+void character_get_velocity_vec3f(s32 arg0, f32* arg1)
 {
-    func_8009BB24(D_80135490.unk0[arg0],arg1);
+    baphysics_get_velocity_vec3f(D_80135490.unk0[arg0],arg1);
 }
 
 void func_800F5D9C(s32 arg0, f32* arg1)
@@ -1149,7 +1149,7 @@ s32 func_800F6F00(s32 arg0) {
     if (character_isStable(arg0) == 0) {
         return 0;
     }
-    func_800F5D70(arg0, sp20);
+    character_get_velocity_vec3f(arg0, sp20);
     if (func_800F55FC(arg0) & 0x8000) {
         if (sp20[1] < 0.0f && sp20[1] >= -1.0f) {
             return 1;
@@ -1558,19 +1558,19 @@ void func_800F7ECC(s32 arg0, s32 arg1, f32 arg2) {
 
 
 
-s32 func_800F7F00(s32 arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4, s32 arg5, f32 arg6) {
-    PlayerState* sp1C;
+void func_800F7F00(s32 charIndex, f32* bottom, f32* top, f32 thickness, s32 arg4, s32 arg5, f32 ladderAngle) {
+    PlayerState* player;
 
-    sp1C = D_80135490.unk0[arg0];
-    return func_80098778(sp1C, arg1, arg2, arg3, arg4, arg5, arg6);
+	player = D_80135490.unk0[charIndex];
+    func_80098778(player, bottom, top, thickness, arg4, arg5, ladderAngle);
 }
 
 
-void func_800F7F50(u32 arg0, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5) {
-    PlayerState* sp1C;
+void func_800F7F50(u32 charIndex, f32* bottom, f32* top, f32 thickness, s32 arg4, s32 arg5) {
+    PlayerState* player;
 
-    sp1C = D_80135490.unk0[arg0];
-    func_80098730(sp1C, arg1, arg2, arg3, arg4, arg5);
+	player = D_80135490.unk0[charIndex];
+    func_80098730(player, bottom, top, thickness, arg4, arg5);
 }
 
 void func_800F7F98(u32 arg0, s32 arg1) {

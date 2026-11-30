@@ -85,7 +85,7 @@ void bskazcrouch_entrypoint_1(PlayerState *self) {
     baphysics_set_type(self, 3);
     _batimer_set(self, 0, 0.7f);
     _batimer_set(self, 1, 0.2f);
-    func_8009BB24(self, &unk1);
+    baphysics_get_velocity_vec3f(self, &unk1);
     unk3 = sqrtf((unk0 * unk0) + (unk1 * unk1));
     self->unk16C = unk3;
     if (unk3 > 140.0f) {

@@ -178,7 +178,7 @@ void character_getRotation(s32, f32[3]);
 f32 func_800F5B64(s32, f32[3]);
 f32 func_800F5BF0(s32, f32*);
 void func_800F5D44(s32, f32*);
-void func_800F5D70(s32, f32*);
+void character_get_velocity_vec3f(s32, f32*);
 void func_800F5D9C(s32, f32*);
 s32 func_800F5EF8(s32);
 f32 character_getYaw(u32);

@@ -38,7 +38,7 @@ void func_80800104_bsbanswim(PlayerState* self) {
     if (bs_matchesNextStateType(self, BS_STATETYPE_B_SWIM) == 0) {
         bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
-        func_8009BC34(self);
+        baphysics_reset_terminal_and_grav(self);
         func_800A0CF4(self, 0);
         func_800961AC(self, 1);
         func_80093360(self, 0.0f);

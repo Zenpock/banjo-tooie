@@ -133,7 +133,7 @@ void baswim_entrypoint_11(PlayerState* self)
 f32 func_808003B8_baswim(PlayerState* self)
 {
     f32 sp24[3];
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     return ml_map_f(ml_vec3f_magnitude(sp24), 50.0f, 200.0f, 0.0f, 1.0f);
 }
 void baswim_entrypoint_12(PlayerState* self)

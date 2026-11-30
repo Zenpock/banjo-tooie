@@ -248,7 +248,7 @@ void func_80800824_bsvan(PlayerState* self) {
     anctrl_setDuration(temp_v0, 0.7f);
     anctrl_setPlaybackType(temp_v0, 3);
     anctrl_start(temp_v0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORNE);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
     self->unk15C.word = 0;
 }
@@ -262,7 +262,7 @@ void func_808008D4_bsvan(PlayerState* self) {
     sp30 = baanim_getAnimCtrlPtr(self);
     func_8009D3A8(self, 0);
     func_80800000_bsvan(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     switch (self->unk15C.word)
     {
     case 2:
@@ -324,7 +324,7 @@ void func_80800A5C_bsvan(PlayerState* self)
     anctrl_setStart(temp_v0, 0.15f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORNE);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -349,7 +349,7 @@ void func_80800BDC_bsvan(PlayerState* self) {
     sp30 = baanim_getAnimCtrlPtr(self);
     func_8080032C_bsvan(self);
     func_80800000_bsvan(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f))
     {
         baphysics_reset_gravity(self);
@@ -455,7 +455,7 @@ void func_80800F50_bsvan(PlayerState* self)
 void func_80800F70_bsvan(PlayerState* self) {
     bsvan_entrypoint_1(self);
     baanim_playForDuration_loopSmooth(self, 0xEC, 1.0f);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_WIDETURN);
     baanim_setDurationRange(self, 0.3f, 1.5f);
     func_8008C9F0(self, 30.0f, 900.0f, 1.0f, 0.4f);
     func_8008CA30(self, 1.0f);

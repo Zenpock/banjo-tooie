@@ -183,7 +183,7 @@ void func_80098C48(PlayerState* self)
     _baattach_entrypoint_4(self);
     func_80098898(self);
     func_8009AC6C(self);
-    func_8009B4FC(self);
+    baphysics_init(self);
     func_8009BD50(self);
     bapitch_init(self);
     func_80098538(self);
@@ -349,7 +349,7 @@ void func_800991B0(PlayerState* self)
         bs_stateUpdate(self);
         if ((func_80091E80(self, 2) != 0) && (func_8008E454(self) != 0))
         {
-            func_8009B590(self);
+            baphysics_update(self);
         }
         if (func_8009AD78(self, 6) != 0)
         {

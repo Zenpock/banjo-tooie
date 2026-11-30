@@ -166,7 +166,7 @@ void bsbbilldrill_entrypoint_1(PlayerState* arg0) {
     anctrl_setSubrange(temp_v0, 0.0f, 0.4546f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
-    func_8009FFD8(arg0, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(arg0, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     baphysics_set_gravity(arg0, 0.0f);
     baphysics_set_target_horizontal_velocity(arg0, 0.0f);
     func_800A0CF4(arg0, 1);

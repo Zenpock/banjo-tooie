@@ -354,13 +354,19 @@ typedef struct ba_unknown_BC_s {
 
 typedef struct ba_unknown_C8_s {
     BaPhysicsType currentPhysicsType;
-    f32 unk4[3];
-    f32 unk10[3]; //Velocity
+    f32 targetPos[3];//Pos Copy
+    f32 velocity[3]; //Velocity
     f32 unk1C[3];
-    f32 unk28[3];
-    f32 unk34[3];
-    f32 unk40[3];
-    f32 unk4C[3];
+    f32 cycleVelocity[3]; //Time Scaled Velocity
+	f32 gravity;//34
+	f32 terminalVelocity;//38
+	f32 targetHorizVelocity;//3C
+	f32 targetYaw;//40
+	f32 unk44;
+	f32 unk48;
+	f32 unk4C;
+	f32 unk50;
+	f32 unk54;
     u8 pad58[0x54];
     f32 unkAC[3];
     f32 unkB8[3];
@@ -373,16 +379,16 @@ typedef struct ba_unknown_DC_s {
     f32 unkC;
 } ba_unknown_DC_s;
 typedef struct ba_unknown_E0_s {
-    f32 unk0[3]; //Bottom of the climbing pole
-    f32 unkC[3]; //Top of climbing pole
-    f32 unk18; //Pole Thickness
+    f32 climbBase[3]; //Bottom of the climbing pole
+    f32 climbTop[3]; //Top of climbing pole
+    f32 poleThickness; //Pole Thickness
     f32 unk1C[3]; //Last Pole Coords
-    f32 unk28; //Timer
-    u8 unk2C;//Should we latch to a climb surface
+    f32 climbStaleTimer; //Timer
+    u8 shouldLatch;//Should we latch to a climb surface
     u8 unk2D;
-    u8 unk2E;
+    u8 climbType; //Type of climbing surface 1 for Pole 2 for Ladder
     u8 unk2F;
-    f32 unk30;
+    f32 ladderAngle;//Ladder Angle
 } ba_unknown_E0_s;
 typedef struct PositionInfo {
     f32 current[3];

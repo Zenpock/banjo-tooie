@@ -268,7 +268,7 @@ void func_808008F4_bswasher(PlayerState* self)
     anctrl_setDuration(temp_v0, 0.7f);
     anctrl_setPlaybackType(temp_v0, 3);
     anctrl_start(temp_v0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORNE);
     func_808000BC_bswasher(self);
     self->unk15C.word = 0;
 }
@@ -283,7 +283,7 @@ void func_8080099C_bswasher(PlayerState* self)
     sp30 = baanim_getAnimCtrlPtr(self);
     func_8009D3A8(self, 0);
     func_80800000_bswasher(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     switch (self->unk15C.word)
     {
     case 2:
@@ -339,7 +339,7 @@ void func_80800B08_bswasher(PlayerState* self) {
     anctrl_setStart(temp_v0, 0.15f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORNE);
     func_808000BC_bswasher(self);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -362,7 +362,7 @@ void func_80800C70_bswasher(PlayerState* self) {
     nextState = BS_STATE_0_INVALID;
     sp30 = baanim_getAnimCtrlPtr(self);
     func_80800000_bswasher(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f)) {
         baphysics_reset_gravity(self);
     }
@@ -469,7 +469,7 @@ void func_8080100C_bswasher(PlayerState* self)
 void func_80801034_bswasher(PlayerState* self) {
     func_808001A8_bswasher(self);
     baanim_playForDuration_loopSmooth(self, 0x359, 1.0f);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_WIDETURN);
     baanim_setDurationRange(self, 0.3f, 1.5f);
     func_8008C9F0(self, 30.0f, 900.0f, 0.7f, 0.3f);
     func_8008CA30(self, 1.0f);

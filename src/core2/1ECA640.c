@@ -91,7 +91,8 @@ void func_800F0EF0(s32 arg0, f32* arg1)
     }
 }
 
-f32 func_800F0F9C(f32 val1, f32 val2)
+//Get just the fractional part of a quotient e.g. 0.5 for a 2.5 quotient
+f32 ml_quotient_fractional_f(f32 val1, f32 val2)
 {
     return ml_remainder_f(val1, val2) / val2;
 }

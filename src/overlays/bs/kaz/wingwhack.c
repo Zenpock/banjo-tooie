@@ -109,7 +109,7 @@ void func_808004A8_bskazwingwhack(PlayerState *self) {
 void func_808004DC_bskazwingwhack(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     baanim_playForDuration_onceSmooth(self, ASSET_137_ANIM_BSKAZWINGWHACK_UNKNOWN, 1.5f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_WIDETURN);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
     func_8009BA9C(self, NULL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);

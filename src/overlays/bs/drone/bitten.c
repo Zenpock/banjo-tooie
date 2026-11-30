@@ -25,7 +25,7 @@ void bsdronebitten_entrypoint_1(PlayerState* self) {
 
     _badata_entrypoint_4(self, &sp28, &sp2C);
     baanim_playForDuration_loopSmooth(self, sp28, sp2C);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     baphysics_set_vertical_velocity(self, 900.0f);
     baphysics_set_gravity(self, -1200.0f);
     bastick_pushZone(self);

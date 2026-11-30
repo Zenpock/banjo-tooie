@@ -238,7 +238,7 @@ void bafly_entrypoint_14(PlayerState* self, BanjoStateId arg1, BanjoStateId arg2
 }
 
 void bafly_entrypoint_15(PlayerState* self) {
-    func_8009BC34(self);
+    baphysics_reset_terminal_and_grav(self);
     func_8008E95C(self);
     func_8009BD88(self);
     func_800A4E30(self);

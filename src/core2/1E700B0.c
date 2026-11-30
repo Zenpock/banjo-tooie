@@ -194,7 +194,7 @@ s32 func_80097104(PlayerState* arg0, f32* arg1, f32 arg2) {
     ml_vec3f_assign_value(sp48, 0.0f, 1.0f, 0.0f);
     ml_vec3f_cross_product(sp3C, arg0->unk98->unk0, sp48);
     ml_getScaledVec3f(sp30, sp3C, -1.0f);
-    func_8009BB24(arg0, sp1C);
+    baphysics_get_velocity_vec3f(arg0, sp1C);
     sp1C[1] = 0.0f;
     ml_vec3f_normalizeMagnitude(sp1C);
     sp28 = ml_vec3f_dot_product(sp3C, sp1C);

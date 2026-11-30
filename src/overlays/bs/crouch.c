@@ -61,7 +61,7 @@ void bscrouch_entrypoint_0(PlayerState* self) {
     baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
     _batimer_set(self, 0, 0.7f);
     _batimer_set(self, 1, 0.2f);
-    func_8009BB24(self, sp30);
+    baphysics_get_velocity_vec3f(self, sp30);
     self->unk16C = sqrtf((sp30[0] * sp30[0] + (sp30[2] * sp30[2])));
     if (self->unk16C > 140.0f)
     {

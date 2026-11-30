@@ -496,7 +496,7 @@ void bsbtrot_entrypoint_12(PlayerState* self) {
     func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
     yaw_setUpdateType(self, YAW_TYPE_1_DEFAULT);
     func_8009D2D8(self, 3);
-    baphysics_set_type(self, BA_PHYSICS_6_AIRBORN);
+    baphysics_set_type(self, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -665,7 +665,7 @@ void bsbtrot_entrypoint_24(PlayerState* self) {
     anctrl_setPlaybackType(temp_v0, 3);
     anctrl_start(temp_v0);
     func_80800538_bsbtrot(self);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     baphysics_set_target_yaw(self, yaw_getIdeal(self));
     func_80800438_bsbtrot(self);
     sp2C = yaw_getIdeal(self);
@@ -690,7 +690,7 @@ void bsbtrot_entrypoint_25(PlayerState* self) {
     else {
         func_80800438_bsbtrot(self);
     }
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     switch (self->unk15C.word) {
     case 0:
         if (func_8008DF8C(self, 0x8C) != 0) {
@@ -835,7 +835,7 @@ void bsbtrot_entrypoint_32(PlayerState* self) {
     baphysics_set_horizontal_velocity(self, sp4C, baphysics_get_target_horizontal_velocity(self));
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_3_LOCKED_ROTATION);
     if (_bareact_entrypoint_2(self) == 2) {
-        baphysics_set_type(self, BA_PHYSICS_6_AIRBORN);
+        baphysics_set_type(self, BA_PHYSICS_6_AIRBORNE);
     }
     baphysics_set_vertical_velocity(self, _bareact_entrypoint_3(self));
     baphysics_set_gravity(self, _bareact_entrypoint_5(self));
@@ -913,13 +913,13 @@ void func_80802380_bsbtrot(PlayerState* self, s32 arg1)
         break;
     case 1:
         baanim_playForDuration_onceSmooth(self, 0x298, 1.9f);
-        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
         baphysics_set_target_horizontal_velocity(self, 0.0f);
         baphysics_set_gravity(self, -2700.0f);
         break;
     case 2:
         _bashoes_entrypoint_17(self);
-        baphysics_set_type(self, BA_PHYSICS_6_AIRBORN);
+        baphysics_set_type(self, BA_PHYSICS_6_AIRBORNE);
         baphysics_set_vertical_velocity(self, 2383.0f);
         func_8009DEC0(self, 0x4598, 0.95f, 1.05f, 0x7FFF, 0x7FFF);
         break;
@@ -987,7 +987,7 @@ void func_808025D8_bsbtrot(PlayerState* self, s32 arg1) {
         anctrl_setSubrange(temp_a0, 0.0f, 0.4f);
         anctrl_setPlaybackType(temp_a0, 1);
         anctrl_start(temp_a0);
-        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
         if (bastick_distance(self) != 0.0f) {
             yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
         }
@@ -1038,7 +1038,7 @@ void bsbtrot_entrypoint_46(PlayerState* self) {
     else {
         func_80800438_bsbtrot(self);
     }
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f)) {
         baphysics_reset_gravity(self);
     }

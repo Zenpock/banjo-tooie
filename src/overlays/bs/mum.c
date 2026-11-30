@@ -170,7 +170,7 @@ void func_808005E4_bsmum(PlayerState *self) {
 void func_80800604_bsmum(PlayerState *self) {
     bsmum_entrypoint_2(self);
     baanim_playForDuration_loopSmooth(self, ASSET_BB_ANIM_BSMUM_UNKNOWN, 0.6f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     self->unk15C.word = 0;
 }
 
@@ -184,7 +184,7 @@ void func_8080065C_bsmum(PlayerState *self) {
     } else {
         bsmum_entrypoint_13(self);
     }
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     switch (self->unk15C.word) {
         case 1:
             break;
@@ -249,7 +249,7 @@ void func_808009F8_bsmum(PlayerState *self) {
     } else {
         bsmum_entrypoint_13(self);
     }
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if (((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f)) || (player_canFullJump(self) == 0)) {
         baphysics_reset_gravity(self);
     }
@@ -415,7 +415,7 @@ void func_80800FA4_bsmum(PlayerState *self) {
 void func_80800FE0_bsmum(PlayerState *self) {
     bsmum_entrypoint_2(self);
     baanim_playForDuration_loop(self, 0xBC, 0.35f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     func_80093360(self, 60.0f);
     func_8009DF18(self, 0x5A3, 1.0f, 0x7FFF);
 }

@@ -281,7 +281,7 @@ void func_808007A4_bsbansack(PlayerState* self)
 {
     func_808002D4_bsbansack(self);
     baanim_playForDuration_onceSmooth(self, 0x28A, 1.0f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     baphysics_set_gravity(self, -800.0f);
     baphysics_set_vertical_velocity(self, 300.0f);
 }

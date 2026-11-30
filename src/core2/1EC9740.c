@@ -254,7 +254,7 @@ s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5
     ml_getdiff_vec3f(sp68, arg1, arg2);
     ml_getdiff_vec3f(sp5C, sp68, sp74);
     sp48 = (sp74[0] * sp5C[0]) + (sp74[2] * sp5C[2]);
-    sp44 = (sp5C[0] * sp5C[0]) + (sp5C[2] * sp5C[2]);
+    sp44 = SQ(sp5C[0]) + SQ(sp5C[2]);
     if (sp44 != 0.0f)
     {
         if (-sp48 / sp44 < 0.0f)
@@ -271,7 +271,7 @@ s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5
             ml_vec3f_copy(sp50, sp68);
         }
         temp_f2 = arg3 * arg3;
-        sp40 = (sp50[0] * sp50[0]) + (sp50[2] * sp50[2]);
+        sp40 = SQ(sp50[0]) + SQ(sp50[2]);
         if (temp_f2 < sp40)
         {
             return 0;
@@ -341,7 +341,7 @@ s32 func_800F0BD0(f32* arg0, f32* arg1, f32 arg2, f32 arg3)
 f32 func_800F0C68(s32 arg0, f32* arg1, f32 arg2, f32 arg3)
 {
     ml_vec3f_normalizeMagnitude(arg1);
-    return arg2 / sqrtf((arg2 * arg2) + (arg3 * arg3));
+    return arg2 / sqrtf(SQ(arg2) + SQ(arg3));
 }
 
 s32 func_800F0CB4(f32* arg0, f32* arg1, f32* arg2, f32* arg3)

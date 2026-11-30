@@ -120,7 +120,7 @@ void func_80800508_bskaztorpedo(PlayerState *self) {
         func_800A0DC4(self, 0);
         func_8008C984(self, 3);
         func_800961AC(self, 1);
-        func_8009BC34(self);
+        baphysics_reset_terminal_and_grav(self);
         bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
         bapitch_resetAngularVelocity(self);

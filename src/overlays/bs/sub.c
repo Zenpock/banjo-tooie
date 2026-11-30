@@ -148,7 +148,7 @@ void func_808008D8_bssub(PlayerState* self) {
     if (bs_matchesNextStateType(self, BS_STATETYPE_F_SUB) == 0) {
         func_800947EC(self, 1, 0);
         func_800961AC(self, 1);
-        func_8009BC34(self);
+        baphysics_reset_terminal_and_grav(self);
         bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
         bapitch_resetAngularVelocity(self);

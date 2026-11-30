@@ -207,7 +207,7 @@ void func_8080056C_bsfirstp(PlayerState* arg0)
 
 	temp_s0 = arg0->firstp;
 	sp3C = func_800D9004();
-	func_8009B4D0(arg0, sp40);
+	baphysics_get_cycleVelocity_vec3f(arg0, sp40);
 	ml_vec3f_subtract(sp40, temp_s0->unk2C);
 	func_808004F8_bsfirstp(arg0);
 	ml_vec3f_add(sp40, temp_s0->unk2C);
@@ -742,7 +742,7 @@ void func_80805F48_bsfirstp(PlayerState* self)
 
 void func_80805F68_bsfirstp(PlayerState* self)
 {
-    func_8009B4FC(self);
+    baphysics_init(self);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/bs/firstp/bsfirstp_entrypoint_27.s")

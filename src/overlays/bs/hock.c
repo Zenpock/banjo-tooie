@@ -17,7 +17,7 @@ void bsbshock_entrypoint_0(PlayerState* self) {
     anctrl_setSubrange(sp34, 0.0f, 0.1061f);
     anctrl_setPlaybackType(sp34, 1);
     anctrl_start(sp34);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f)
     {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -61,7 +61,7 @@ void bsbshock_entrypoint_1(PlayerState* self)
         func_8009FC80(self);
     }
     _bswalk_entrypoint_1(self);
-    func_8009BB24(self, &sp24);
+    baphysics_get_velocity_vec3f(self, &sp24);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f))
     {
         baphysics_reset_gravity(self);
@@ -166,7 +166,7 @@ void bsbshock_entrypoint_4(PlayerState* self)
     anctrl_setSubrange(sp34, 0.0f, 1.0f);
     anctrl_setPlaybackType(sp34, 1);
     anctrl_start(sp34);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f)
     {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -196,7 +196,7 @@ void bsbshock_entrypoint_5(PlayerState* self)
     nextState = BS_STATE_0_INVALID;
     sp24 = baanim_getAnimCtrlPtr(self);
     _bswalk_entrypoint_1(self);
-    func_8009BB24(self, &sp28);
+    baphysics_get_velocity_vec3f(self, &sp28);
     if (anctrl_isAt(sp24, 0.7618f) != 0)
     {
         anctrl_setDuration(sp24, 3.0f);

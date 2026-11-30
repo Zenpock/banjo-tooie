@@ -429,7 +429,7 @@ void func_80800CA4_bstrexsmall(PlayerState* self, s32 arg1)
         anctrl_setPlaybackType(temp_a0, 1);
         anctrl_setStart(temp_a0, 0.194f);
         anctrl_start(temp_a0);
-        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
         if (bastick_distance(self) != 0.0f) {
             yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
         }
@@ -471,7 +471,7 @@ void func_80800EF0_bstrexsmall(PlayerState* self) {
 
     nextState = BS_STATE_0_INVALID;
     bstrexsmall_entrypoint_3(self);
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp28[1] > 0.0f))
     {
         baphysics_reset_gravity(self);

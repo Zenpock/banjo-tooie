@@ -92,7 +92,7 @@ void func_80800200_bsbwhirl(PlayerState* self)
     ml_vec3f_add(sp3C, sp60);
     sp38 = func_800B5BE4(0xE);
     func_800BABB8(sp38, sp3C, NULL, 1.0f, &D_80800F5C_bsbwhirl);
-    func_8009BB24(self, sp60);
+    baphysics_get_velocity_vec3f(self, sp60);
     func_800EFCD8(sp54, self->unk170, 250.0f);
     func_800EFCD8(sp48, self->unk170 + 45.0f, 250.0f);
     sp54[1] = 0.0f;
@@ -285,7 +285,7 @@ void bsbwhirl_entrypoint_12(PlayerState* self) {
     anctrl_setSubrange(temp_v0, 0.0f, 0.4495f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -308,7 +308,7 @@ void bsbwhirl_entrypoint_13(PlayerState* self) {
     sp30 = baanim_getAnimCtrlPtr(self);
     func_80800200_bsbwhirl(self);
     func_80800114_bsbwhirl(self);
-    func_8009BB24(self, BanjoStateId);
+    baphysics_get_velocity_vec3f(self, BanjoStateId);
     if ((bakey_released(self, BUTTON_A) != 0) && (BanjoStateId[1] > 0.0f))
     {
         baphysics_reset_gravity(self);

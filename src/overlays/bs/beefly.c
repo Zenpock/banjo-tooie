@@ -35,7 +35,7 @@ void func_808000A4_bsbeefly(PlayerState* self) {
 void func_8080010C_bsbeefly(PlayerState* self) {
     _bsbee_entrypoint_1(self);
     baanim_playForDuration_once(self, 0x1DF, 1.5f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }

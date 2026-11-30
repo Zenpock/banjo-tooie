@@ -71,7 +71,7 @@ void func_80800188_bsbfly(PlayerState* self)
 void func_80800248_bsbfly(PlayerState* self)
 {
     baanim_playForDuration_once(self, 0x45, 1.4f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f)
     {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -551,7 +551,7 @@ void func_80801334_bsbfly(PlayerState* self)
     f32 sp28[3];
 
     sp34 = BS_STATE_0_INVALID;
-    func_8009BB24(self, &sp28);
+    baphysics_get_velocity_vec3f(self, &sp28);
     switch (self->unk160.word) {
         case 1:
             break;

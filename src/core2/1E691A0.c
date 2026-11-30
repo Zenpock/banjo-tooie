@@ -193,9 +193,9 @@ void func_8008FF94()
     func_800F5D18(character_getActiveIndex());
 }
 
-void func_8008FFBC(f32* arg0)
+void activePlayer_get_velocity_vec3f(f32* arg0)
 {
-    func_800F5D70(character_getActiveIndex(),arg0);
+    character_get_velocity_vec3f(character_getActiveIndex(),arg0);
 }
 
 s32 func_8008FFE8()

@@ -451,7 +451,7 @@ void func_80801248_bskazfly(PlayerState *self) {
     f32 sp28[3];
 
     next_state = BS_STATE_0_INVALID;
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     if (func_8008DF8C(self, 0x5A) != 0) {
         next_state = BS_STATE_DF;
     }

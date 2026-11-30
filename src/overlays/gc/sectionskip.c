@@ -105,7 +105,7 @@ void func_808002A0_gcsectionskip(s32 arg0, Prop* arg1)
         sp2C = arg1->unk12_7;
         temp_t9 = arg1->unk6_7;
         func_800F5D9C(arg0, &sp30);
-        func_800F5D70(arg0, &sp3C);
+        character_get_velocity_vec3f(arg0, &sp3C);
         ml_vec3f_apply_scale(&sp3C, time_getDelta());
         ml_getdiff_vec3f(&sp48, &sp30, &sp3C);
         ml_vec3s_to_vec3f(&sp54, arg1);

@@ -393,7 +393,7 @@ void bsblongleg_entrypoint_16(PlayerState* self)
     anctrl_setSubrange(anim_ctrl, 0.0f, 0.42f);
     anctrl_setPlaybackType(anim_ctrl, 1);
     anctrl_start(anim_ctrl);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -417,7 +417,7 @@ void bsblongleg_entrypoint_17(PlayerState* self) {
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     func_808000C8_bsblongleg(self);
     func_80800064_bsblongleg(self);
-    func_8009BB24(self, sp34);
+    baphysics_get_velocity_vec3f(self, sp34);
     if ((bakey_released(self, 8) != 0) && (sp34[1] > 0.0f)) {
         baphysics_reset_gravity(self);
     }

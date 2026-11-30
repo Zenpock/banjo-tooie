@@ -51,7 +51,7 @@ void func_80800104_bsbswim(PlayerState* self)
     {
         bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
-        func_8009BC34(self);
+        baphysics_reset_terminal_and_grav(self);
         func_800A0CF4(self, 0);
         func_800961AC(self, 1);
         func_80093360(self, 0.0f);
@@ -747,7 +747,7 @@ void func_80801538_bsbswim(PlayerState* self)
     self->unk178 = temp_f0;
     baphysics_set_vertical_velocity(self, temp_f0);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_9_NO_GRAVITY);
-    baphysics_set_type(self, BA_PHYSICS_6_AIRBORN);
+    baphysics_set_type(self, BA_PHYSICS_6_AIRBORNE);
 }
 
 void func_808016B8_bsbswim(PlayerState* self)

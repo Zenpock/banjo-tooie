@@ -129,7 +129,7 @@ s32 bskazglide_entrypoint_0(s32 idx) {
 }
 
 void func_8080050C_bskazglide(PlayerState *self) {
-    func_8009BC34(self);
+    baphysics_reset_terminal_and_grav(self);
     func_8008E95C(self);
     func_8009BD88(self);
     func_80800000_bskazglide(self);

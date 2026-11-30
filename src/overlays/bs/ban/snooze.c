@@ -146,7 +146,7 @@ void func_808004C0_bsbansnooze(PlayerState* self)
 void func_808004E0_bsbansnooze(PlayerState* self) {
     func_80800098_bsbansnooze(self);
     baanim_playForDuration_loopSmooth(self, 0x278, 0.7f);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 8, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 8, BA_PHYSICS_E_WIDETURN);
     yaw_setVelocityBounded(self, 100.0f, 3.5f);
     baanim_setDurationRange(self, 0.1f, 5.0f);
     func_8008C9F0(self, 50.0f, 100.0f, 0.7f, 0.7f);
@@ -245,7 +245,7 @@ void func_80800794_bsbansnooze(PlayerState* self) {
     func_8008B1C8(temp_s0, 0.6f);
     anctrl_setPlaybackType(temp_s0, 2);
     anctrl_start(temp_s0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 8, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 8, BA_PHYSICS_E_WIDETURN);
     yaw_setVelocityBounded(self, 100.0f, 3.5f);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8009514C(self);

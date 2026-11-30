@@ -303,7 +303,7 @@ void bskazstilt_entrypoint_16(PlayerState *self) {
     anctrl_setSubrange(animCtrl2, 0.0f, 0.42f);
     anctrl_setPlaybackType(animCtrl2, 1);
     anctrl_start(animCtrl2);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f)
     {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -330,7 +330,7 @@ void bskazstilt_entrypoint_17(PlayerState *self) {
     sp48 = baanim_getAnimCtrlPtr(self);
     func_808000C8_bskazstilt(self);
     func_80800064_bskazstilt(self);
-    func_8009BB24(self, &sp3C);
+    baphysics_get_velocity_vec3f(self, &sp3C);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp40 > 0.0f))
     {
         baphysics_reset_gravity(self);
