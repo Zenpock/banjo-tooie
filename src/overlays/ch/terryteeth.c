@@ -19,7 +19,7 @@ void func_80800000_chterryteeth(Actor* arg0)
 
 s32 func_8080006C_chterryteeth(Actor* arg0, s32 arg1, s32 arg2) {
     Actor* temp_v0;
-    if (flag_getValue(FLAG_396_PROGRESS_OPENED_WORLD_TDL) == 0 && (flag_getValue(0x3D8) == 1 && func_800D035C(1) >= _sujiggy_entrypoint_2(4)))
+    if (flag_getValue(FLAG_396_PROGRESS_OPENED_WORLD_TDL) == 0 && (flag_getValue(FLAG_3D8_WARP_CK_UNUSED_3) == 1 && func_800D035C(1) >= _world_getJiggyRequirement(4)))
     {
         flag_setValueTrue(FLAG_396_PROGRESS_OPENED_WORLD_TDL);
         actor_mark_delete(arg0);

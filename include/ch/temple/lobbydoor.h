@@ -4,6 +4,7 @@
 #include "common.h"
 #include "ca/pod.h"
 #include "ch/doormake.h"
+#include "ch/door.h"
 #include "core2/1E78170.h"
 #include "core2/1EA0690.h"
 #include "core2/1EA9160.h"

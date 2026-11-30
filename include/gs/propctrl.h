@@ -8,4 +8,5 @@ void _gspropctrl_entrypoint_11(Prop*, f32[3]);
 s32 _gspropctrl_entrypoint_12(s32);
 s32 _gspropctrl_entrypoint_13(Prop*);
 
+
 #endif

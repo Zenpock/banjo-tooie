@@ -59,17 +59,17 @@ void func_8080088C_chbottlesfamily(Actor* arg0, s32 arg1, s32 arg2)
             }
             else
             {
-                _sujiggy_entrypoint_2(type << 16 | flag | 0x15000000);
+				_world_getJiggyRequirement(type << 16 | flag | 0x15000000);
             }
         }
         
         func_800FC6B0(0xEU);
         break;
 
-    case 0x1501:
-        func_80800BC0_chbottlesfamily(arg0);
-        _glcutDll_entrypoint_6(MAP_142_JV_JINJO_VILLAGE, 0x66U);
-        break;
+	case 0x1501:
+		func_80800BC0_chbottlesfamily(arg0);
+		_glcutDll_entrypoint_6(MAP_142_JV_JINJO_VILLAGE, 0x66U);
+		break;
 
 	default:
 		if (arg0->unk6C_0)

@@ -31,7 +31,7 @@ s32 func_808001C8_chdinocoaster(Actor* arg0, s32 arg1, s32 arg2)
 	            }
 	            else
 	            {
-	                _sujiggy_entrypoint_2(type << 16 | flag | 0x15000000);
+					_world_getJiggyRequirement(type << 16 | flag | 0x15000000);
 	            }
 	        }
 	        break;
@@ -46,7 +46,7 @@ s32 func_808001C8_chdinocoaster(Actor* arg0, s32 arg1, s32 arg2)
 	    case EVENT_95_ACTOR_SPAWNED:
 	        arg0->unk64_20 = 0;
 	    default:
-	        return _sucoaster_entrypoint_21(arg0, arg1, arg2);
+	        return sucoaster_eventHandler(arg0, arg1, arg2);
     }
     return 1;
 }

@@ -24,7 +24,7 @@ void func_80800000_chcauldronenergybars(Actor* arg0)
         var_a1 = FLAG_39B_PROGRESS_OPENED_WORLD_HAG_1_BATTLE;
         sp18 = 0x83;
     }
-    if (_sujiggy_entrypoint_20(var_a0) != 0 || (flag_getValue(0x3D8) == 1 && func_800D035C(1) >= _sujiggy_entrypoint_2(var_a0)))
+    if (_sujiggy_entrypoint_20(var_a0) != 0 || (flag_getValue(FLAG_3D8_WARP_CK_UNUSED_3) == 1 && func_800D035C(1) >= _world_getJiggyRequirement(var_a0)))
     {
         flag_setValueTrue(var_a1);
     }
@@ -37,7 +37,7 @@ void func_80800000_chcauldronenergybars(Actor* arg0)
                 return;
             }
         case 9:
-            if (_sujiggy_entrypoint_2(0x1A) >= _sujiggy_entrypoint_2(0x1B))
+            if (_world_getJiggyRequirement(0x1A) >= _world_getJiggyRequirement(0x1B))
             {
                 actor_mark_delete(arg0);
                 return;

@@ -4,9 +4,8 @@
 #include "common.h"
 #include "core1/1E2E730.h"
 #include "core2/1ED68A0.h"
-#include "freelist.h"
 
-typedef struct 
+typedef struct
 {
     f32 unk0;
     f32 unk4;
@@ -22,6 +21,7 @@ typedef struct
     u8 unk33;
     u8 unk34;
 } unkStruct800FB540;
+
 
 unkStruct800FB540* func_800FB5F8(s32);
 s32 func_800FB650(unkStruct800FB540*, s32, s32);

@@ -203,7 +203,7 @@ ActorMarker* chjigsawdance_entrypoint_1(s32 arg0, f32* arg1, s32 spawnStyle, u16
         {
             event_sendToActor(sp2C, 0x14, 1);
         }
-        func_800D05E4(itemFlag, itemType, sp2C->unk0);
+        collectable_setMarkerForJiggy(itemFlag, itemType, sp2C->unk0);
         break;
     case 0:
         sp2C = collectable_itemSpawnMovement(PROP_1F4_JINJO_REAL, arg1, spawnStyle, &sp28);
@@ -241,7 +241,7 @@ ActorMarker* chjigsawdance_entrypoint_1(s32 arg0, f32* arg1, s32 spawnStyle, u16
     if ((arg3 != NULL) && (arg3[12] & 1))
     {
         func_80101074(sp2C->unk0);
-        func_8010114C(arg3, 0xD, arg0);
+        event_sendToActorByMarker(arg3, 0xD, arg0);
     }
     return sp2C->unk0;
 }
@@ -348,7 +348,7 @@ s32 moveItem_Touched(Actor* arg0, unkStructMoveItem* arg1)
         }
     
     }
-    func_800FFA88(arg0->unk0);
+    actorMarker_mark_delete(arg0->unk0);
     
 }
 
@@ -364,7 +364,7 @@ s32 moveItem_Handler(Actor* arg0, s32 arg1, s32 arg2)
     case 0x95:
         if (ability_getValue(arg0->unk74_7) || (collectable_isSpawned(arg0->unk74_7,0x9) == 0))
         {
-            func_800FFA88(arg0->unk0);
+            actorMarker_mark_delete(arg0->unk0);
         }
         break;
     case 0x13: //Just Spawned

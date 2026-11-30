@@ -197,7 +197,7 @@ void func_800FFA3C(Actor* actor)
 }
 
 
-void func_800FFA88(ActorMarker* a0)
+void actorMarker_mark_delete(ActorMarker* a0)
 {
     actor_mark_delete(actorList_getFromMarker(a0));
 }
@@ -253,7 +253,7 @@ void func_800FFC14()
 //Allocate Extra Memory for Additional actor memory
 u32* func_80100074(Actor* actor, u32 index, u32 size)
 {
-    return func_800FFECC(actor, index, size);
+	return func_800FFECC(actor, index, size);
 }
 
 void* actor_getAdditionalMem(Actor* actor, u32 arg1)

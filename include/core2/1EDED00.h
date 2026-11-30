@@ -4,8 +4,6 @@
 #include "common.h"
 #include "freelist.h"
 
-void func_80105410();
-
 typedef struct {
     u8 pad[0x24];
     u32 unk24_22 : 10;
@@ -14,6 +12,9 @@ typedef struct {
     u32 unk24_6 : 3;
     u32 unk24_0 : 6;
 } UNK80105494;
+
+void func_80105410();
+
 
 UNK80105494* func_80105494(Actor*);
 void func_801054D4(Actor*);

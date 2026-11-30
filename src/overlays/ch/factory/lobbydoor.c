@@ -22,10 +22,10 @@ void func_8080000C_chfactorylobbydoor(Actor* actor)
         _chdoormake_entrypoint_8(actor, 5U);
     }
 }
-void func_808000A8_chfactorylobbydoor(Actor* arg0)
+void chfactorylobbydoor_update(Actor* arg0)
 {
     func_808000D0_chfactorylobbydoor(arg0);
-    _chdoor_entrypoint_0(arg0);
+    _chdoor_update(arg0);
 }
 void func_808000D0_chfactorylobbydoor(Actor* actor)
 {
@@ -35,7 +35,7 @@ void func_808000D0_chfactorylobbydoor(Actor* actor)
     }
 }
 
-s32 func_80800108_chfactorylobbydoor(Actor* actor, s32 eventId, s32 arg2)
+s32 chfactorylobbydoor_eventHandler(Actor* actor, s32 eventId, s32 arg2)
 {
     switch (eventId)
     {
@@ -47,5 +47,5 @@ s32 func_80800108_chfactorylobbydoor(Actor* actor, s32 eventId, s32 arg2)
             }
             return 1;
     }
-    return _chdoor_entrypoint_1(actor, eventId, arg2);
+    return _chdoor_eventHandler(actor, eventId, arg2);
 }

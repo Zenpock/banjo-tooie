@@ -60,7 +60,7 @@ void bsmumcast_entrypoint_1(PlayerState *self) {
     func_80800000_bsmumcast(self, 1);
 }
 
-void bsmumcast_entrypoint_2(PlayerState* self) 
+void bsmumcast_entrypoint_2(PlayerState* self)
 {
     switch (func_8009E6EC(self))
     {

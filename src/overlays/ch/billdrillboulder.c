@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ch/billdrillboulder.h"
 
 extern ActorData D_80800540_chbilldrillboulder;
 ActorData* chbilldrillboulder_entrypoint_0()

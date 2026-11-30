@@ -33,10 +33,10 @@ void func_8080000C_chtemplelobbydoor(Actor* actor)
 void func_808000B4_chtemplelobbydoor(s32 arg0) 
 {
 }
-void func_808000BC_chtemplelobbydoor(Actor* arg0)
+void chtemplelobbydoor_update(Actor* arg0)
 {
     func_808000E4_chtemplelobbydoor(arg0);
-    _chdoor_entrypoint_0(arg0);
+    _chdoor_update(arg0);
 }
 
 void func_808000E4_chtemplelobbydoor(Actor* actor)
@@ -78,4 +78,4 @@ void func_80800134_chtemplelobbydoor(Actor* actor, s32 arg1)
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/temple/lobbydoor/func_80800248_chtemplelobbydoor.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/temple/lobbydoor/chtemplelobbydoor_eventHandler.s")

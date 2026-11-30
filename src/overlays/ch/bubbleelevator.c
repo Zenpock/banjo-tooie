@@ -35,7 +35,7 @@ void func_80800000_chbubbleelevator(Actor* arg0)
         arg0->unk79_4 = 1;
     }
     //If world 7 is unlocked
-    if (_sujiggy_entrypoint_20(7) != 0 || (flag_getValue(0x3D8) == 1 && func_800D035C(1)>=_sujiggy_entrypoint_2(7)))
+    if (_sujiggy_entrypoint_20(7) != 0 || (flag_getValue(FLAG_3D8_WARP_CK_UNUSED_3) == 1 && func_800D035C(1)>= _world_getJiggyRequirement(7)))
     {
         flag_setValueTrue(FLAG_399_PROGRESS_OPENED_WORLD_CCL);
     }
@@ -185,7 +185,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
         func_800F7B9C(character_getActiveIndex(), 0x7C);
         func_800F8294(character_getActiveIndex(), arg0->position);
         ml_vec3f_assign_value(&sp2C, 0.0f, func_800F1DF4(arg0->position, ELEVATOR_DATA(arg0)->unk0), 0.0f);
-        func_800F832C(character_getActiveIndex(), &sp2C);
+        character_setRotation(character_getActiveIndex(), &sp2C);
         func_800F80E4(character_getActiveIndex(), 0);
         _capod_entrypoint_13(arg0->unk0, arg0->unk0, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk0, 0x2001);
         arg0->unk6C_0 = func_80015184();

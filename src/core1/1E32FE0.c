@@ -22,14 +22,14 @@ void func_8001B4B0(void)
 
 void func_8001B4E8(void)
 {
-	int index;
-	for (index = 2; index < 0xFA; index++)
-	{
-		if (D_8007BF10[index].unk0)
-		{
+    int index;
+    for (index = 2; index < 0xFA; index++)
+    {
+        if (D_8007BF10[index].unk0)
+        {
 
-		}
-	}
+        }
+    }
 }
 
 void func_8001B50C(void)
@@ -108,8 +108,8 @@ s16 func_8001B668(s32 arg0, s32 size)
 
 void* func_8001B710(s16 index, s32 size)
 {
-	D_8007BF10[index].unk0 = heap_realloc(D_8007BF10[index].unk0, size);
-	return D_8007BF10[index].unk0;
+    D_8007BF10[index].unk0 = heap_realloc(D_8007BF10[index].unk0, size);
+    return D_8007BF10[index].unk0;
 }
 
 void func_8001B754(s16 index)
@@ -123,9 +123,9 @@ void* func_8001B798(s16 index)
     return D_8007BF10[index].unk0;
 }
 
-s32 func_8001B7B8(s16 index)
+s32 func_8001B7B8(s16 arg0) 
 {
-    return heap_get_allocation_size(D_8007BF10[index].unk0);
+    return heap_get_allocation_size(D_8007BF10[arg0].unk0);
 }
 
 void func_8001B7F0(s16 index, u8 arg1, s32 arg2)

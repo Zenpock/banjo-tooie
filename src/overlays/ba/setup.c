@@ -4,6 +4,7 @@ Prop* func_8080071C_basetup(s32);
 
 extern u8 D_8012762C;
 
+
 s32 basetup_entrypoint_0() 
 {
     return 0x4;
@@ -187,17 +188,17 @@ void func_80800394_basetup(PlayerState* self)
         var_v0 = 0;
         switch (currentTransform)
         {
-            case TRANSFORM_B_KAZOOIE:
-                if (sp34 == 0)
-                {
-                    break;
-                }
-                var_v0 = 1;
+        case TRANSFORM_B_KAZOOIE:
+            if (sp34 == 0)
+            {
                 break;
-            case TRANSFORM_E_GOLDENGOLIATH:
-            case TRANSFORM_11_CLOCKWORK:
-                var_v0 = 1;
-                break;
+            }
+            var_v0 = 1;
+            break;
+        case TRANSFORM_E_GOLDENGOLIATH:
+        case TRANSFORM_11_CLOCKWORK:
+            var_v0 = 1;
+            break;
         }
         if (var_v0)
         {
@@ -238,7 +239,7 @@ s32 func_80800534_basetup(PlayerState* self)
     }
     if ((func_800F8B7C() != 0) && (player_isSplitUp(self) != 0))
     {
-        func_800F89E4(player_getTransformation(self), &sp2C);
+        bs_getSoloSpawnPos(player_getTransformation(self), &sp2C);
         func_800F452C(self, &sp2C);
         yaw_setIdeal(self, func_800F8A50());
         yaw_applyIdeal(self);
@@ -283,15 +284,15 @@ TransformationId func_80800778_basetup(s32 arg0)
     {
         switch (map_getCurrent())
         {
-        case MAP_182_MP_SUBMARINE:
-            temp_v0 = TRANSFORM_C_SUB;
-            break;
-        case MAP_188_MP_BEE_HIVE:
-            temp_v0 = TRANSFORM_6_BEE;
-            break;
-        default:
-            temp_v0 = TRANSFORM_9_FIRSTPERSON;
-            break;
+            case MAP_182_MP_SUBMARINE:
+                temp_v0 = TRANSFORM_C_SUB;
+                break;
+            case MAP_188_MP_BEE_HIVE:
+                temp_v0 = TRANSFORM_6_BEE;
+                break;
+            default:
+                temp_v0 = TRANSFORM_9_FIRSTPERSON;
+                break;
         }
         func_8009E9D8(temp_v0);
     }

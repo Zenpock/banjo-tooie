@@ -7,7 +7,6 @@ extern f32 D_80800940_chgoldstatue;
 extern f32 D_80800954_chgoldstatue;
 extern u32 D_80800968_chgoldstatue;
 extern s32 D_8080097C_chgoldstatue;
-
 extern f32 D_80800910_chgoldstatue[3];
 extern f32 D_8080091C_chgoldstatue[3];
 extern f32 D_80800928_chgoldstatue[3];
@@ -27,8 +26,7 @@ void func_80800000_chgoldstatue(Actor* arg0)
     }
     _sumumbofx_entrypoint_15(sp1C, 0.25f);
 }
-
-void func_80800094_chgoldstatue(Actor* arg0)
+void func_80800094_chgoldstatue(s32 arg0)
 {
     _sumumbofx_entrypoint_1(arg0,1);
 }
@@ -133,7 +131,7 @@ void func_8080032C_chgoldstatue(Actor* arg0)
 }
 
 //Update
-void func_80800528_chgoldstatue(Actor* arg0)
+void chgoldstatue_update(Actor* arg0)
 {
     s32 sp34;
     void* sp30;

@@ -20,4 +20,5 @@ void* func_80110024(s32);
 void func_801100E4(s32, s32);
 void func_80110164(s32);
 void func_80110588(PlayerState*);
+
 #endif

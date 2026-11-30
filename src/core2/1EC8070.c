@@ -128,13 +128,13 @@ void ml_vec3f_getVecFromYaw(f32* dst, f32 yaw, f32 dist)
     dst[2] = ml_cos2f() * dist;
 }
 
-void func_800EEBF0(f32* dst, f32* arg1, f32 dist)
+void func_800EEBF0(f32 dst[3], f32 arg1[2], f32 dist)
 {
     ml_vec3f_clear(dst);
     ml_translateAngleDist_3D(dst, arg1[0], arg1[1], dist);
 }
 
-void func_800EEC30(f32* dst, f32 pitch, f32 yaw, f32 dist)
+void func_800EEC30(f32 dst[3], f32 pitch, f32 yaw, f32 dist)
 {
     ml_vec3f_clear(dst);
     ml_translateAngleDist_3D(dst, pitch, yaw, dist);
@@ -550,7 +550,7 @@ f32 func_800EFC7C(f32* arg0, f32* arg1)
     temp_f12 = arg0[2] - arg1[2];
     if ((temp_f2 != 0.0f) || (temp_f12 != 0.0f))
     {
-        return (temp_f2 * temp_f2) + (temp_f12 * temp_f12);
+        return SQ(temp_f2) + SQ(temp_f12);
     }
     return 0;
 }

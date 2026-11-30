@@ -6,7 +6,7 @@ extern ActorData D_80800194_chmineentrygrille;
 
 s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, u32 arg2) {
     Actor* temp_v0;
-    if (flag_getValue(FLAG_393_PROGRESS_OPENED_WORLD_GGM)==0&&(flag_getValue(0x3D8) == 1 && func_800D035C(1) >= _sujiggy_entrypoint_2(1)))
+    if (flag_getValue(FLAG_393_PROGRESS_OPENED_WORLD_GGM)==0&&(flag_getValue(FLAG_3D8_WARP_CK_UNUSED_3) == 1 && func_800D035C(1) >= _world_getJiggyRequirement(1)))
     {
         flag_setValueTrue(FLAG_393_PROGRESS_OPENED_WORLD_GGM);
         actor_mark_delete(arg0);

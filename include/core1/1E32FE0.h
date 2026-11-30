@@ -11,7 +11,6 @@
 void func_8001B4B0(void);
 void func_8001B50C(void);
 s16 func_8001B668(s32, s32);
-//Realloc
 void* func_8001B710(s16, s32);
 void func_8001B754(s16);
 void* func_8001B798(s16);

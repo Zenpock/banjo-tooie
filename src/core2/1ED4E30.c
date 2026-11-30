@@ -6,8 +6,7 @@ extern s32 D_80135960;
 extern s16 D_80123DE0[];
 
 //Set Jukebox song unlock
-void func_800FB540(unkStruct800FB540* arg0) 
-{
+void func_800FB540(unkStruct800FB540* arg0) {
     s16* var_v1;
     s32 var_v0;
 

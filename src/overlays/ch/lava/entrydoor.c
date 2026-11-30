@@ -4,11 +4,11 @@ extern s32 D_80800150_chlavaentrydoor;
 extern s32 D_80800190_chlavaentrydoor;
 extern ActorData D_808001A4_chlavaentrydoor;
 
-s32 func_80800000_chlavaentrydoor(Actor* arg0, s32 arg1, s32 arg2)
+s32 chlavaentrydoor_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     Actor* temp_v0;
     
-    if (flag_getValue(FLAG_398_PROGRESS_OPENED_WORLD_HFP) == 0 && (flag_getValue(0x3D8) == 1 && func_800D035C(1) >= _sujiggy_entrypoint_2(6)))
+    if (flag_getValue(FLAG_398_PROGRESS_OPENED_WORLD_HFP) == 0 && (flag_getValue(FLAG_3D8_WARP_CK_UNUSED_3) == 1 && func_800D035C(1) >= _world_getJiggyRequirement(6)))
     {
         flag_setValueTrue(FLAG_398_PROGRESS_OPENED_WORLD_HFP);
         actor_mark_delete(arg0);

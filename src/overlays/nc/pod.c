@@ -188,7 +188,7 @@ s32 ncpod_entrypoint_5(s32 arg0, UNKPODSTRUCT* arg1, ActorEventId arg2, s32 arg3
         if (arg1->unk8->unk18_16)
         {
             func_80101074(arg4);
-            temp_v0 = func_8010114C(arg1->unk8, arg2, arg3);
+            temp_v0 = event_sendToActorByMarker(arg1->unk8, arg2, arg3);
             switch (temp_v0)
             {
                 case 4:
@@ -219,7 +219,7 @@ s32 ncpod_entrypoint_6(s32 arg0, UNKPODSTRUCT* arg1, ActorEventId arg2, s32 arg3
     if ((func_808002E8_ncpod(arg1->unk8, arg1->unkC) != 0) && (arg1->unk8->unk18_16))
     {
         func_80101074(arg4);
-        return func_8010114C(arg1->unk8, arg2, arg3);
+        return event_sendToActorByMarker(arg1->unk8, arg2, arg3);
     }
     return -1;
 }
@@ -378,7 +378,6 @@ void func_808007D8_ncpod(UNKPODSTRUCT* arg0, s32 arg1)
     ncpod_entrypoint_15(arg0, 1, var_a2_2);
 }
 
-
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/nc/pod/ncpod_entrypoint_15.s")
 
 s32 ncpod_entrypoint_16(s32 arg0, ActorMarker* arg1, s32 arg2, s32 arg3)
@@ -470,7 +469,7 @@ s32 ncpod_entrypoint_18(s32 arg0) {
     return temp_v0->unk3C;
 }
 void ncpod_entrypoint_19(UNKPODSTRUCT* arg0, s32 arg1) {
-    func_808007D8_ncpod(arg0,arg1);
+    func_808007D8_ncpod(arg0, arg1);
     arg0->unk10 = arg1;
 }
 
@@ -584,23 +583,23 @@ s32 ncpod_entrypoint_33(s32 arg0, ActorMarker* arg1, ActorMarker* arg2, s32 arg3
     UNKPODSTRUCT* sp1C;
     s32 sp18;
 
-    if (ncpod_entrypoint_16(arg0, NULL, 0xB, arg4) == 0) 
+    if (ncpod_entrypoint_16(arg0, NULL, 0xB, arg4) == 0)
     {
         return 0;
     }
     sp1C = func_80110024(arg0);
     ncpod_entrypoint_12(sp1C, 3);
-    if (arg2 != NULL) 
+    if (arg2 != NULL)
     {
         ncpod_entrypoint_7(sp1C, arg2);
     }
-    else if (arg1 != NULL) 
+    else if (arg1 != NULL)
     {
         ncpod_entrypoint_7(sp1C, arg1);
     }
     sp18 = _ncpodfixpos_entrypoint_2((s32)sp1C->unk4);
     _ncpodfixpos_entrypoint_5(sp18, arg4);
-    if (arg1 != NULL) 
+    if (arg1 != NULL)
     {
         _ncpodfixpos_entrypoint_4(sp18, (s32)arg1);
     }

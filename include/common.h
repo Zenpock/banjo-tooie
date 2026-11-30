@@ -44,7 +44,7 @@ typedef struct {
     /* 0x08 */ CallbackTable* (*unk8)(void);
     /* 0x0C */ u32 unkC;
     /* 0x10 */ u16 unk10;
-    /* 0x12 */ u16 unk12_1 : 15;
+    /* 0x12 */ u16 unk12_1:15;
     /* 0x12 */ u16 unk12_0 : 1;
     /* 0x14 */ u16 unk14; //Model
     /* 0x16 */ u16 unk16;
@@ -159,7 +159,7 @@ typedef struct Actor {
     /* 0x79 */ u8 unk79_0 : 2; //unk78 & 3
     /* 0x7A */ u16 unk7A_14 : 2;
     /* 0x7A */ u16 unk7A_12 : 2;
-	/* 0x7A */ u16 unk7A_9 : 3;
+	/* 0x7A */ u16 unk7A_9 : 3; // arg0->unk7A & 0xFF3F
     /* 0x7A */ u16 unk7A_8 : 1;
     /* 0x7A */ u16 unk7A_7 : 1;
 	/* 0x7A */ u16 unk7A_6 : 1;

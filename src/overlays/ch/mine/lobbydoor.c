@@ -28,7 +28,7 @@ void func_8080000C_chminelobbydoor(Actor* actor)
 void func_808000A8_chminelobbydoor(Actor* arg0)
 {
     func_808000D0_chminelobbydoor(arg0);
-    _chdoor_entrypoint_0(arg0);
+    _chdoor_update(arg0);
 }
 
 void func_808000D0_chminelobbydoor(Actor* actor)
@@ -83,5 +83,5 @@ s32 func_8080018C_chminelobbydoor(Actor* actor, s32 eventId, s32 arg2)
         }
         return 1;
     }
-    return _chdoor_entrypoint_1(actor, eventId, arg2);
+    return _chdoor_eventHandler(actor, eventId, arg2);
 }

@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-s32 _chdoor_entrypoint_0(Actor*);
-s32 _chdoor_entrypoint_1(Actor*, s32, s32);
+s32 _chdoor_update(Actor*);
+s32 _chdoor_eventHandler(Actor*, s32, s32);
 
 #endif
