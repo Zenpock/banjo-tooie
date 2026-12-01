@@ -99,7 +99,7 @@ void func_800FF62C(void)
 	func_8010D1E8();
 	if (func_800DB9B0() != 0)
 	{
-		func_800E3980(sp40);
+		camera_getCoords(sp40);
 	}
 	else
 	{
@@ -268,7 +268,32 @@ void* actor_getAdditionalMem(Actor* actor, u32 arg1)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED8C80/func_801000D8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED8C80/func_80100120.s")
+void func_80100120(Actor* arg0)
+{
+	void (*actorData)(Actor*);
+
+	if (!(arg0->unk74_21))
+	{
+		actorData = actor_getActorData(arg0)->unk34_func;
+		if (actorData != NULL)
+		{
+			if (arg0->unk70_3)
+			{
+				if (func_80102F74(arg0, 0x80080000) != 0)
+				{
+					func_8010381C(arg0);
+				}
+			}
+			actorData(arg0);
+			if (arg0->unk64_17) //If we are Marked for deletion
+			{
+				arg0->unk7C_15 = 1;
+				arg0->unk7C_14 = 0;
+			}
+		}
+		arg0->unk74_21 = 1;
+	}
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED8C80/func_801001D8.s")
 

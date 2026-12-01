@@ -537,7 +537,7 @@ s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2)
             if (arg0->unk64_16)
             {
                 func_801015D0(arg0);
-                func_800E3980(&sp34);
+                camera_getCoords(&sp34);
                 arg0->rotation[1] = func_800F1DF4(arg0->position, sp34);
                 if (arg0->unk58 < 3.0f)
                 {

@@ -268,7 +268,7 @@ void func_800F50D0(GraphicsBuffers* arg0) {
 
     if (D_80135490.unk48 != 0)
     {
-        func_800CA7E4(func_800A8984(func_800A89F8()), &sp38);
+        ml_vec3f_copy_reversed(func_800A8984(func_800A89F8()), &sp38);
         _bainvisible_entrypoint_9(D_80135490.unk28, D_80135490.unk48, &sp38);
         for (var_s0 = 0; var_s0 < D_80135490.unk48; var_s0++)
         {

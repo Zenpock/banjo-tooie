@@ -54,15 +54,18 @@ void func_800E37E8(s32 min[3], s32 max[3], s32 ratio) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3958.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3980.s")
+void camera_getCoords(f32 dst[3])
+{
+    ml_vec3f_copy_reversed(D_8012D500, dst);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E39A8.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E39D8.s")
 
-void func_800E3A08(s32 arg0)
+void func_800E3A08(s32 dst[3])
 {
-    func_800CA810(D_8012D500, arg0);
+    func_800CA810(D_8012D500, dst);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1EBCFC0/func_800E3A30.s")
@@ -276,7 +279,7 @@ void func_800E44FC(GraphicsBuffers* buf) {
     // This game (and most others) place the view matrix as part of the G_MTX_PROJECTION matrix, which results in proper world-space lighting.
 
     // Get the translation to use for the view matrix.
-    func_800CA7E4(D_8012D500, translation);
+    ml_vec3f_copy_reversed(D_8012D500, translation);
 
     // Build the projection matrix and load its perspnorm value.
     persp_norm = func_800CB124(D_8012D500, &proj);

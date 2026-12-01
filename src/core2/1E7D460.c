@@ -529,7 +529,7 @@ PlayerState* func_800A4CA8(PlayerState* arg0) {
 }
 
 void func_800A4CE8(PlayerState* arg0, f32* arg1) {
-    func_800CA7E4(func_800A4C48(arg0), arg1);
+    ml_vec3f_copy_reversed(func_800A4C48(arg0), arg1);
 }
 
 void func_800A4D14(PlayerState* arg0, s32 arg1) {

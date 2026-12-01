@@ -68,7 +68,7 @@ void chdoubloon_entrypoint_1(Actor* arg0)
     arg0->rotation[1] += ((time_getDelta() * 300.0f));
     if (arg0->unk7C_12)
     {
-        func_800E3980(sp5C);
+        camera_getCoords(sp5C);
         func_800F18FC(arg0->position, sp5C, sp68);
         for (var_s1 = 0; var_s1 < 4; var_s1++)
         {

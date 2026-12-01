@@ -328,7 +328,7 @@ void func_80800A10_chbubbleelevator(Actor* arg0, s32 arg1) {
         sp58 = ml_map_f(arg0->unk50, 0.0f, 3.0f, 0.075f, 0.200000003f);
         ml_vec3f_copy(sp4C, arg0->position);
         sp4C[1] += 75.0f;
-        func_800E3980(sp40);
+        camera_getCoords(sp40);
         func_800F18FC(sp4C, sp40, sp38);
         func_800EEBF0(sp40, sp38, 75.0f);
         ml_vec3f_add(sp4C, sp40);

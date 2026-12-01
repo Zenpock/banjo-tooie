@@ -71,7 +71,7 @@ void func_808001F8_chwaterfallfx(Actor* arg0)
     f32 sp80[3];
 
 
-    func_800E3980(spA4);
+    camera_getCoords(spA4);
     if ((ml_vec3f_distance_sq(arg0->position, spA4) < 2.5e7f) && (func_800E3E8C(arg0->position, ((f32*)arg0->actorData)[7])))
     {
         temp_fp = func_800B5BE4(0x23);

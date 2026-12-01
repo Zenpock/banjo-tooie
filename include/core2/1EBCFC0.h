@@ -9,7 +9,7 @@
 #include "core1/mlmtx.h"
 #include "gfx.h"
 
-void func_800E3980(f32*);
+void camera_getCoords(f32[3]);
 void func_800E39A8(f32*, f32*);
 s32 func_800E3E8C(s32, f32);
 void func_800E42B4(f32*);
