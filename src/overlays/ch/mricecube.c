@@ -72,7 +72,7 @@ void chmricecube_update(Actor* actor)
             actor->unk64_19 = 1;
             ((f32*)actor->actorData)[6] = func_800F15F8((f32)((f32*)actor->actorData)[6], 100.0f, sp3C * 120.0f);
             actor->rotation[1] += ((f32*)actor->actorData)[6] * sp3C;
-            if (func_800EFC7C(actor->position, (f32*)actor->actorData) > 160000.0f) {
+            if (ml_get_dist_sq_horiz_vec3f(actor->position, (f32*)actor->actorData) > 160000.0f) {
                 if (!(actor->unk64_20))
                 {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80800970_chmricecube);

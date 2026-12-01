@@ -366,12 +366,12 @@ s32 character_getTransformBit(s32 arg0)
     return 1 << (player_getTransformation(D_80135490.unk0[arg0]) + 0x1F);
 }
 
-void func_800F5470(s32 arg0,f32* arg1)
+void character_getClimbBase_pos(s32 arg0,f32* arg1)
 {
-    func_80098590(D_80135490.unk0[arg0],arg1);
+    player_getClimbBase_pos(D_80135490.unk0[arg0],arg1);
 }
 
-f32 func_800F549C(s32 arg0, s32 arg1) {
+f32 character_statetimer_get(s32 arg0, BaStateTimerId arg1) {
     PlayerState* temp_a2;
 
     temp_a2 = D_80135490.unk0[arg0];
@@ -387,9 +387,9 @@ u32 character_getActiveIndex(void)
 	return D_801354DC;
 }
 
-s32 character_getControllerIndex(s32 arg0)
+s32 character_getControllerIndex(s32 charIndex)
 {
-    return bakey_getControllerIndex(D_80135490.unk0[arg0]);
+    return bakey_getControllerIndex(D_80135490.unk0[charIndex]);
 }
 
 void func_800F551C(s32 arg0, f32* arg1, f32* arg2, f32* arg3) {
@@ -570,7 +570,7 @@ f32 func_800F5AE0(s32 arg0)
 
 s32 func_800F5B0C(s32 arg0)
 {
-    return func_8009CC68(D_80135490.unk0[arg0]);
+    return bs_getControlState(D_80135490.unk0[arg0]);
 }
 
 void character_getRotation(s32 arg0, f32 arg1[3])
@@ -1082,14 +1082,14 @@ s32 func_800F6CC8(u32 arg0) {
 
 s32 func_800F6D24(s32 arg0)
 {
-    return func_8008E124(D_80135490.unk0[arg0]);
+    return bs_isUncontrolled(D_80135490.unk0[arg0]);
 }
 
 int func_800F6D50(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    return (func_8008E124(sp1C) != 0) && (func_8009E674(sp1C, 0x10) != 0);
+    return (bs_isUncontrolled(sp1C) != 0) && (func_8009E674(sp1C, 0x10) != 0);
 }
 
 s32 character_inBanSackState(s32 arg0) {
@@ -1552,25 +1552,25 @@ void func_800F7E9C(s32 arg0, s32 arg1) {
     }
 }
 
-void func_800F7ECC(s32 arg0, s32 arg1, f32 arg2) {
+void character_statetimer_set(s32 arg0, BaStateTimerId arg1, f32 arg2) {
     bastatetimer_set(D_80135490.unk0[arg0], arg1, arg2);
 }
 
 
 
-void func_800F7F00(s32 charIndex, f32* bottom, f32* top, f32 thickness, s32 arg4, s32 arg5, f32 ladderAngle) {
+void character_startLadderClimb(s32 charIndex, f32* bottom, f32* top, f32 thickness, s32 arg4, s32 arg5, f32 ladderAngle) {
     PlayerState* player;
 
 	player = D_80135490.unk0[charIndex];
-    func_80098778(player, bottom, top, thickness, arg4, arg5, ladderAngle);
+    player_startLadderClimb(player, bottom, top, thickness, arg4, arg5, ladderAngle);
 }
 
 
-void func_800F7F50(u32 charIndex, f32* bottom, f32* top, f32 thickness, s32 arg4, s32 arg5) {
+void character_startPoleClimb(u32 charIndex, f32* bottom, f32* top, f32 thickness, s32 arg4, s32 arg5) {
     PlayerState* player;
 
 	player = D_80135490.unk0[charIndex];
-    func_80098730(player, bottom, top, thickness, arg4, arg5);
+    player_startPoleClimb(player, bottom, top, thickness, arg4, arg5);
 }
 
 void func_800F7F98(u32 arg0, s32 arg1) {

@@ -14,7 +14,7 @@ BanjoStateId func_80800000_bsbanshack(PlayerState* self, BanjoStateId arg1)
     {
         arg1 = BS_STATE_16E_SHACK_PACK_JUMP;
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         arg1 = BS_STATE_1_IDLE;
     }
@@ -40,7 +40,7 @@ BanjoStateId func_80800074_bsbanshack(PlayerState* self, BanjoStateId arg1)
     {
         arg1 = BS_STATE_16E_SHACK_PACK_JUMP;
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         arg1 = BS_STATE_1_IDLE;
     }

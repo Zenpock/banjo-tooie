@@ -15,8 +15,8 @@ void func_80095798(PlayerState* arg0) {
     f32 sp30;
     f32 var_f2;
 
-    sp38 = player_getPoleBottomHeight(arg0);
-    temp_f0 = player_getPoleTopHeight(arg0);
+    sp38 = player_getClimbBase_height(arg0);
+    temp_f0 = player_getClimbTop_height(arg0);
     var_f2 = arg0->unk94->unk78[1];
     if (temp_f0 < var_f2) {
         arg0->unk94->unk78[1] = temp_f0;
@@ -25,7 +25,7 @@ void func_80095798(PlayerState* arg0) {
     if (var_f2 < sp38) {
         arg0->unk94->unk78[1] = sp38;
     }
-    func_80098590(arg0, &sp3C);
+    player_getClimbBase_pos(arg0, &sp3C);
     func_800F1E6C(arg0->unk94->unk78, &sp3C, &sp30);
     if (mlAbsF(func_800F1DCC(sp30, yaw_get(arg0))) > 1.0f) {
         yaw_setIdeal(arg0, sp30);
@@ -386,7 +386,7 @@ void player_getFloorNormal(PlayerState* arg0, f32 arg1[3]) {
     func_800C675C(arg0->unk94->unk0, arg1);
 }
 
-f32 func_800963E4(PlayerState* arg0) {
+f32 player_getSlopeAngle(PlayerState* arg0) {
     f32 sp1C[3];
 
     player_getFloorNormal(arg0, sp1C);

@@ -148,7 +148,7 @@ void bskazstilt_entrypoint_5(PlayerState *self) {
     {
         next_state = BS_STATE_49;
     }
-    if (func_8008DF18(self) != 0)
+    if (bs_trotSlideTimerActive(self))
     {
         next_state = BS_STATE_4D;
     }
@@ -208,7 +208,7 @@ void bskazstilt_entrypoint_9(PlayerState *self) {
     {
         next_state = BS_STATE_48;
     }
-    if (func_8008DF18(self) != 0)
+    if (bs_trotSlideTimerActive(self))
     {
         next_state = BS_STATE_4D;
     }
@@ -436,7 +436,7 @@ void bskazstilt_entrypoint_21(PlayerState *self) {
     func_808000C8_bskazstilt(self);
     func_8009D658(self);
     _batimer_decrement(self, 0);
-    if (func_8008DF18(self) != 0)
+    if (bs_trotSlideTimerActive(self))
     {
         player_getFloorNormal(self, sp38);
         func_800F1EA4(&sp38, &sp34);

@@ -13,14 +13,14 @@ void func_800EFE50(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
     }
 }
 
-int func_800EFED0(f32* arg0, f32* arg1, f32* arg2)
+int ml_vec3f_within_bounds(f32* bound0, f32* bound1, f32* point)
 {
-    return arg0[0] < arg2[0]
-        && arg2[0] < arg1[0]
-        && arg0[1] < arg2[1]
-        && arg2[1] < arg1[1]
-        && arg0[2] < arg2[2]
-        && arg2[2] < arg1[2];
+    return bound0[0] < point[0]
+        && point[0] < bound1[0]
+        && bound0[1] < point[1]
+        && point[1] < bound1[1]
+        && bound0[2] < point[2]
+        && point[2] < bound1[2];
 }
 
 int position_isWithinRangeOf(f32* arg0, f32 arg1, f32* arg2)
@@ -42,12 +42,12 @@ int func_800F0008(f32* arg0, f32 arg1, f32* arg2, f32 arg3)
     return ml_vec3f_magnitude_sq(diff) <= SQ(temp_f2);
 }
 
-int func_800F0064(f32* arg0, f32 arg1, f32* arg2)
+int ml_vec3f_within_horizontal_distance(f32* point0, f32 dist, f32* point1)
 {
     s32 var_v0;
 
     var_v0 = 0;
-    return func_800EFC7C(arg0, arg2) < SQ(arg1);
+    return ml_get_dist_sq_horiz_vec3f(point0, point1) < SQ(dist);
 }
 
 int func_800F00A4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32* arg4)
@@ -56,17 +56,17 @@ int func_800F00A4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32* arg4)
     {
         return 0;
     }
-    return func_800EFC7C(arg0, arg4) < SQ(arg1);
+    return ml_get_dist_sq_horiz_vec3f(arg0, arg4) < SQ(arg1);
 }
 
-//ml_vec3w_within_horizontal_distance
-int func_800F0130(s32* arg0, s32 arg1, s32* arg2)
+//ml_vec3i_within_horizontal_distance
+int ml_vec3i_within_horizontal_distance(s32* point0, s32 dist, s32* point1)
 {
     s32 diff[3];
 
-    diff[0] = arg2[0] - arg0[0];
-    diff[2] = arg2[2] - arg0[2];
-    return ((diff[0] * diff[0]) + (diff[2] * diff[2])) < SQ(arg1);
+    diff[0] = point1[0] - point0[0];
+    diff[2] = point1[2] - point0[2];
+    return (SQ(diff[0]) + SQ(diff[2])) < SQ(dist);
 }
 
 void func_800F018C(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
@@ -295,7 +295,7 @@ s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5
         }
         return 0;
     }
-    if (func_800F0064(arg0, arg3, arg2) != 0)
+    if (ml_vec3f_within_horizontal_distance(arg0, arg3, arg2) != 0)
     {
         if ((arg0[1] < arg2[1]) && (arg2[1] < arg1[1]))
         {

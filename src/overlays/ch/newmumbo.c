@@ -586,7 +586,7 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 		}
 		break;
 	case 15:
-		if ((func_800EFED0(D_80801AFC_chnewmumbo, D_80801B08_chnewmumbo, sp60) != 0) && (func_80090248() != 0))
+		if ((ml_vec3f_within_bounds(D_80801AFC_chnewmumbo, D_80801B08_chnewmumbo, sp60) != 0) && (activePlayer_isStable() != 0))
 		{
 			func_8010D254(sp38);
 			func_800F7B9C(_character_findCharOfTransform(TRANSFORM_1_BK), 0x3DU);
@@ -598,7 +598,7 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 		}
 		break;
 	case 16:
-		arg0->rotation[1] = ml_absNormalizeAngle_f(func_80090010());
+		arg0->rotation[1] = ml_absNormalizeAngle_f(activePlayer_getYaw());
 		arg0->rotation[0] = func_8008FEF0();
 		func_80800264_chnewmumbo(arg0, 9);
 		return;

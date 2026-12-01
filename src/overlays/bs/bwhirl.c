@@ -210,7 +210,7 @@ void bsbwhirl_entrypoint_5(PlayerState* self) {
     nextState = func_808003A8_bsbwhirl(self, nextState);
     func_80800430_bsbwhirl(self, &nextState);
     func_80800008_bsbwhirl(self);
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         nextState = _badrone_entrypoint_25(self);
     }
     if (player_inWater(self) != 0) {
@@ -256,7 +256,7 @@ void bsbwhirl_entrypoint_9(PlayerState* self) {
     }
     func_80800430_bsbwhirl(self, &nextState);
     func_80800008_bsbwhirl(self);
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         nextState = _badrone_entrypoint_25(self);
     }
     bs_setState(self, nextState);

@@ -19,7 +19,7 @@ s32 func_80800000_bsbansack(PlayerState* self, BanjoStateId arg1, s32 arg2)
             arg1 = BS_STATE_169_SACK_JUMP;
         }
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         arg1 = BS_STATE_1_IDLE;
     }
@@ -39,7 +39,7 @@ BanjoStateId func_80800084_bsbansack(PlayerState* self, BanjoStateId arg1)
     {
         arg1 = BS_STATE_169_SACK_JUMP;
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         arg1 = BS_STATE_1_IDLE;
     }

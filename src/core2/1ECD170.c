@@ -368,7 +368,7 @@ s32 func_800F424C(PlayerState* self)
     {
         return 0;
     }
-    if (func_8008E124(self))
+    if (bs_isUncontrolled(self))
     {
         return 0;
     }

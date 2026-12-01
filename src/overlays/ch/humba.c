@@ -301,7 +301,7 @@ s32 func_808008A0_chhumba(Actor* arg0)
     Actor* sp20;
     sp20 = actorList_getFromMarker(arg0->unk3C);
     func_80800238_chhumba(arg0, sp24);
-    if ((sp20->position[1] < (-202.5f * arg0->scale)) && (func_800F0064(sp20->position, (arg0->scale * 1550.0f), sp24) != 0)) {
+    if ((sp20->position[1] < (-202.5f * arg0->scale)) && (ml_vec3f_within_horizontal_distance(sp20->position, (arg0->scale * 1550.0f), sp24) != 0)) {
         return 1;
     }
     return 0;
@@ -639,7 +639,7 @@ void func_8080144C_chhumba(f32 arg0)
         ml_getdiff_vec3f(sp70, sp98, sp8C);
         if ((((sp70[0] * sp70[0]) + (sp70[2] * sp70[2])) < ((var_f20 + 25.0f) * (var_f20 + 25.0f))) && (sp98[1] < sp8C[1]) && (sp8C[1] <= sp80[1]))
         {
-            func_800F7F50(character_getActiveIndex(), sp98, sp80, var_f20, 2, 1);
+            character_startPoleClimb(character_getActiveIndex(), sp98, sp80, var_f20, 2, 1);
         }
     }
 }

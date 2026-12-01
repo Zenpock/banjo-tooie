@@ -44,7 +44,7 @@ void baphysics_regular_movement(PlayerState*);
 void func_8009B08C(PlayerState*);
 void baphysics_frictionless_movement(PlayerState*);
 void func_8009B1FC(PlayerState*);
-void func_8009B27C(PlayerState*);
+void baphysics_climbing_movement(PlayerState*);
 void baphysics_simple_velocity_movement(PlayerState*);
 void func_8009B414(PlayerState*);
 void func_8009B450(PlayerState*);

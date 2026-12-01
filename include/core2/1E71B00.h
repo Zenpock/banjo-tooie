@@ -20,16 +20,16 @@
 void func_80098408(PlayerState*);
 void func_80098520(PlayerState*, f32);
 void func_80098538(PlayerState*);
-void func_80098590(PlayerState*, f32*);
-f32 player_getPoleBottomHeight(PlayerState*);
-f32 func_80098610(PlayerState*);
-s32 func_8009861C(PlayerState*);
+void player_getClimbBase_pos(PlayerState*, f32*);
+f32 player_getClimbBase_height(PlayerState*);
+f32 player_getLadderAngle(PlayerState*);
+s32 player_getClimbType(PlayerState*);
 f32 player_getPoleThickness(PlayerState*);
 s32 func_80098634();
-f32 player_getPoleTopHeight(PlayerState*);
+f32 player_getClimbTop_height(PlayerState*);
 void func_80098658(PlayerState*, f32*, f32*, f32, s32, s32);
-void func_80098730(PlayerState*, f32*, f32*, f32, s32, s32);
-void func_80098778(PlayerState*, f32*, f32*, f32, s32, s32, f32);
+void player_startPoleClimb(PlayerState*, f32*, f32*, f32, s32, s32);
+void player_startLadderClimb(PlayerState*, f32*, f32*, f32, s32, s32, f32);
 void func_800987CC(PlayerState*);
 void player_exitPoleClimb(PlayerState*);
 

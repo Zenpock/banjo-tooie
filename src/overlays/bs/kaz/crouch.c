@@ -192,7 +192,7 @@ void bskazcrouch_entrypoint_2(PlayerState* self)
 		}
 		break;
 	}
-	if (func_8008DF18(self) != 0)
+	if (bs_trotSlideTimerActive(self))
 	{
 		nextState = _badrone_entrypoint_25(self);
 	}

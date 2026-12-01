@@ -695,7 +695,7 @@ void func_808014A0_bsbswim(PlayerState* self) {
     if (player_inWater(self) == 0) {
         sp1C = 0x74;
     }
-    if (func_8009CC68(self) == 0) {
+    if (bs_getControlState(self) == 0) {
         sp1C = BS_STATE_2B_SWIM_UNDERWATER_KICK;
     }
     bs_setState(self, sp1C);

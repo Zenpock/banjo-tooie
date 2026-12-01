@@ -62,7 +62,7 @@ void func_800989E4(PlayerState* self) {
         return;
     }
     player_getCoords(self, sp2C);
-    if (temp_v0 != 2 && (func_800EFED0((self->unkBC->unkC), self->unkBC->unk0, sp2C) != 0))
+    if (temp_v0 != 2 && (ml_vec3f_within_bounds((self->unkBC->unkC), self->unkBC->unk0, sp2C) != 0))
     {
         return;
     }
@@ -378,6 +378,7 @@ void func_800991B0(PlayerState* self)
         if (sp24 != 0) {
             func_800987CC(self);
         }
+		//Is Idle?
         if (func_8009AD78(self, 4) != 0)
         {
             func_80090A4C(self);
@@ -436,7 +437,7 @@ void func_800991B0(PlayerState* self)
         }
         func_80093448(self);
         func_800A2534(self);
-        if ((cheat_isActive(CHEAT_4_HONEYBACK) != 0) && (func_8008DAA8(self) != 0) && (func_8008E124(self) == 0))
+        if ((cheat_isActive(CHEAT_4_HONEYBACK) != 0) && (func_8008DAA8(self) != 0) && (bs_isUncontrolled(self) == 0))
         {
             func_800A18E8(self);
         }

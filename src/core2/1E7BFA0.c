@@ -171,7 +171,7 @@ u8 func_800A336C(PlayerState* self)
     return self->unkA0->unk3C;
 }
 
-f32 func_800A3378(PlayerState* self)
+f32 bs_get_slope_tolerance(PlayerState* self)
 {
     return self->unkA0->unk38 * 1;
 }
@@ -291,21 +291,21 @@ void func_800A355C(PlayerState* self)
 void func_800A3644(PlayerState* self)
 {
     f32 sp3C;
-    f32 sp38;
+    f32 slopeAngle;
     f32 sp34;
     s32 sp30;
     s32 sp2C;
 
     sp34 = time_getDelta();
-    sp38 = func_800963E4(self);
+	slopeAngle = player_getSlopeAngle(self);
     sp30 = func_80096628(self);
     if (self->unkA0->unk3D != 0)
     {
-        self->unkA0->unk38 = sp38 > 35.0f ? 1.0f : 0.0f;
+        self->unkA0->unk38 = slopeAngle > 35.0f ? 1.0f : 0.0f;
     }
     else
     {
-        sp3C = ml_map_f(sp38, 20.0f, 60.0f, 0.6f, D_80125564);
+        sp3C = ml_map_f(slopeAngle, 20.0f, 60.0f, 0.6f, D_80125564);
         if ((func_80096518(self) == 0) && !(sp30 & 0x50))
         {
             sp2C = func_80096434(self);
@@ -326,11 +326,11 @@ void func_800A3644(PlayerState* self)
         {
             if (sp30 & 0x10)
             {
-                bastatetimer_set(self, BA_STATE_TIMER_ID_5_UNKNOWN, 0.18f);
+                bastatetimer_set(self, BA_STATE_TIMER_ID_5_SLIDE_TIMER, 0.18f);
             }
             else if (sp30 & 0x40)
             {
-                bastatetimer_set(self, BA_STATE_TIMER_ID_6_UNKNOWN, 0.18f);
+                bastatetimer_set(self, BA_STATE_TIMER_ID_6_TROT_SLIDE_TIMER, 0.18f);
             }
         }
     }

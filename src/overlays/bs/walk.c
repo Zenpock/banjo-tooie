@@ -199,7 +199,7 @@ void bswalk_entrypoint_4(PlayerState* self)
             }
         }
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         nextState = _badrone_entrypoint_25(self);
     }
@@ -307,7 +307,7 @@ void bswalk_entrypoint_7(PlayerState* self)
             }
         }
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         var_s1 = _badrone_entrypoint_25(self);
     }
@@ -426,7 +426,7 @@ void bswalk_entrypoint_11(PlayerState* self)
             }
         }
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         nextState = _badrone_entrypoint_25(self);
     }
@@ -572,7 +572,7 @@ void bswalk_entrypoint_15(PlayerState* self)
             }
         }
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         nextState = _badrone_entrypoint_25(self);
     }
@@ -644,7 +644,7 @@ void bswalk_entrypoint_20(PlayerState* self)
     {
         var_s1 = bs_getTypeOfJump(self);
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         var_s1 = _badrone_entrypoint_25(self);
     }

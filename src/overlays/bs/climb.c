@@ -38,11 +38,12 @@ void func_8080005C_bsclimb(PlayerState* self)
 
 void func_808000E8_bsclimb(PlayerState* self)
 {
-	if (func_8009861C(self) == 2)
+	//Ladder
+	if (player_getClimbType(self) == 2)
 	{
 		func_8009D2D8(self, 3);
 	}
-	else
+	else//Pole
 	{
 		func_8009D2D8(self, 6);
 	}
@@ -91,7 +92,7 @@ void bsclimb_entrypoint_0(PlayerState* self) {
 	f32 sp24[3];
 
 	activePlayer_getCoords(sp30);
-	func_80098590(self, sp24);
+	player_getClimbBase_pos(self, sp24);
 	if (bs_matchesPreviousStateType(self, BS_STATETYPE_A_CLIMB) == 0) {
 		func_800F1E6C(sp30, sp24, &sp3C);
 		yaw_setIdeal(self, sp3C);

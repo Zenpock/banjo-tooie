@@ -58,7 +58,7 @@ void func_80800108_bskazhatch(PlayerState* self)
     }
 }
 BanjoStateId func_808001E4_bskazhatch(PlayerState *self) {
-    if (func_8008E124(self) != 0) {
+    if (bs_isUncontrolled(self) != 0) {
         return _badata_entrypoint_32(self);
     }
     return BS_STATE_BB;

@@ -131,7 +131,7 @@ void bsmumcast_entrypoint_3(PlayerState* self)
             }
             if (baanim_isStopped(self) != 0)
             {
-                if (func_8008E124(self) != 0)
+                if (bs_isUncontrolled(self) != 0)
                 {
                     sp24 = _badata_entrypoint_32(self);
                 }

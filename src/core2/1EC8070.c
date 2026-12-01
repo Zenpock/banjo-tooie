@@ -509,7 +509,7 @@ void ml_getdiff_vec3i(s32* arg0, s32* arg1, s32* arg2)
     arg0[2] = (arg1[2] - arg2[2]);
 }
 
-f32 func_800EFB8C(f32* arg0, f32* arg1)
+f32 ml_get_dist_horiz_vec3f(f32* arg0, f32* arg1)
 {
     f32 temp_f0;
     f32 temp_f2;
@@ -518,7 +518,7 @@ f32 func_800EFB8C(f32* arg0, f32* arg1)
     temp_f2 = arg0[2] - arg1[2];
     if ((temp_f0 != 0.0f) || (temp_f2 != 0.0f))
     {
-        return sqrtf((temp_f0 * temp_f0) + (temp_f2 * temp_f2));
+        return sqrtf(SQ(temp_f0) + SQ(temp_f2));
     }
     return 0.0f;
 }
@@ -541,7 +541,7 @@ f32 func_800EFBFC(f32* arg0, f32* arg1) {
     return (sp1C + temp_f0) - (var_f12 * 0.414213568f);
 }
 
-f32 func_800EFC7C(f32* arg0, f32* arg1)
+f32 ml_get_dist_sq_horiz_vec3f(f32* arg0, f32* arg1)
 {
     f32 temp_f12;
     f32 temp_f2;

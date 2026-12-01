@@ -1813,7 +1813,7 @@ void func_80802F00_chdiggerboss(Actor* arg0, s32 arg1)
 	func_808056B8_chdiggerboss(func_80802228_chdiggerboss(arg0));
 	sp44 = character_getActiveIndex();
 	character_getCoords(sp44, sp38);
-	if (func_800EFB8C(sp38, arg0->position) < 550.0f) {
+	if (ml_get_dist_horiz_vec3f(sp38, arg0->position) < 550.0f) {
 		ml_vec3f_getVecFromYaw(sp2C, func_800F1DF4(arg0->position, sp38), 550.0f);
 		ml_vec3f_add(sp2C, arg0->position);
 		sp2C[1] = sp38[1];
@@ -2450,7 +2450,7 @@ void func_80804680_chdiggerboss(Actor* arg0)
 		if (sp5C != -1)
 		{
 			character_getCoords(sp5C, sp50);
-			sp34 = ml_map_f(func_800EFB8C(sp44, sp50), 0.0f, 650.0f, 1400.0f, 100.0f);
+			sp34 = ml_map_f(ml_get_dist_horiz_vec3f(sp44, sp50), 0.0f, 650.0f, 1400.0f, 100.0f);
 			ml_vec3f_getVecFromYaw(sp24, func_800F1DF4(sp44, sp50), sp34);
 			func_800F48BC(sp5C, sp24);
 		}
@@ -2951,7 +2951,7 @@ s32 func_80805DF4_chdiggerboss(Actor* arg0)
 	{
 		sp3C = 1800.0f - (temp_f0 * 250.0f);
 	}
-	if ((sp3C * sp3C) < func_800EFC7C(sp58, temp_s1->position))
+	if ((sp3C * sp3C) < ml_get_dist_sq_horiz_vec3f(sp58, temp_s1->position))
 	{
 		sp34 = temp_s1->position[1];
 		ml_vec3f_getVecFromYaw(temp_s1->position, func_800F1DF4(sp58, temp_s1->position), sp3C);

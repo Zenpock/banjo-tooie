@@ -474,7 +474,7 @@ void func_80801034_bsvan(PlayerState* self) {
     if (bastick_getZone(self) == BS_STICK_ZONE_ID_0) {
         nextState = 0x11A;
     }
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         nextState = _badrone_entrypoint_25(self);
     }
     if (func_8008DD04(self) != 0) {
@@ -629,7 +629,7 @@ void func_8080145C_bsvan(PlayerState* self) {
     {
         nextState = 0x116;
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         nextState = _badrone_entrypoint_25(self);
     }
@@ -757,7 +757,7 @@ void func_80801890_bsvan(PlayerState* self)
         sp20 = yaw_get(self);
         if (yaw_getIdeal(self) == sp20)
         {
-            if (func_8008E124(self) != 0)
+            if (bs_isUncontrolled(self) != 0)
             {
                 nextState = 0x119;
             }

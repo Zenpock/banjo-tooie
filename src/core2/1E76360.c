@@ -162,7 +162,7 @@ BSStateArray D_80117F30[] =
     {0x0095,0x0000,0x001000C0,_bsbtrot_entrypoint_47},
     {0x0096,0x0000,0x00100009,_bsswim_entrypoint_3},
     {0x0097,0x000B,0x0010000A,_bsbswim_entrypoint_11},
-    {0x0098,0x0000,0x00100008,_bsstand_entrypoint_12},
+    {BS_STATE_98_SLIDING,0x0000,0x00100008,_bsstand_entrypoint_12},
     {0x0099,0x0009,0x00000008,_bsbfly_entrypoint_9},
     {0x009A,0x0000,0x000000C8,_bsbtrot_entrypoint_39},
     {0x009B,0x0008,0x00000008,_bsblongleg_entrypoint_31},

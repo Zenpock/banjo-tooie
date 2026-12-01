@@ -242,6 +242,6 @@ s32 func_800D3D58(void) {
     }
 }
 
-s32 func_800D3DA4(void) {
-    return character_getControllerIndex();
+s32 func_800D3DA4(s32 charIndex) {
+    return character_getControllerIndex(charIndex);
 }

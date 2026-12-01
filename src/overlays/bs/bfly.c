@@ -782,7 +782,7 @@ void func_80801AEC_bsbfly(PlayerState* self)
     if (anctrl_isAt(baanim_getAnimCtrlPtr(self), 0.1358f) != 0) {
         func_8009DEC0(self, 0x3FF, 0.6f, 0.7f, 0x2710, 0x2EE0);
     }
-    if (func_8009CC68(self) == 0) {
+    if (bs_getControlState(self) == 0) {
         sp2C = BS_STATE_24_FLYING;
     }
     func_800A0024(self);

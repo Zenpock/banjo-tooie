@@ -5939,9 +5939,9 @@ rom:0x01F72BCC symbol:D_808003D0_chclimbbase reloc:MIPS_HI16
 rom:0x01F72BD4 symbol:D_808003D0_chclimbbase reloc:MIPS_LO16
 rom:0x01F72BD8 symbol:D_80800418_chclimbbase reloc:MIPS_HI16
 rom:0x01F72BE0 symbol:D_80800418_chclimbbase reloc:MIPS_LO16
-rom:0x01F72C1C symbol:func_80800200_chclimbbase reloc:MIPS_32
+rom:0x01F72C1C symbol:chclimbbase_update reloc:MIPS_32
 rom:0x01F72C44 symbol:func_80800128_chclimbbase reloc:MIPS_32
-rom:0x01F72C64 symbol:func_80800200_chclimbbase reloc:MIPS_32
+rom:0x01F72C64 symbol:chclimbbase_update reloc:MIPS_32
 rom:0x01F72C8C symbol:func_80800128_chclimbbase reloc:MIPS_32
 rom:0x01F72D20 symbol:D_80800A10_chbadshad reloc:MIPS_HI16
 rom:0x01F72D28 symbol:D_80800A10_chbadshad reloc:MIPS_LO16

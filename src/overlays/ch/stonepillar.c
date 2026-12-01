@@ -210,7 +210,7 @@ s32 func_80800474_chstonepillar(Actor* arg0)
     {
         return 0;
     }
-    sp28 = func_800EFB8C(arg0->position, temp_s0->unkC);
+    sp28 = ml_get_dist_horiz_vec3f(arg0->position, temp_s0->unkC);
     temp_s0->unk30[0] = func_80102D78(arg0, temp_s0->unkC);
     temp_s0->unk30[1] = (f32)((0.3f * sp28) / 0.5f);
     temp_s0->unk30[2] = 822.00006f;

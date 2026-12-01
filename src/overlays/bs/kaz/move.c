@@ -160,7 +160,7 @@ void bskazmove_entrypoint_3(PlayerState *self) {
         }
     }
 
-    if (func_8008DF18(self) != 0) {
+    if (bs_trotSlideTimerActive(self)) {
         next_state = _badrone_entrypoint_25(self);
     }
 
@@ -332,7 +332,7 @@ void bskazmove_entrypoint_9(PlayerState *self) {
         }
     }
 
-    if (func_8008DF18(self) != 0) {
+    if (bs_trotSlideTimerActive(self)) {
         next_state = _badrone_entrypoint_25(self);
     }
 

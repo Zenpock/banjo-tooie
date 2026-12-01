@@ -49,7 +49,7 @@ f32 player_getGroundHeight(PlayerState *);
 s32 func_80096388(PlayerState *);
 void player_getMovementDelta(PlayerState*, f32*);
 void player_getFloorNormal(PlayerState *, f32[3]);
-f32 func_800963E4(PlayerState*);
+f32 player_getSlopeAngle(PlayerState*);
 s32 func_8009640C(PlayerState*);
 s32 func_80096434(PlayerState *);
 void player_getWallTouchNormal(PlayerState *, f32 *);

@@ -597,7 +597,7 @@ void func_80801588_chclockworkmouse(Actor* actor) {
             f32 sp28[3] = D_80803E3C_chclockworkmouse;
             f32 temp_f0;
             func_800907C0(actor->position);
-            sp28[1] = func_80090010();
+            sp28[1] = activePlayer_getYaw();
             temp_f0 = func_800F1DCC(actor->rotation[1], sp28[1]);
             if ((temp_f0 < -35.0f) || (temp_f0 > 35.0f)) {
                 sp28[1] += temp_f0 * sp38 * 5.0f;
@@ -1254,7 +1254,7 @@ void func_80802CC8_chclockworkmouse(Actor* arg0) {
         func_80802724_chclockworkmouse(arg0, sp34);
         func_808021C4_chclockworkmouse(arg0);
         func_80802C64_chclockworkmouse(arg0, sp34);
-        if (func_80090248() != 0) {
+        if (activePlayer_isStable() != 0) {
             func_808026E0_chclockworkmouse(arg0, 8);
         }
         if (func_80105A5C(arg0) != 0) {

@@ -164,7 +164,7 @@ void bscrouch_entrypoint_1(PlayerState* self)
         }
         break;
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         nextState = _badrone_entrypoint_25(self);
     }

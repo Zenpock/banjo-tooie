@@ -496,7 +496,7 @@ void func_808010DC_bswasher(PlayerState* self) {
     if (bakey_pressed(self, BUTTON_Z) != 0) {
         nextState = 0x38;
     }
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         nextState = _badrone_entrypoint_25(self);
     }
     func_80800300_bswasher(self);
@@ -616,7 +616,7 @@ void func_808014C8_bswasher(PlayerState* self) {
     if ((baanim_isAt(self, 0.1487f) != 0) || (baanim_isAt(self, 0.2737f) != 0)) {
         func_8009DEC0(self, 0x4A1, 0.9f, 1.1f, 0xBB8, 0xFA0);
     }
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         nextState = _badrone_entrypoint_25(self);
     }
     if (func_8008DD04(self) != 0) {

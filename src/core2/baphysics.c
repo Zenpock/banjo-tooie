@@ -56,7 +56,7 @@ void baphysics_regular_movement(PlayerState* self) {
 		player_getFloorNormal(self, sp4C);
 		ml_vec3f_getNormalized(sp40, sp58);
 		sp3C = ml_vec3f_dot_product(sp40, sp4C);
-		sp38 = func_800A3378(self);
+		sp38 = bs_get_slope_tolerance(self);
 		if (sp3C != 0.0f)
 		{
 			if (sp3C < 0.0f)
@@ -148,16 +148,16 @@ void func_8009B1FC(PlayerState* self) {
     self->unkC8->targetPos[1] += self->unkC8->cycleVelocity[1];
 }
 
-void func_8009B27C(PlayerState* self)
+void baphysics_climbing_movement(PlayerState* self)
 {
 	f32 sp3C[3];
 	f32 sp30[3];
-	func_80098590(self, sp30);
+	player_getClimbBase_pos(self, sp30);
 	self->unkC8->targetPos[0] = sp30[0];
 	self->unkC8->targetPos[2] = sp30[2];
-	if (func_8009861C(self) == 2)
+	if (player_getClimbType(self) == 2)
 	{
-		ml_vec3f_getVecFromYaw(sp3C, ml_normalizeAngle_f(func_80098610(self) + 180.0f), -player_getPoleThickness(self));
+		ml_vec3f_getVecFromYaw(sp3C, ml_normalizeAngle_f(player_getLadderAngle(self) + 180.0f), -player_getPoleThickness(self));
 	}
 	else
 	{
@@ -255,7 +255,7 @@ void baphysics_update(PlayerState* self)
 			baphysics_regular_movement(self);
 			break;
 		case BA_PHYSICS_A_CLIMB:
-			func_8009B27C(self);
+			baphysics_climbing_movement(self);
 			break;
 		case 16:
 			_bsfirstp_entrypoint_27(self);

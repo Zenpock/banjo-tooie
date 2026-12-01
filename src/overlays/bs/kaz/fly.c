@@ -684,7 +684,7 @@ void func_80801A38_bskazfly(PlayerState *self) {
         func_8009DEC0(self, 0x3FF, 0.6, 0.7, 10000, 12000);
     }
 
-    if (func_8008E124(self) == 0) {
+    if (bs_isUncontrolled(self) == 0) {
         next_state = BS_STATE_162;
     }
 

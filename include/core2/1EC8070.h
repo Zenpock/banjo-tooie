@@ -51,8 +51,8 @@ void ml_vec3i_assign_value(s32*, s32, s32, s32);
 void ml_vec3f_getVectorOfMagnitude(f32[3], f32[3], f32);
 void ml_getdiff_vec3f(f32*, f32*, f32*);
 void ml_getdiff_vec3i(s32*, s32*, s32*);
-f32 func_800EFB8C(f32*, f32*);
-f32 func_800EFC7C(f32*, f32*);
+f32 ml_get_dist_horiz_vec3f(f32*, f32*);
+f32 ml_get_dist_sq_horiz_vec3f(f32*, f32*);
 void func_800EFCD8(f32[3], f32, f32);
 void ml_vec3f_clear(f32 vec[3]); // ml_vec3f_clear
 void ml_vec3i_clear(s32 vec[3]); // ml_vec3i_clear

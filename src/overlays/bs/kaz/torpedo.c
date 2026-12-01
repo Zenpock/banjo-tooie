@@ -459,7 +459,7 @@ void func_80801400_bskaztorpedo(PlayerState *self) {
     next_state = BS_STATE_0_INVALID;
     func_80091290(self, 80.0f, 1, 0xD);
     if (_baspin_entrypoint_3(self) == 2) {
-        if (func_8008E124(self) != 0) {
+        if (bs_isUncontrolled(self) != 0) {
             next_state = BS_STATE_155;
         } else {
             next_state = BS_STATE_154;

@@ -75,7 +75,7 @@ void func_808001D8_bsmummove(PlayerState *self) {
     if (bakey_pressed(self, BUTTON_A) != 0) {
         next_state = BS_STATE_E8;
     }
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         next_state = _badrone_entrypoint_25(self);
     }
     if (player_inWater(self) != 0) {
@@ -145,7 +145,7 @@ void func_80800444_bsmummove(PlayerState *self) {
     if (bakey_pressed(self, BUTTON_A) != 0) {
         next_state = BS_STATE_E8;
     }
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         next_state = _badrone_entrypoint_25(self);
     }
     if (player_inWater(self) != 0) {

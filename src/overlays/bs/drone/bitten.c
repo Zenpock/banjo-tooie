@@ -132,7 +132,7 @@ void bsdronebitten_entrypoint_8(PlayerState* self)
 BanjoStateId func_80800478_bsdronebitten(PlayerState* self, s32 arg1) {
     BanjoStateId var_v0;
 
-    if (func_8008E124(self) != 0) {
+    if (bs_isUncontrolled(self) != 0) {
         var_v0 = _badata_entrypoint_32(self);
     }
     else {

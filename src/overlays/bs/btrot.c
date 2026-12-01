@@ -264,7 +264,7 @@ BanjoStateId func_808007E0_bsbtrot(PlayerState* self, BanjoStateId arg1)
     {
         arg1 = func_8080075C_bsbtrot(self, arg1);
     }
-    if ((self->unk160.word == 0) && (func_8008DF18(self) != 0))
+    if ((self->unk160.word == 0) && (bs_trotSlideTimerActive(self)))
     {
         arg1 = 0x45;
     }
@@ -460,7 +460,7 @@ void bsbtrot_entrypoint_9(PlayerState* self) {
     if (bakey_pressed(self, BUTTON_A) != 0) {
         var_s1 = func_8080075C_bsbtrot(self, var_s1);
     }
-    if (func_8008DF18(self) != 0) {
+    if (bs_trotSlideTimerActive(self)) {
         var_s1 = 0x45;
     }
     if (player_inWater(self) != 0) {
@@ -558,9 +558,9 @@ void bsbtrot_entrypoint_17(PlayerState* self)
     {
         var_s1 = BS_STATE_2F_FALL;
     }
-    if (func_8008E124(self) != 0)
+    if (bs_isUncontrolled(self) != 0)
     {
-        var_s1 = _badata_entrypoint_30(self, func_8009CC68(self));
+        var_s1 = _badata_entrypoint_30(self, bs_getControlState(self));
     }
     bs_setState(self, var_s1);
 }
@@ -619,7 +619,7 @@ void bsbtrot_entrypoint_21(PlayerState* self) {
     }
     func_8009D658(self);
     self->unk16C = ml_max_f(self->unk16C - time_getDelta(), 0.0f);
-    if (func_8008DF18(self) != 0)
+    if (bs_trotSlideTimerActive(self))
     {
         player_getFloorNormal(self, &sp38);
         func_800F1EA4(&sp38, &sp34);
@@ -758,7 +758,7 @@ void bsbtrot_entrypoint_25(PlayerState* self) {
         if (bakey_pressed(self, BUTTON_A) != 0) {
             nextState = func_8080075C_bsbtrot(self, nextState);
         }
-        if (func_8008DF18(self) != 0) {
+        if (bs_trotSlideTimerActive(self)) {
             nextState = 0x45;
         }
     }

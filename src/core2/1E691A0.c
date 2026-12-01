@@ -128,9 +128,9 @@ s32 activePlayer_getTransformationBit()
     return character_getTransformBit(character_getActiveIndex());
 }
 
-void func_8008FD98(s32 arg0)
+f32 activePlayer_statetimer_get(BaStateTimerId arg0)
 {
-    func_800F549C(character_getActiveIndex(),arg0);
+    return character_statetimer_get(character_getActiveIndex(),arg0);
 }
 
 s32 func_8008FDC4()
@@ -203,7 +203,7 @@ s32 func_8008FFE8()
     return func_800F5EF8(character_getActiveIndex());
 }
 
-f32 func_80090010()
+f32 activePlayer_getYaw()
 {
     return character_getYaw(character_getActiveIndex());
 }
@@ -265,7 +265,7 @@ void func_80090220()
     func_800F6C1C(character_getActiveIndex());
 }
 
-s32 func_80090248()
+s32 activePlayer_isStable()
 {
     character_isStable(character_getActiveIndex());
 }
@@ -350,9 +350,9 @@ void func_800905F8(TransformationId arg0)
     func_800F7E64(character_getActiveIndex(),arg0);
 }
 
-void func_80090624(s32 arg0,s32 arg1)
+void activePlayer_statetimer_set(BaStateTimerId arg0,f32 arg1)
 {
-    func_800F7ECC(character_getActiveIndex(),arg0,arg1);
+    character_statetimer_set(character_getActiveIndex(),arg0,arg1);
 }
 
 void func_80090658(s32 arg0)

@@ -287,7 +287,7 @@ s32 func_8008DDEC(PlayerState* arg0, f32* arg1, f32 arg2)
     f32 sp1C[3];
 
     player_getCoords(arg0, sp1C);
-    return func_800F0064(arg1, arg2, sp1C);
+    return ml_vec3f_within_horizontal_distance(arg1, arg2, sp1C);
 }
 
 s32 func_8008DE24(PlayerState* arg0)
@@ -316,9 +316,9 @@ int func_8008DEA4(PlayerState* arg0, f32* arg1, f32 arg2)
 
 }
 
-int func_8008DF18(PlayerState* self)
+int bs_trotSlideTimerActive(PlayerState* self)
 {
-	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_UNKNOWN) || func_800A3378(self) == 1.0f && func_8009659C(self, 0x40);
+	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_TROT_SLIDE_TIMER) || bs_get_slope_tolerance(self) == 1.0f && func_8009659C(self, 0x40);
 }
 
 int func_8008DF8C(PlayerState* arg0, s32 arg1)
@@ -352,13 +352,13 @@ int func_8008E0E8(PlayerState* self)
 	return (player_isSplitUp(self) && !func_8008E0C8(self));
 }
 
-s32 func_8008E124(PlayerState* self) {
-	return func_8009CC68(self) != 0;
+s32 bs_isUncontrolled(PlayerState* self) {
+	return bs_getControlState(self) != 0;
 }
 
-int func_8008E148(PlayerState* self)
+int bs_slideTimerActive(PlayerState* self)
 {
-	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_5_UNKNOWN) != 0 || func_800A3378(self) == 1.0f;
+	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_5_SLIDE_TIMER) != 0 || bs_get_slope_tolerance(self) == 1.0f;
 }
 
 s32 func_8008E1A0(PlayerState* self) {

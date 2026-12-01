@@ -71,13 +71,13 @@ s32 func_8008DE24(PlayerState *);
 s32 func_8008DE44(s32);
 s32 func_8008DE74(PlayerState*);
 int func_8008DEA4(PlayerState*, f32*, f32);
-int func_8008DF18(PlayerState *);
+int bs_trotSlideTimerActive(PlayerState *);
 int func_8008DF8C(PlayerState *, s32);
 int player_isStable(PlayerState*);
 s32 func_8008E0C8(PlayerState*);
 int func_8008E0E8(PlayerState*);
-s32 func_8008E124(PlayerState*);
-int func_8008E148(PlayerState*);
+s32 bs_isUncontrolled(PlayerState*);
+int bs_slideTimerActive(PlayerState*);
 s32 func_8008E1A0(PlayerState*);
 int func_8008E1C4(PlayerState*);
 //Are we Solo Banjo

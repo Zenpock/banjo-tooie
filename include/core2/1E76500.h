@@ -10,7 +10,7 @@
 #include "core2/1EC8070.h"
 
 s32 func_8009CC18(PlayerState *self, f32[3]);
-s32 func_8009CC68(PlayerState *self);
+s32 bs_getControlState(PlayerState *self);
 void func_8009CC90(PlayerState*);
 void func_8009CCA4(PlayerState*);
 void func_8009CCFC(PlayerState*, s32);

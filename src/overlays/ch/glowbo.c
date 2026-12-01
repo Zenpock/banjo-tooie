@@ -482,7 +482,7 @@ void func_80800B10_chglowbo(Actor* arg0)
         return;
     case 3:
         arg0->unk54 = func_800F1DF4(arg0->position, GLOWBO_DATA(arg0)->unk0);
-        GLOWBO_DATA(arg0)->unk14 = func_800EFB8C(arg0->position, GLOWBO_DATA(arg0)->unk0) / 25.0f;
+        GLOWBO_DATA(arg0)->unk14 = ml_get_dist_horiz_vec3f(arg0->position, GLOWBO_DATA(arg0)->unk0) / 25.0f;
         GLOWBO_DATA(arg0)->unk1C = -80.0f;
         func_80801258_chglowbo(arg0);
         GLOWBO_DATA(arg0)->unk14 = 50.0f;
@@ -567,7 +567,7 @@ void func_80800E28_chglowbo(Actor* arg0)
     {
         arg0->scale = 0.25f;
     }
-    arg0->rotation[1] = (func_80090010() + rand_fBounded(-110.0f, 110.0f));
+    arg0->rotation[1] = (activePlayer_getYaw() + rand_fBounded(-110.0f, 110.0f));
     func_8010D254(sp3C);
     ml_vec3f_getVecFromYaw(GLOWBO_DATA(arg0)->unk0, arg0->rotation[1], 400.0f);
     ml_vec3f_add(GLOWBO_DATA(arg0)->unk0, arg0->position);
@@ -667,7 +667,7 @@ void func_80801258_chglowbo(Actor* arg0)
         sp44[1] = sp44[1] + var_f20;
     }
 
-    GLOWBO_DATA(arg0)->unkC = func_800EFB8C(arg0->position, GLOWBO_DATA(arg0)->unk0);
+    GLOWBO_DATA(arg0)->unkC = ml_get_dist_horiz_vec3f(arg0->position, GLOWBO_DATA(arg0)->unk0);
     if (var_s1 > 0)
     {
         GLOWBO_DATA(arg0)->unkC = (f32)(GLOWBO_DATA(arg0)->unkC / (f32)var_s1);

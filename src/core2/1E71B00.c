@@ -39,11 +39,11 @@ void func_80098538(PlayerState* arg0) {
 	arg0->unkE0->unk2F = 0;
 }
 
-void func_80098590(PlayerState* arg0, f32* arg1) {
+void player_getClimbBase_pos(PlayerState* arg0, f32* arg1) {
 	ml_vec3f_copy(arg1, arg0->unkE0->climbBase);
 }
 
-f32 player_getPoleBottomHeight(PlayerState* self) {
+f32 player_getClimbBase_height(PlayerState* self) {
     return self->unkE0->climbBase[1];
 }
 
@@ -60,11 +60,11 @@ s32 func_800985C4(PlayerState* arg0, f32* arg1)
 	return 1;
 }
 
-f32 func_80098610(PlayerState* self) {
+f32 player_getLadderAngle(PlayerState* self) {
     return self->unkE0->ladderAngle;
 }
 
-s32 func_8009861C(PlayerState* self) {
+s32 player_getClimbType(PlayerState* self) {
     return self->unkE0->climbType;
 }
 
@@ -80,19 +80,19 @@ s32 func_80098640(PlayerState* self) {
     return self->unkE0->unk2D;
 }
 
-f32 player_getPoleTopHeight(PlayerState* self) {
+f32 player_getClimbTop_height(PlayerState* self) {
     return self->unkE0->climbTop[1];
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1E71B00/func_80098658.s")
 
-void func_80098730(PlayerState* arg0, f32* bottom, f32* top, f32 thickness, s32 arg4, s32 arg5)
+void player_startPoleClimb(PlayerState* arg0, f32* bottom, f32* top, f32 thickness, s32 arg4, s32 arg5)
 {
 	func_80098658(arg0, bottom, top, thickness, arg4, arg5);
 	arg0->unkE0->climbType = 1;
 }
 
-void func_80098778(PlayerState* arg0, f32* bottom, f32* top, f32 thickness, s32 arg4, s32 arg5, f32 ladderAngle)
+void player_startLadderClimb(PlayerState* arg0, f32* bottom, f32* top, f32 thickness, s32 arg4, s32 arg5, f32 ladderAngle)
 {
 	func_80098658(arg0, bottom, top, thickness, arg4, arg5);
 	arg0->unkE0->climbType = 2;

@@ -915,7 +915,7 @@ void func_80801D50_chhandcart(Actor* arg0)
         f32 sp28[3] = D_80804DB8_chhandcart;
         f32 temp_f0;
         func_800907C0(arg0->position);
-        sp28[1] = func_80090010();
+        sp28[1] = activePlayer_getYaw();
         temp_f0 = func_800F1DCC(arg0->rotation[1], sp28[1]);
         if ((temp_f0 < -35.0f) || (temp_f0 > 35.0f))
         {
@@ -1863,7 +1863,7 @@ void func_80803794_chhandcart(Actor* arg0)
         func_80803218_chhandcart(arg0, sp40);
         func_80802BC8_chhandcart(arg0);
         func_80803730_chhandcart(arg0, sp40);
-        if (func_80090248() != 0)
+        if (activePlayer_isStable() != 0)
         {
             func_808031D0_chhandcart(arg0, 8);
         }

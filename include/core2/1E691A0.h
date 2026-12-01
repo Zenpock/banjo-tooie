@@ -31,14 +31,14 @@ f32 func_8008FEF0();
 void activePlayer_getRotation(f32*);
 void activePlayer_get_velocity_vec3f(f32*);
 s32 func_8008FFE8();
-f32 func_80090010(void);
+f32 activePlayer_getYaw(void);
 s32 func_80090080();
 void func_800900D0(s32);
 s32 func_80090128();
 //Does the current character match given transformation
 s32 activePlayer_includedInTransformMask(s32); 
 s32 func_800901CC(f32*, f32);
-s32 func_80090248(void);
+s32 activePlayer_isStable(void);
 s32 func_80090270(void);
 s32 func_800902E4(f32*, f32, s32, Actor**);
 void func_8009032C(s32);
