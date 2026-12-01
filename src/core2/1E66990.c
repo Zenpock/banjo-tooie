@@ -282,12 +282,12 @@ s32 func_8008DD90(PlayerState* self) {
     return 0;
 }
 
-s32 func_8008DDEC(PlayerState* arg0, f32* arg1, f32 arg2)
+s32 player_within_horiz_dist(PlayerState* self, f32* point, f32 dist)
 {
-    f32 sp1C[3];
+    f32 coords[3];
 
-    player_getCoords(arg0, sp1C);
-    return ml_vec3f_within_horizontal_distance(arg1, arg2, sp1C);
+    player_getCoords(self, sp1C);
+    return ml_vec3f_within_horizontal_distance(point, dist, coords);
 }
 
 s32 func_8008DE24(PlayerState* arg0)

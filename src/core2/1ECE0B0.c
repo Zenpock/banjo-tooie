@@ -1208,10 +1208,12 @@ s32 func_800F71D4(u32 arg0)
     return func_8008E37C(D_80135490.unk0[arg0]);
 }
 
-s32 func_800F7200(s32 arg0, f32* arg1, f32 arg2, s32 arg3, s32 arg4) {
+s32 func_800F7200(s32 charIndex, f32* point, f32 dist, s32 arg3, s32 arg4) 
+{
     PlayerState* sp1C;
-    sp1C = D_80135490.unk0[arg0];
-    if ((arg2 < 0.0f) || (func_8008DDEC(sp1C, arg1, arg2) != 0)) {
+    sp1C = D_80135490.unk0[charIndex];
+    if ((dist < 0.0f) || (player_within_horiz_dist(sp1C, point, dist) != 0))
+	{
         return func_8008F568(sp1C, arg3, arg4);
     }
     return 0;
@@ -1702,7 +1704,7 @@ void func_800F83B8(s32 arg0)
     func_800A3514(D_80135490.unk0[arg0]);
 }
 
-void func_800F83E4(s32 arg0, f32 arg1) {
+void character_set_vertical_velocity(s32 arg0, f32 arg1) {
     baphysics_set_vertical_velocity(D_80135490.unk0[arg0], arg1);
 }
 
@@ -1711,7 +1713,7 @@ void func_800F8418(s32 arg0, f32* arg1)
     func_800F4648(D_80135490.unk0[arg0],arg1);
 }
 
-void func_800F8444(s32 arg0, f32* arg1) {
+void character_setIdealRotation(s32 arg0, f32* arg1) {
     PlayerState* temp = D_80135490.unk0[arg0];
     bapitch_setIdeal(temp, arg1[0]);
     yaw_setIdeal(temp, arg1[1]);

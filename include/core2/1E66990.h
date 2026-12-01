@@ -66,7 +66,7 @@ int func_8008DC90(PlayerState*, f32*, f32);
 int func_8008DD04(PlayerState *);
 s32 player_inFirstPState(PlayerState*);
 s32 func_8008DD90(PlayerState*);
-s32 func_8008DDEC(PlayerState*, f32*, f32);
+s32 player_within_horiz_dist(PlayerState*, f32*, f32);
 s32 func_8008DE24(PlayerState *);
 s32 func_8008DE44(s32);
 s32 func_8008DE74(PlayerState*);

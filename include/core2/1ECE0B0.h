@@ -256,7 +256,7 @@ void func_800F82D4(s32, s32);
 void func_800F8300(s32, s32, f32*);
 void character_setRotation(s32, f32*);
 void func_800F8418(s32, f32*);
-void func_800F8444(s32, f32*);
+void character_setIdealRotation(s32, f32*);
 void func_800F86C4(s32, TransformationId);
 void func_800F8804(s32, f32*);
 void func_800F8850();
