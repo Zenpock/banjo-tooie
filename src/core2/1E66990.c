@@ -286,7 +286,7 @@ s32 player_within_horiz_dist(PlayerState* self, f32* point, f32 dist)
 {
     f32 coords[3];
 
-    player_getCoords(self, sp1C);
+    player_getCoords(self, coords);
     return ml_vec3f_within_horizontal_distance(point, dist, coords);
 }
 

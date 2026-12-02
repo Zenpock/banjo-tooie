@@ -133,7 +133,7 @@ void func_800C334C(u8 id, s32);
 void func_800C33DC(u8 id, s32);
 void func_800C3418(u8 id, s32);
 void func_800C3584(u8, f32, f32);
-void func_800C35E8(u8, s32);
+void func_800C35E8(u8, f32[3]);
 void func_800C368C(u8 id, s32);
 void func_800C36F4(u8 id, s32);
 void func_800C3730(u8 id, f32, f32, f32);

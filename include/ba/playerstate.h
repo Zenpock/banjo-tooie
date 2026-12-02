@@ -447,6 +447,33 @@ typedef struct ba_unknown_114_s {
 	s8 unkF2;
 	s8 unkF3;
 } BaUnknown114;
+
+typedef struct ba_sub_s {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    u8 unkC;
+    u8 unkD;
+    u8 unkE;
+    u8 unkF;
+    f32 unk10;
+    f32 unk14;
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    f32 unk24;
+    s32 unk28;
+    ActorMarker* unk2C[10];
+    f32 unk54;
+    f32 unk58;
+    u8 unk5C;
+    u8 unk5D;
+    u8 unk5E;
+    u8 unk5F;
+    f32 unk60;
+    f32 unk64;
+    f32 unk68;
+} BaSub;
 typedef struct ba_unknown_134_s {
     f32 unk0;
     f32 unk4;
@@ -603,7 +630,8 @@ typedef struct player_state_s {
     /* 0x120 */ struct bs_state_s *state;
     u8 pad124[4];
     /* 0x128 */ struct ba_stick_s *stick;
-    u8 pad12C[0x8];
+    u8 pad12C[0x4];
+    /* 0x130 */ BaSub* sub;
     /* 0x134 */ BaUnknown134* swim;
     /* 0x138 */ BaUnknown138* unk138;
     /* 0x13C */ struct ba_timer_s *timer;
@@ -643,6 +671,7 @@ typedef struct player_state_s {
         /* 0x188 */ BsKazFly* kazfly;
         /* 0x188 */ BsFirstP* firstp;
         /* 0x188 */ BsVan* bsvan;
+        /* 0x188 */ void* stateMem;
     };
     s32 unk18C;
 	union {

@@ -18,6 +18,6 @@ typedef struct ba_wobble_s {
 } BaWobble;
 
 void bawobble_entrypoint_4(PlayerState *self, f32 arg1, f32 arg2);
-
-
+void _bawobble_entrypoint_2(PlayerState*);
+void _bawobble_entrypoint_3(PlayerState*);
 #endif 
