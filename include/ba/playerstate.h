@@ -405,6 +405,18 @@ typedef struct ba_unknown_E8_s {
 	f32 unk4;
 	f32 unk8;
 } ba_unknown_E8_s;
+typedef struct BaReact_2 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} BaReact_2;
+typedef struct BaReact {
+    BaReact_2* unk0;
+} BaReact;
 typedef struct ba_unknown_F0_sUNK0
 {
 	u8 unk0;
@@ -654,7 +666,7 @@ typedef struct player_state_s {
     /* 0xE0 */ ba_unknown_E0_s* unkE0;
     /* 0xE4 */ PositionInfo* posInfo;
 	/* 0xE8 */ ba_unknown_E8_s* unkE8;
-	u8 padEC[0x4];
+    /* 0xEC */ BaReact* react;
 	/* 0xF0 */ ba_unknown_F0_s* unkF0;
     /* 0xF4 */ struct ba_roll_s *roll;
     /* 0xF8 */ struct ba_yaw_s *yaw;

@@ -516,7 +516,7 @@ void func_8009332C(PlayerState* arg0, f32 arg1)
     arg0->unk50->unk3C = arg1;
 }
 
-void func_8009333C(PlayerState* arg0, f32* arg1)
+void func_8009333C(PlayerState* arg0, f32 arg1[3])
 {
     ml_vec3f_copy(arg0->unk50->unk44, arg1);
 }

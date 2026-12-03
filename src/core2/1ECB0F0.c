@@ -128,7 +128,7 @@ s32 func_800F1B78(f32* arg0, f32* arg1, f32 arg2, f32 arg3) {
     return sp2C;
 }
 
-f32 func_800F1C98(f32* arg0, f32* arg1) {
+f32 func_800F1C98(f32 arg0[3], f32 arg1[3]) {
     f32 sp2C;
     f32 sp28;
     f32 sp1C[3];
