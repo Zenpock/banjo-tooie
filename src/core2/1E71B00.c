@@ -84,7 +84,20 @@ f32 player_getClimbTop_height(PlayerState* self) {
     return self->unkE0->climbTop[1];
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E71B00/func_80098658.s")
+void func_80098658(PlayerState* arg0, f32 arg1[3], f32 arg2[3], f32 arg3, s32 arg4, s32 arg5)
+{
+	if (arg0->unkE0->climbStaleTimer > 0.0f && arg0->unkE0->unk1C[0] == arg1[0] && arg0->unkE0->unk1C[1] == arg1[1] && arg0->unkE0->unk1C[2] == arg1[2])
+	{
+		return;
+	}
+
+	ml_vec3f_copy(arg0->unkE0->climbBase, arg1);
+	ml_vec3f_copy(arg0->unkE0->climbTop, arg2);
+	arg0->unkE0->poleThickness = arg3;
+	arg0->unkE0->unk2D = arg4;
+	arg0->unkE0->unk2F = arg5;
+	arg0->unkE0->shouldLatch = 1;
+}
 
 void player_startPoleClimb(PlayerState* arg0, f32* bottom, f32* top, f32 thickness, s32 arg4, s32 arg5)
 {

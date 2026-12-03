@@ -9,7 +9,7 @@ void basub_entrypoint_15(PlayerState*, s32);
 
 s32 basub_entrypoint_0() 
 {
-    return 0x6C;
+    return sizeof(BaSub);
 }
 
 void func_80800008_basub(PlayerState* self, s32 arg1)
@@ -294,7 +294,32 @@ void basub_entrypoint_13(PlayerState* self, f32 arg1) {
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ba/sub/basub_entrypoint_14.s")
+void basub_entrypoint_14(PlayerState* self)
+{
+    f32 temp;
+    f32 gameSpeed;
+    f32 sp44[3];
+    Unkfunc_800E0960_1* sp40;
+
+    gameSpeed = time_getDelta();
+    sp40 = func_80092AD8(self);
+    func_800E0AF0(sp40, 1.0f);
+    ml_timer_update(&self->sub->unk4, gameSpeed);
+    temp = MIN(gameSpeed, self->sub->unk1C);
+    self->sub->unk1C -= temp;
+    self->sub->unk20 += self->sub->unk24 * gameSpeed;
+    func_800E0AFC(sp40, 0x2AU, 1.0f, 0.0f, 0.0f, self->sub->unk20);
+    self->sub->unk14 = func_800F15F8(self->sub->unk14, self->sub->unk18, 450.0f * gameSpeed);
+    func_800E0AFC(sp40, 0x41U, 1.0f, self->sub->unk14, 0.0f, 0.0f);
+    func_800E0AFC(sp40, 0x43U, 1.0f, self->sub->unk14, 0.0f, 0.0f);
+    player_getCoords(self, sp44);
+    func_800C35E8(self->sub->unkC, sp44);
+    func_800C33DC(self->sub->unkC, 0);
+    func_800C368C(self->sub->unkC, 0);
+    func_800C31DC(self->sub->unkC, self->sub->unk10);
+    func_800C3BDC(self->sub->unkC);
+    func_80800110_basub(self);
+}
 
 void basub_entrypoint_15(PlayerState* self, s32 arg1) 
 {

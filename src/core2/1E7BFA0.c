@@ -121,7 +121,7 @@ TransformationId player_getTransformation(PlayerState* self)
 
 s32 func_800A3280(PlayerState* self)
 {
-    return (s32)self->unkA0->unk2A;
+    return self->unkA0->unk2A;
 }
 
 f32 func_800A328C(PlayerState* self)
@@ -136,7 +136,7 @@ f32 func_800A3298(PlayerState* self)
 
 void func_800A32C4(PlayerState* self, f32* arg1) { ml_vec3f_copy(arg1, self->unkA0->unk0); }
 
-u8 func_800A32EC(PlayerState* self)
+s32 func_800A32EC(PlayerState* self)
 {
     return self->unkA0->unk2B;
 }

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ba/shoessuck.h"
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/ba/shoessuck/bashoessuck_entrypoint_0.s")
 
@@ -6,7 +6,7 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/ba/shoessuck/bashoessuck_entrypoint_2.s")
 
-void bashoessuck_entrypoint_3(s32 arg0)
+void bashoessuck_entrypoint_3(PlayerState* arg0)
 {
     func_800961AC(arg0,0xA);
 }

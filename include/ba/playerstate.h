@@ -428,6 +428,29 @@ typedef struct ba_shoes_s {
     u8 unk4;
     //Size 0x18
 } ba_shoes_s;
+typedef struct BaSnowball {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    u8 unk14;
+    u8 unk15;
+    u8 unk16;
+    u8 unk17;
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    f32 unk24;
+    u8 unk28;
+    u8 unk29;
+    u8 unk2A;
+    u8 unk2B;
+    u8 unk2C;
+    u8 unk2D;
+    u8 unk2E;
+    u8 unk2F;
+} BaSnowball;
 typedef struct ba_unknown_114_2_s {
     f32 unk0;
     s16 unk4;
@@ -447,6 +470,21 @@ typedef struct ba_unknown_114_s {
 	s8 unkF2;
 	s8 unkF3;
 } BaUnknown114;
+typedef struct BaSpin {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    f32 unk4;
+} BaSpin;
+typedef struct BaSquash {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    f32 unk4;
+    f32 unk8;
+} BaSquash;
 
 typedef struct ba_sub_s {
     f32 unk0;
@@ -624,9 +662,10 @@ typedef struct player_state_s {
     /* 0x100 */ s32* unk100;
     u8 pad104[0x8];
     /* 0x10C */ ba_shoes_s* shoes;
-    u8 pad110[0x4];
+    /* 0x110 */ BaSnowball* snowball;
     /* 0x114 */ BaUnknown114* unk114;
-    u8 pad118[0x8];
+    /* 0x11C */ BaSpin* spin;
+    /* 0x11C */ BaSquash* squash;
     /* 0x120 */ struct bs_state_s *state;
     u8 pad124[4];
     /* 0x128 */ struct ba_stick_s *stick;

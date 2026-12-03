@@ -6,7 +6,7 @@
 #include "common.h"
 #include "ba/playerstate.h"
 #include "ba/anim.h"
-#include "ba/snowll.h"
+#include "ba/snowball.h"
 #include "ba/bounce.h"
 #include "ba/drone.h"
 #include "ba/flag.h"

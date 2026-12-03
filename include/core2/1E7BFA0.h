@@ -11,7 +11,7 @@
 #include "ba/shake.h"
 #include "ba/shoes.h"
 #include "ba/snowball.h"
-#include "ba/snowll.h"
+#include "ba/snowball.h"
 #include "ba/statetimer.h"
 #include "core2/1E66990.h"
 #include "core2/1E691A0.h"
@@ -55,6 +55,7 @@ s32 func_800A3280();
 f32 func_800A328C(PlayerState*);
 f32 func_800A3298(PlayerState *);
 void func_800A32C4(PlayerState *, f32[3]);
+s32 func_800A32EC(PlayerState*);
 ActorMarker* func_800A32F8(PlayerState*);
 s32 bs_isBKTogether(PlayerState*);
 f32 bs_get_slope_tolerance(PlayerState*);
