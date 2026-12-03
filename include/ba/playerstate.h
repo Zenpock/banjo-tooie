@@ -371,7 +371,21 @@ typedef struct ba_unknown_C8_s {
     f32 unkAC[3];
     f32 unkB8[3];
 } ba_unknown_C8_s;
-
+typedef struct BaMum {
+    f32 unk0;
+    f32 unk4;
+} BaMum;
+typedef struct BaPackCtrl {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10[3];
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    u8 unk1F;
+} BaPackCtrl;
 typedef struct ba_unknown_DC_s {
     f32 unk0;
     f32 unk4;
@@ -661,7 +675,10 @@ typedef struct player_state_s {
     /* 0xC0 */ struct ba_unknown_C0_s *unkC0; // 1E72EA0
     /* 0xC4 */ u8 *unkC4;
     /* 0xC8 */ struct ba_unknown_C8_s *unkC8;
-    u8 padCC[0xDC - 0xCC];
+    u8 padCC[0x4];
+    /* 0xD0 */ BaMum* mum;
+    u8 padD4[0x4];
+    /* 0xD8 */ BaPackCtrl* packctrl;
     /* 0xDC */ ba_unknown_DC_s* unkDC;
     /* 0xE0 */ ba_unknown_E0_s* unkE0;
     /* 0xE4 */ PositionInfo* posInfo;
