@@ -29,6 +29,7 @@ void activePlayer_getCoords(f32*);
 void func_8008FE94(s32, f32*);
 f32 func_8008FEF0();
 void activePlayer_getRotation(f32*);
+s32 func_8008FF94();
 void activePlayer_get_velocity_vec3f(f32*);
 s32 func_8008FFE8();
 f32 activePlayer_getYaw(void);

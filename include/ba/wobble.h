@@ -25,4 +25,5 @@ void bawobble_entrypoint_4(PlayerState* self, f32 arg1, f32 arg2);
 void _bawobble_entrypoint_5(PlayerState*, f32, f32);
 void _bawobble_entrypoint_6(PlayerState*);
 void _bawobble_entrypoint_7(PlayerState*);
+void _bawobble_entrypoint_8(PlayerState*);
 #endif 

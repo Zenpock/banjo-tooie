@@ -1,9 +1,38 @@
 #include "ba/shoessuck.h"
 
+extern f32 D_80800740_bashoessuck[8 * 6];
 extern PropId D_80800800_bashoessuck[];
 
-s32 bashoessuck_entrypoint_0(PlayerState*, f32*);
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ba/shoessuck/bashoessuck_entrypoint_0.s")
+s32 bashoessuck_entrypoint_0(PlayerState* arg0, f32* arg1)
+{
+	s32 pad;
+	f32 sp80[3];
+	f32 sp74[3];
+	f32 sp68[3];
+	f32 sp5C[3];
+	s32 index;
+	s32 index2;
+	player_getCoords(arg0, sp80);
+	for (index2 = 0; index2 < 8; index2++)
+	{
+		for (index = 0; index < 3; index++)
+		{
+			sp74[index] = sp80[index] + D_80800740_bashoessuck[index2 * 6 + index];
+		}
+		for (index = 0; index < 3; index++)
+		{
+			sp68[index] = sp80[index] + D_80800740_bashoessuck[index2 * 6 + index + 3];
+		}
+		if ((func_800C6A7C(sp74, sp68, sp5C, 0x20020) != 0) && (sp5C[1] < 0.8f))
+		{
+			ml_vec3f_copy(arg1, sp5C);
+			return 1;
+		}
+	}
+	ml_vec3f_assign_value(arg1, 0.0f, 1.0f, 0.0f);
+	return 0;
+}
+
 
 void bashoessuck_entrypoint_1(PlayerState* self, f32* arg1)
 {

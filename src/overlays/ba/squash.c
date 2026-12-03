@@ -1,5 +1,8 @@
 #include "ba/squash.h"
 
+extern s32 D_808006B0_basquash;
+extern s32 D_808006C4_basquash[][3];
+
 void func_80800140_basquash(PlayerState*);
 
 s32 basquash_entrypoint_0() 
@@ -43,8 +46,23 @@ void basquash_entrypoint_3(PlayerState* self, s32 arg1)
     func_80800008_basquash(self, 2);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ba/squash/func_80800140_basquash.s")
-
+void func_80800140_basquash(PlayerState* self)
+{
+	f32 temp;
+	s32 pad;
+	f32 sp2C;
+	f32 sp28;
+	s32 temp_f10;
+	temp_f10 = (self->squash->unk4 / 0.56666666f);
+	if (temp_f10 != self->squash->unk0)
+	{
+		func_8009D454(self, func_8009D454(self, 0, &D_808006B0_basquash) & 0xFF, D_808006C4_basquash[temp_f10]);
+	}
+	self->squash->unk0 = temp_f10;
+	sp2C = ml_remainder_f(self->squash->unk4, 0.56666666f);
+	sp28 = func_80013970(ml_quotient_fractional_f(sp2C, 0.15f) * 360.0f);
+	self->squash->unk8 = (ml_map_f(sp2C, 0.0f, 0.56666666f, 0.0f, 0.6f) * (0, sp28)) + (f32)temp_f10 / 3.0f;
+}
 
 void func_80800260_basquash(PlayerState* self)
 {

@@ -38,6 +38,7 @@ void _basnowball_entrypoint_7(PlayerState*);
 void _basnowball_entrypoint_8(PlayerState*, s32);
 void _basnowball_entrypoint_9(PlayerState*, f32);
 void _basnowball_entrypoint_10(PlayerState*);
+void _basnowball_entrypoint_11(s32 arg0);
 void _basnowball_entrypoint_12(PlayerState*);
 
 #endif

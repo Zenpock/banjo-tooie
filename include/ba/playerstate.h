@@ -277,6 +277,18 @@ typedef struct ba_unknown_6C_s {
 	u8 unk13;
 } BaUnknown6C;
 
+typedef struct BaFlameLine {
+	f32 unk0[3];
+	f32 unkC[3];
+	f32 unk18;
+	s32 unk1C;
+	u8 unk20;
+	u8 unk21;
+	u8 unk22;
+	u8 unk23;
+	s32 unk24;
+} BaFlameLine;
+
 typedef struct ba_unknown_8C_s {
     f32 unk0;
     f32 unk4;
@@ -287,6 +299,19 @@ typedef struct ba_unknown_8C_s {
     s16 unkC;
     u8 unkE;
 } BaUnknown8C;
+typedef struct BaFpCtrl {
+	s32 unk0;
+	f32 unk4[3];
+	u8 unk10;
+	u8 unk11;
+	u8 unk12;
+	u8 unk13;
+	u8 unk14;
+	u8 unk15;
+	u8 unk16;
+	u8 unk17;
+	f32 unk18;
+} BaFpCtrl;
 
 typedef struct ba_hold_s {
     f32 unk0;
@@ -326,6 +351,35 @@ typedef struct ba_unkA0_s {
     u8 unk56;
     u8 unk57;
 } ba_unkA0_s;
+typedef struct BaInvisible_2 {
+	f32 unk0;
+	f32 unk4;
+	f32 unk8;
+	f32 unkC;
+	f32 unk10;
+	f32 unk14;
+	f32 unk18;
+	u8 unk1C;
+	u8 unk1D;
+	u8 unk1E;
+	u8 unk1F;
+	f32 unk20;
+	f32 unk24;
+	f32 unk28;
+	f32 unk2C;
+}BaInvisible_2;
+typedef struct BaInvisible {
+	f32 unk0;
+	f32 unk4;
+	f32 unk8;
+	f32 unkC;
+	f32 unk10;
+	f32 unk14;
+	f32 unk18;
+	BaInvisible_2 unk1C[2];
+} BaInvisible;
+
+
 typedef struct ba_unknown_AC_s {
     u8 pad0[0x28];
     s8 unk28;
@@ -334,6 +388,24 @@ typedef struct ba_unknown_AC_s {
     s8 unk2B;
     f32 unk2C;
 } ba_unknown_AC_s;
+
+typedef struct BaKazTorpedo {
+	f32 unk0;
+	f32 unk4;
+	f32 unk8;
+	u8 unkC;
+	u8 unkD;
+	u8 unkE;
+	u8 unkF;
+	f32 unk10;
+	f32 unk14;
+	f32 unk18;
+	u8 unk1C;
+	u8 unk1D;
+	u8 unk1E;
+	u8 unk1F;
+} BaKazTorpedo;
+
 typedef struct ba_unknown_B8_s {
     void (*unk0)(s32);
     s32 unk4;
@@ -447,12 +519,18 @@ typedef struct ba_unknown_F0_s {
 	u8 unk83;
 } ba_unknown_F0_s;
 typedef struct ba_shoes_s {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
+    f32 unk0;
     u8 unk4;
-    //Size 0x18
+	u8 unk5;
+	u8 unk6;
+	u8 unk7;
+	void (*unk8)(void*, s32, s32); //Arg0 is PlayerState*
+	void (*unkC)(void*, s32); //Arg0 is PlayerState*
+	u8 unk10;
+	u8 unk11;
+	u8 unk12;
+	u8 unk13;
+	f32 unk14;
 } ba_shoes_s;
 typedef struct BaSnowball {
     f32 unk0;
@@ -659,17 +737,19 @@ typedef struct player_state_s {
 	struct ba_unknown_6C_s* unk6C;
 	u8 pad70[0x10];
     /* 0x80 */ struct ba_flag_s *flag;
-    u8 pad84[0x8];
+	/* 0x84 */ BaFlameLine* flameLine;
+    u8 pad88[0x4];
     /* 0x8C */ struct ba_unknown_8C_s* unk8C;
-    u8 pad90[0x4];
+	/* 0x90 */ BaFpCtrl* fpctrl;
     /* 0x94 */ struct ba_unknown_94_s* unk94; //Player mesh collisions?
     /* 0x98 */ struct ba_unknown_98_s* unk98;
     /* 0x9C */ BaHold* hold;
     /* 0xA0 */ ba_unkA0_s* unkA0;
     /* 0xA4 */ struct ba_input_s *input;
-    u8 padA8[0x4];
+	/* 0xA8 */ BaInvisible* invisible;
     /* 0xAC */ ba_unknown_AC_s* unkAC;
-    u8 padB0[0x8];
+	/* 0xB0 */ BaKazTorpedo* kazTorpedo;
+    u8 padB4[0x4];
     /* 0xB8 */ struct ba_unknown_B8_s* unkB8;
     /* 0xBC */ struct ba_unknown_BC_s* unkBC;
     /* 0xC0 */ struct ba_unknown_C0_s *unkC0; // 1E72EA0

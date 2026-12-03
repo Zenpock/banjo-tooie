@@ -51,5 +51,5 @@ void func_800A4D6C(PlayerState*, f32, f32);
 void func_800A4DA4(PlayerState *, s32);
 void func_800A4DFC(PlayerState *, s32);
 void func_800A4E30(PlayerState *);
-
+void func_800A4EC8(PlayerState*);
 #endif // __CORE2_1E7D460_H__

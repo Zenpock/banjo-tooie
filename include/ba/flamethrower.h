@@ -4,6 +4,7 @@
 #include "common.h"
 
 #include "ba/playerstate.h"
+#include "core2/1ECA640.h"
 
 s32 baflamethrower_entrypoint_0(void);
 // func_80800008_baflamethrower

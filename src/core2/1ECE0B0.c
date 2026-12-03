@@ -1026,7 +1026,7 @@ int func_800F6AA4(s32 charIndex) {
     return temp_v0 == BS_STATE_1B_WONDERWING_IDLE || temp_v0 == BS_STATE_1C_WONDERWING_WALK || temp_v0 == BS_STATE_1D_WONDERWING_JUMP || temp_v0 == BS_STATE_1E_WONDERWING_EXIT || temp_v0 == BS_STATE_1A_WONDERWING_START || temp_v0 == 0xA4 || temp_v0 == 0xA5;
 }
 
-u8 func_800F6B34(void) {
+s32 func_800F6B34(void) {
 	return D_801354DA;
 }
 

@@ -326,7 +326,7 @@ void func_80092C48(PlayerState* arg0,f32* arg1)
     func_800921E0(arg0,0x7,arg1);
 }
 
-void func_80092C6C(s32 arg0,s32 arg1)
+void func_80092C6C(PlayerState* arg0, f32* arg1)
 {
     func_800921E0(arg0,0x6,arg1);
 }

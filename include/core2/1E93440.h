@@ -80,6 +80,7 @@ void func_800BA660(unkStruct800BA198*, s32, s16);
 void func_800BA670(unkStruct800BA198*, s32);
 void func_800BA6B0(s32, s16, s16, s16, s16, s16, s16);
 void func_800BA714(unkStruct800BA198*, s16, s16);
+void func_800BA730(unkStruct800BA198*, s16, s16, s16, s16);
 void func_800BA75C(s32, f32*);
 void func_800BA77C(s32, s16, s16, s16);
 void func_800BA7C4(unkStruct800BA198*, f32, f32);
