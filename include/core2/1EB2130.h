@@ -4,5 +4,6 @@
 #include "common.h"
 #include "freelist.h"
 
+f32 func_800D8840(s32);
 
 #endif

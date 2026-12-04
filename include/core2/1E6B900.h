@@ -124,6 +124,7 @@ void func_80094AB4(PlayerState*);
 s32 func_80094B14(PlayerState *);
 //Do we have eggs for current type
 s32 func_80094BC0(PlayerState *);
+void func_80094C0C(PlayerState*);
 s32 func_80094C64(PlayerState*, s32);
 void func_80094C88(PlayerState*);
 s32 func_80094DA8(PlayerState*);

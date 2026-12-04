@@ -276,19 +276,35 @@ typedef struct ba_unknown_6C_s {
 	u8 unk12;
 	u8 unk13;
 } BaUnknown6C;
-
 typedef struct BaFlameLine {
+    f32 unk0[3];
+    f32 unkC[3];
+    f32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 unk22;
+    u8 unk23;
+    s32 unk24;
+} BaFlameLine;
+typedef struct BaEggSetup {
 	f32 unk0[3];
 	f32 unkC[3];
-	f32 unk18;
-	s32 unk1C;
-	u8 unk20;
-	u8 unk21;
-	u8 unk22;
-	u8 unk23;
-	s32 unk24;
-} BaFlameLine;
-
+	f32 unk18[3];
+    u8 unk24;
+    u8 unk25;
+    u8 unk26;
+    u8 unk27;
+} BaEggSetup;
+typedef struct BaFlameThrower {
+    void(*unk0)(void*,f32*, f32*);//PlayerState* arg0
+    f32 unk4;
+    f32 unk8;
+    u8 unkC;
+    u8 unkD;
+    u8 unkE;
+    u8 unkF;
+} BaFlameThrower;
 typedef struct ba_unknown_8C_s {
     f32 unk0;
     f32 unk4;
@@ -438,8 +454,30 @@ typedef struct ba_unknown_C8_s {
 	f32 unk48;
 	f32 unk4C;
 	f32 unk50;
-	f32 unk54;
-    u8 pad58[0x54];
+	u8 unk54;
+    u8 unk55;
+    u8 unk56;
+    u8 unk57;
+    f32 unk58[3];
+    f32 unk64[3];
+    f32 unk70;
+    f32 unk74;
+    f32 unk78;
+    void (*unk7C)(PlayerState*, f32*, f32);
+    f32 (*unk80) (PlayerState*, f32);
+    s32 unk80;
+    f32 unk84;
+    f32 unk88;
+    f32 unk8C;
+    u8 unk90;
+    u8 unk91;
+    u8 unk92;
+    u8 unk93;
+    s16 unk94;
+    s16 unk96;
+    f32 unk98;
+    f32 unk9C[3];
+    f32 unkA8;
     f32 unkAC[3];
     f32 unkB8[3];
 } ba_unknown_C8_s;
@@ -735,10 +773,11 @@ typedef struct player_state_s {
     u8* unk64;
     /* 0x68 */ BaCursor* cursor;
 	struct ba_unknown_6C_s* unk6C;
-	u8 pad70[0x10];
+    /* 0x70 */ BaEggSetup* eggSetup;
+	u8 pad74[0xC];
     /* 0x80 */ struct ba_flag_s *flag;
 	/* 0x84 */ BaFlameLine* flameLine;
-    u8 pad88[0x4];
+    /* 0x88 */ BaFlameThrower* flameThrower;
     /* 0x8C */ struct ba_unknown_8C_s* unk8C;
 	/* 0x90 */ BaFpCtrl* fpctrl;
     /* 0x94 */ struct ba_unknown_94_s* unk94; //Player mesh collisions?
