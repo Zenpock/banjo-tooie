@@ -463,9 +463,8 @@ typedef struct ba_unknown_C8_s {
     f32 unk70;
     f32 unk74;
     f32 unk78;
-    void (*unk7C)(PlayerState*, f32*, f32);
-    f32 (*unk80) (PlayerState*, f32);
-    s32 unk80;
+    void (*unk7C)(void*, f32*, f32);
+    f32 (*unk80) (void*, f32);
     f32 unk84;
     f32 unk88;
     f32 unk8C;
@@ -830,6 +829,7 @@ typedef struct player_state_s {
     /* 0x154 */ struct ba_wobble_s *wobble;
     /* 0x158 */ BaDeathmatch* deathmatch;
     union {
+        ActorMarker* object;
         s32 word;
         u8 bytes[4];
     } unk15C; // Some sort of state

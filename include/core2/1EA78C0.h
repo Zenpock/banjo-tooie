@@ -10,6 +10,7 @@ void func_800CE7DC();
 void func_800CE88C(s32, s32);
 void func_800CE8D8(s32, f32, s32);
 void func_800CE928(s32, s32, s32);
+s32 func_800CEA84(s32);
 s32 func_800CEAA8(s32);
 s32 func_800CEAD0(s32);
 void func_800CEBD8(s32, s32);

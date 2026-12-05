@@ -6,10 +6,44 @@
 #include "common.h"
 #include "ba/playerstate.h"
 #include "bs.h"
+#include "ba/anim.h"
+#include "ba/dialog.h"
+#include "ba/drone.h"
+#include "ba/flag.h"
+#include "ba/input.h"
+#include "ba/key.h"
+#include "ba/physics.h"
+#include "ba/stick.h"
+#include "ba/yaw.h"
+#include "bs/drone.h"
+#include "bs/mum/move.h"
+#include "bs/rest.h"
+#include "bs/state.h"
+#include "core1/1E29B60.h"
+#include "core2/1E65B90.h"
+#include "core2/1E66990.h"
+#include "core2/1E67DA0.h"
+#include "core2/1E6B900.h"
+#include "core2/1E6F080.h"
+#include "core2/1E72EA0.h"
+#include "core2/1E76CC0.h"
+#include "core2/1E77A20.h"
+#include "core2/1E78170.h"
+#include "core2/1E78BF0.h"
+#include "core2/1E7B250.h"
+#include "core2/1E7BFA0.h"
+#include "core2/1E7D460.h"
+#include "core2/1EA78C0.h"
+#include "core2/1EB5980.h"
+#include "core2/1ECA640.h"
+#include "core2/1ED4E30.h"
+#include "core2/anctrl.h"
+#include "player.h"
+
 // func_80800000_bsstatue
 // func_80800050_bsstatue
-void func_80800078_bsstatue(s32 arg0);
-void func_8080009C_bsstatue(s32 arg0);
+s32 func_80800078_bsstatue(PlayerState*);
+s32 func_8080009C_bsstatue(PlayerState*);
 // func_808000C0_bsstatue
 // func_80800104_bsstatue
 // func_80800130_bsstatue

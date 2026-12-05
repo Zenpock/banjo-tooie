@@ -211,7 +211,7 @@ void actor_mark_delete(Actor* actor)
 	temp_a2 = actor->unk40;
 	if (temp_a2 != 0 && actor->unk6C_9 != 0x243)
 	{
-		temp_v0 = actorList_getFromMarker((ActorMarker*)actor->unk40);
+		temp_v0 = actorList_getFromMarker(actor->unk40);
 		temp_v0->unk64_17 = 1;
 		actor->unk40 = 0;
 		temp_v0->unk40 = 0;

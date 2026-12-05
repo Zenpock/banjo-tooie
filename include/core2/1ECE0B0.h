@@ -221,6 +221,7 @@ s32 func_800F6D24(s32);
 s32 func_800F6DE0(f32*);
 s32 character_inTaxiState(u32);
 s32 func_800F7150(s32);
+s32 func_800F7180(s32);
 s32 func_800F71D4(u32);
 s32 func_800F7200(s32 arg0, f32* arg1, f32 arg2, s32 arg3, s32 arg4);
 int func_800F72DC(u32);
@@ -301,6 +302,10 @@ s32 func_800F99FC();
 s32 func_800F9A24();
 void func_800F9A44(void);
 void func_800F9A6C();
+void func_800F9ADC();
+void func_800F9AFC();
+void func_800F9B54();
+void func_800F9BA4();
 void func_800F9BC4(void);
 void func_800F9C6C(void);
 

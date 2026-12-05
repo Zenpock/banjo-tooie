@@ -65,6 +65,7 @@ void func_800A33CC(PlayerState*, f32*);
 void player_setTransformation(PlayerState *, TransformationId);
 void func_800A34AC(PlayerState *, f32[3]);
 void func_800A34D8(PlayerState*, s32);
+void func_800A34E4(PlayerState*, s32);
 void func_800A3538(PlayerState*,s32);
 void func_800A3544(PlayerState*, s32);
 void func_800A380C(PlayerState*);

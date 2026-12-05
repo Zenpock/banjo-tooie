@@ -73,7 +73,7 @@ typedef struct {
 } unkStruct800C9750;
 
 typedef struct {
-    ActorMarker* unk0;
+    s32 unk0;
     f32 unk4;
     u32 unk8;
     f32 unkC[3];

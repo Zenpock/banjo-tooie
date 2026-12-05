@@ -34,6 +34,7 @@ void func_80095964(PlayerState*, s32);
 void func_800959C8(PlayerState *, f32, f32);
 void func_80095A08(PlayerState*, s32, s32);
 void func_80095A40(PlayerState *);
+void func_80095A74(PlayerState*, s32);
 void func_80095AD0(PlayerState*);
 void func_80095C10(PlayerState*);
 f32 func_80095C34(f32, f32, f32);

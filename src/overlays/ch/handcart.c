@@ -2119,9 +2119,9 @@ void func_8080436C_chhandcart(Actor* arg0, GraphicsBuffers* buf)
     func_801018A4(arg0,buf);
 }
 
-void chhandcart_entrypoint_1(Actor* arg0)
+f32 chhandcart_entrypoint_1(ActorMarker* arg0)
 {
-    func_80101F24(actorList_getFromMarker((ActorMarker*)arg0));
+    return func_80101F24(actorList_getFromMarker(arg0));
 }
 
 ActorData* chhandcart_entrypoint_2(void) 
