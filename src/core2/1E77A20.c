@@ -127,14 +127,14 @@ s32 func_8009E5C0(void)
 void bs_setState(PlayerState *self, BanjoStateId nextState) {
     if (nextState != BS_STATE_0_INVALID) {
         self->state->next = nextState;
-        if (func_8009CAAC(self, self->state->current) != NULL) {
-            func_8009CAAC(self, self->state->current)(self);
+        if (bs_getStateEndFunc(self, self->state->current) != NULL) {
+            bs_getStateEndFunc(self, self->state->current)(self);
         }
         self->state->previous = self->state->current;
         self->state->current = self->state->next;
         self->state->next = NULL;
-        if (func_8009CAF8(self, self->state->current) != NULL) {
-            func_8009CAF8(self, self->state->current)(self);
+        if (bs_getStateInitFunc(self, self->state->current) != NULL) {
+            bs_getStateInitFunc(self, self->state->current)(self);
         }
     }
 }

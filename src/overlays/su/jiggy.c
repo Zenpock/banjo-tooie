@@ -231,7 +231,7 @@ s32 sujiggy_entrypoint_16(void)
         return 0;
     }
     sp1C = world_getJiggyRequirement(sp24);
-    temp_v1 = sp1C - func_800D035C(1);
+    temp_v1 = sp1C - collectable_getCollected(TYPE_1_JIGGY);
     if (temp_v1 > 0)
     {
         sp1C = temp_v1;
@@ -255,7 +255,7 @@ s32 sujiggy_entrypoint_17(void)
     {
         return -1;
     }
-    sp1C = func_800D035C(1);
+    sp1C = collectable_getCollected(TYPE_1_JIGGY);
     if (sp1C >= world_getJiggyRequirement(sp24))
     {
         var_v1 = 1;

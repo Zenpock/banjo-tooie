@@ -465,8 +465,8 @@ extern BsScript _bskazglide_entrypoint_4(BsScriptType);
 extern BsScript _bsledge_entrypoint_8(BsScriptType);
 
 s32 func_8009CA70(PlayerState *, BanjoStateId, s32);
-void (*func_8009CAAC(PlayerState*, BanjoStateId))(PlayerState*);
-void (*func_8009CAF8(PlayerState*, BanjoStateId))(PlayerState*);
+void (*bs_getStateEndFunc(PlayerState*, BanjoStateId))(PlayerState*);
+void (*bs_getStateInitFunc(PlayerState*, BanjoStateId))(PlayerState*);
 void (*func_8009CB44(PlayerState*, BanjoStateId))(PlayerState*);
 void (*bs_getStateUpdateFunc(PlayerState*, BanjoStateId))(PlayerState*);
 BanjoStateType bs_getStateType(PlayerState*, s32);

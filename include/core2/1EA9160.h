@@ -31,7 +31,7 @@ s32 collectable_getTotalInLevel(CollectableId, s32);
 s32 func_800CFFBC(s32, CollectableId);
 //Get Total Number of Given Object
 s32 collectable_getCollectedInLevel(CollectableId, s32);
-s32 func_800D035C(s16 a0);
+s32 collectable_getCollected(s16 a0);
 void func_800D053C(u32, u32);
 void collectable_setMapForJiggy(s32, CollectableId, s16);
 void collectable_setMarkerForJiggy(s32, CollectableId, ActorMarker*);

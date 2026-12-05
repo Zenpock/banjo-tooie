@@ -572,7 +572,7 @@ void func_800A4E30(PlayerState* arg0) {
     }
 }
 
-void func_800A4E74(s32 arg0)
+void func_800A4E74(PlayerState* arg0)
 {
     func_800A3F14(arg0,0x5);
 }

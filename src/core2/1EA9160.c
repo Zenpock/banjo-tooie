@@ -419,7 +419,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/func_800D035C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/collectable_getCollected.s")
 
 void func_800D046C(s32 arg0, s32 arg1, CollectableId arg2)
 {

@@ -19,9 +19,9 @@
 #include "core2/1EA0690.h"
 #include "core2/1ECA640.h"
 #include "bs.h"
-extern void _bskazegghead_entrypoint_0(PlayerState *self);
-extern void _bskazegghead_entrypoint_1(PlayerState *self);
-extern void _bskazegghead_entrypoint_2(PlayerState *self);
+extern void _bskazegghead_init(PlayerState *self);
+extern void _bskazegghead_update(PlayerState *self);
+extern void _bskazegghead_end(PlayerState *self);
 BsScript _bskazegghead_entrypoint_3(BsScriptType);
 
 #endif // __BS_KAZ_EGGHEAD_H__

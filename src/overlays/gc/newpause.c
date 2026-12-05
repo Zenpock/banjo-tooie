@@ -539,9 +539,9 @@ void func_80800E10_gcnewpause(PauseState* pauseMenu, u32 a1)
 	if (a1 != 0)
 	{
 		//Display the Jiggy Value
-		func_800D2498(0xD6, func_800D035C(0x1),0);
+		func_800D2498(0xD6, collectable_getCollected(TYPE_1_JIGGY),0);
 		//Display Note Value
-		func_800D2498(0xD0, func_800D035C(0x6),0);
+		func_800D2498(0xD0, collectable_getCollected(TYPE_6_NOTE),0);
 	}
 	else
 	{
@@ -1005,7 +1005,7 @@ s32 func_80801AF8_gcnewpause(u32 arg0)
 	var_a0 = D_80802130_gcnewpause[index].itemType;
 	while (D_80802130_gcnewpause[index].itemType != -1)
 	{
-		temp_v0 = func_800D035C(D_80802130_gcnewpause[index].itemType);
+		temp_v0 = collectable_getCollected(D_80802130_gcnewpause[index].itemType);
 
 		if (temp_v0 != 0 && (func_8080190C_gcnewpause(temp_v0, D_80802130_gcnewpause[index].uiPosition, D_80802130_gcnewpause[index].itemIcon, 5U, (s32)arg0) != 0))
 		{

@@ -50,7 +50,7 @@ s32 sumole_entrypoint_1(Actor* arg0, s32 arg1, u32 arg2, s32 arg3)
     }
     if ((arg2 != 0) && (func_8010CAC0(arg0->position, 0x177U) != 0) && ((arg3 == -1) || (ability_getValue(arg3) == 0)))
     {
-        func_800D2498(0xD0U, func_800D035C(6), 0U);
+        func_800D2498(0xD0U, collectable_getCollected(TYPE_6_NOTE), 0U);
         func_800D2498(0xEAU, arg2, 0U);
     }
     if (_subaddiedialog_entrypoint_4(arg0->position, 0xFA, 0) != 0)
@@ -312,7 +312,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                         if ((arg1[(s32)arg0->unk54].AbilityToLearn != -1) && (ability_getValue((s32)arg1[(s32)arg0->unk54].AbilityToLearn) == 0))
                         {
                             var_v1 = func_80800000_sumole(arg0, arg1);
-                            if (var_v1 > func_800D035C(6))
+                            if (var_v1 > collectable_getCollected(TYPE_6_NOTE))
                             {
                                 sumole_entrypoint_2(arg0, 0xE);
                                 arg0->unk6C_0 = 0xF;
@@ -653,7 +653,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         {
             if (ability_getValue(temp_v0[(s32)arg0->unk54].AbilityToLearn) == 0)
             {
-                if (func_80800000_sumole(arg0, temp_v0) > func_800D035C(6))
+                if (func_80800000_sumole(arg0, temp_v0) > collectable_getCollected(TYPE_6_NOTE))
                 {
                     sumole_entrypoint_2(arg0, 0xF);
                     return;
@@ -688,7 +688,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         sumole_entrypoint_2(arg0, 0x11);
         return;
     case 19:
-        if (func_80800000_sumole(arg0, temp_v0) > func_800D035C(6))
+        if (func_80800000_sumole(arg0, temp_v0) > collectable_getCollected(TYPE_6_NOTE))
         {
             sumole_entrypoint_2(arg0, 0xF);
             return;

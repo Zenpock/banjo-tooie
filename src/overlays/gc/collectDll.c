@@ -95,8 +95,8 @@ void gccollectDll_entrypoint_4(void)
         for (iterator = temp_v0; iterator < temp_v0 + 0xA; iterator++)
         {
             func_800D0778(iterator, 1, D_80800C0C_gccollectDll);
-            collectable_setMarkerForJiggy(iterator, 1, NULL);
-            collectable_setMapForJiggy(iterator, 1, 0);
+            collectable_setMarkerForJiggy(iterator, TYPE_1_JIGGY, NULL);
+            collectable_setMapForJiggy(iterator, TYPE_1_JIGGY, 0);
         }
         //If we are not in a cutscene
         if (func_800DB9B0() == 0)

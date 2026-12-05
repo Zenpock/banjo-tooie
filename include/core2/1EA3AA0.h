@@ -27,7 +27,7 @@ void ml_vec3i_to_vec3f_dupe(f32*, s32*);
 void func_800CA628(f32*, s32*, s32*);
 // func_800CA668
 // func_800CA688
-// func_800CA6C0
+void func_800CA6C0(s32, f32, f32);
 // func_800CA6D4
 f32 func_800CA6E8(f32*);
 // func_800CA6F0

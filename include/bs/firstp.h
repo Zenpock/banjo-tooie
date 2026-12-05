@@ -59,6 +59,7 @@
 #include "core2/1ED4E30.h"
 #include "core2/1EDA900.h"
 #include "core2/1EE7080.h"
+#include "core2/1EE92B0.h"
 #include "core2/1EE9AB0.h"
 #include "core2/anctrl.h"
 #include "gc/statusDll.h"

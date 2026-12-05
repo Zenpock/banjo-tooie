@@ -10,6 +10,8 @@ s32 func_8010FAE4(s32);
 void func_8010FAEC(GraphicsBuffers*, s32);
 void func_8010FBD4(s32);
 void func_8010FC38(s32);
+void func_8010FD38(s32, f32);
+void func_8010FD60(s32, s32);
 void func_8010FD88(s32);
 void func_8010FE00(s32, s32, s32);
 void func_8010FE14(s32, f32*, f32*);

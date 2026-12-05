@@ -1,10 +1,6 @@
 #include "bs/walk.h"
 
-extern s32 D_80801520_bswalk[];
-extern s32 D_80801530_bswalk[];
-extern s32 D_80801540_bswalk[];
-extern s32 D_80801550_bswalk[];
-extern s32 D_80801560_bswalk[];
+
 
 void func_80800000_bswalk(PlayerState* self)
 {
@@ -95,7 +91,7 @@ void bswalk_entrypoint_1(PlayerState* self)
     func_80800000_bswalk(self);
 }
 
-void bswalk_entrypoint_2(PlayerState* self)
+void bswalk_tiptoe_end(PlayerState* self)
 {
     func_800A2EDC(self, 1.0f);
     if (func_8008E0E8(self) != 0)
@@ -104,7 +100,7 @@ void bswalk_entrypoint_2(PlayerState* self)
     }
 }
 
-void bswalk_entrypoint_3(PlayerState* self)
+void bswalk_tiptoe_init(PlayerState* self)
 {
     AnimCtrl* temp_s0;
     f32 sp28;
@@ -135,7 +131,7 @@ void bswalk_entrypoint_3(PlayerState* self)
     }
 }
 
-void bswalk_entrypoint_4(PlayerState* self)
+void bswalk_tiptoe_update(PlayerState* self)
 {
     BanjoStateId nextState;
 
@@ -168,7 +164,7 @@ void bswalk_entrypoint_4(PlayerState* self)
     }
     if (func_8008DE24(self) != 0)
     {
-        nextState = 0x7A;
+        nextState = BS_STATE_7A_WADING_WALK;
     }
     if (bainput_should_enter_first_person(self) != 0)
     {
@@ -209,13 +205,20 @@ void bswalk_entrypoint_4(PlayerState* self)
     }
     bs_setState(self, func_800A02DC(self, nextState));
 }
+BsScript D_80801520_bswalk[] = {
+    _bswalk_tiptoe_end,
+    _bswalk_tiptoe_init,
+    _bswalk_tiptoe_update,
+    func_8009AB78
+};
 
-s32 bswalk_entrypoint_5(s32 arg0)
+//TipToe
+BsScript bswalk_entrypoint_5(s32 arg0)
 {
     return D_80801520_bswalk[arg0];
 }
 
-void bswalk_entrypoint_6(PlayerState* self)
+void bswalk_slowWalk_init(PlayerState* self)
 {
     AnimCtrl* temp_s0;
     f32 sp28;
@@ -245,7 +248,7 @@ void bswalk_entrypoint_6(PlayerState* self)
     }
 }
 
-void bswalk_entrypoint_7(PlayerState* self)
+void bswalk_slowWalk_update(PlayerState* self)
 {
     BanjoStateId var_s1;
     var_s1 = BS_STATE_0_INVALID;
@@ -277,7 +280,7 @@ void bswalk_entrypoint_7(PlayerState* self)
     }
     if (func_8008DE24(self) != 0)
     {
-        var_s1 = 0x7A;
+        var_s1 = BS_STATE_7A_WADING_WALK;
     }
     if (bainput_should_enter_first_person(self) != 0) {
         var_s1 = _badrone_entrypoint_24(self);
@@ -318,7 +321,7 @@ void bswalk_entrypoint_7(PlayerState* self)
     bs_setState(self, func_800A02DC(self, var_s1));
 }
 
-void bswalk_entrypoint_8(PlayerState* self)
+void bswalk_slowWalk_end(PlayerState* self)
 {
     if (func_8008E0E8(self) != 0)
     {
@@ -326,12 +329,20 @@ void bswalk_entrypoint_8(PlayerState* self)
     }
 }
 
-s32 bswalk_entrypoint_9(s32 arg0)
+BsScript D_80801530_bswalk[] = {
+    _bswalk_slowWalk_end,
+    _bswalk_slowWalk_init,
+    _bswalk_slowWalk_update,
+    func_8009AB78
+};
+
+//Slow Walk
+BsScript bswalk_entrypoint_9(s32 arg0)
 {
     return D_80801530_bswalk[arg0];
 }
 
-void bswalk_entrypoint_10(PlayerState* self)
+void bswalk_walk_init(PlayerState* self)
 {
     AnimCtrl* temp_s0;
     f32 sp28;
@@ -365,7 +376,7 @@ void bswalk_entrypoint_10(PlayerState* self)
     }
 }
 
-void bswalk_entrypoint_11(PlayerState* self)
+void bswalk_walk_update(PlayerState* self)
 {
     BanjoStateId nextState;
 
@@ -391,7 +402,7 @@ void bswalk_entrypoint_11(PlayerState* self)
     }
     if (func_8008DE24(self) != 0)
     {
-        nextState = 0x7A;
+        nextState = BS_STATE_7A_WADING_WALK;
     }
     if ((func_8008E300(self) != 0) && (baphysics_get_horizontal_velocity(self) > 125.0f))
     {
@@ -437,7 +448,7 @@ void bswalk_entrypoint_11(PlayerState* self)
     bs_setState(self, func_800A02DC(self, nextState));
 }
 
-void bswalk_entrypoint_12(PlayerState* self)
+void bswalk_walk_end(PlayerState* self)
 {
     if (func_8008E0E8(self) != 0)
     {
@@ -445,12 +456,21 @@ void bswalk_entrypoint_12(PlayerState* self)
     }
 }
 
-s32 bswalk_entrypoint_13(s32 arg0)
+BsScript D_80801540_bswalk[] = {
+    _bswalk_walk_end,
+    _bswalk_walk_init,
+    _bswalk_walk_update,
+    func_8009AB78
+
+};
+
+//Walk
+BsScript bswalk_entrypoint_13(s32 arg0)
 {
     return D_80801540_bswalk[arg0];
 }
 
-void bswalk_entrypoint_14(PlayerState* self)
+void bswalk_run_init(PlayerState* self)
 {
     AnimCtrl* sp34;
     f32 sp30;
@@ -496,7 +516,7 @@ void bswalk_entrypoint_14(PlayerState* self)
     }
 }
 
-void bswalk_entrypoint_15(PlayerState* self)
+void bswalk_run_update(PlayerState* self)
 {
     BanjoStateId nextState;
 
@@ -542,7 +562,7 @@ void bswalk_entrypoint_15(PlayerState* self)
             break;
     }
     if (func_8008DE24(self) != 0) {
-        nextState = 0x7A;
+        nextState = BS_STATE_7A_WADING_WALK;
     }
     if ((func_8008E300(self) != 0) && (baphysics_get_horizontal_velocity(self) > 125.0f)) {
         nextState = BS_STATE_C_QUICK_TURN;
@@ -583,7 +603,7 @@ void bswalk_entrypoint_15(PlayerState* self)
     bs_setState(self, func_800A02DC(self, nextState));
 }
 
-void bswalk_entrypoint_16(PlayerState* self)
+void bswalk_run_end(PlayerState* self)
 {
     bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
@@ -592,17 +612,24 @@ void bswalk_entrypoint_16(PlayerState* self)
         _bapackctrl_entrypoint_5(self, 3);
     }
 }
+BsScript D_80801550_bswalk[] = {
+    _bswalk_run_end,
+    _bswalk_run_init,
+    _bswalk_run_update,
+    func_8009AB78
+};
 
-s32 bswalk_entrypoint_17(s32 arg0) 
+//Run
+BsScript bswalk_entrypoint_17(s32 arg0)
 {
     return D_80801550_bswalk[arg0];
 }
 
-void bswalk_entrypoint_18(s32 arg0) 
+void bswalk_wading_end(PlayerState* arg0) 
 {
 }
 
-void bswalk_entrypoint_19(PlayerState* self)
+void bswalk_wading_init(PlayerState* self)
 {
     baanim_playForDuration_loopSmooth(self, 0xB, 0.43f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
@@ -610,7 +637,7 @@ void bswalk_entrypoint_19(PlayerState* self)
     func_8008C9F0(self, 30.0f, 150.0f, 1.2f, 0.9f);
 }
 
-void bswalk_entrypoint_20(PlayerState* self)
+void bswalk_wading_update(PlayerState* self)
 {
     BanjoStateId var_s1;
 
@@ -654,8 +681,14 @@ void bswalk_entrypoint_20(PlayerState* self)
     }
     bs_setState(self, func_800A02DC(self, var_s1));
 }
-
-s32 bswalk_entrypoint_21(s32 arg0) {
+BsScript D_80801560_bswalk[] = {
+    _bswalk_wading_end,
+    _bswalk_wading_init,
+    _bswalk_wading_update,
+    func_80099B94
+};
+//Wading Walk
+BsScript bswalk_entrypoint_21(s32 arg0) {
     return D_80801560_bswalk[arg0];
 }
 

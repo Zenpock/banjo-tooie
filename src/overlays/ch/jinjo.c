@@ -475,7 +475,7 @@ u32 func_80801098_chjinjo(Actor* arg0, s32 arg1)
     arg0->unk74_30 = 0;
     arg0->actorData[4] = arg1;
     sp2C = collectable_getNumJinjoCollectedColor(temp_v0) == func_800D129C(temp_v0);
-    if (func_800D035C(0) == 1)
+    if (collectable_getCollected(TYPE_0_JINJO) == 1)
     {
         flag_setMultipleValue(FLAG2_6D0_UNK, func_800D0CC8(arg0->unk6C_0), 4);
     }

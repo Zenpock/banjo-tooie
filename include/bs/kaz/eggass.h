@@ -21,9 +21,9 @@
 #include "core2/1EA0690.h"
 #include "core2/1ECA640.h"
 #include "bs.h"
-extern void _bskazeggass_entrypoint_0(PlayerState *self);
-extern void _bskazeggass_entrypoint_1(PlayerState *self);
-extern void _bskazeggass_entrypoint_2(PlayerState *self);
+extern void _bskazeggass_init(PlayerState *self);
+extern void _bskazeggass_update(PlayerState *self);
+extern void _bskazeggass_end(PlayerState *self);
 BsScript _bskazeggass_entrypoint_3(BsScriptType);
 
 #endif // __BS_KAZ_EGGASS_H__

@@ -1642,15 +1642,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01F22870
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F22870, c, eggass]
-      - [0x01F22B20, .rodata, eggass]
-      - [0x01F22B30, data, eggass]
-      - [0x01F22B40, bss, eggass]
+      - [auto, c, eggass]
   - name: bskazflamethrower_header
     dir: overlays/bskazflamethrower
     type: bin
@@ -1756,15 +1750,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01F26410
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F26410, c, egghead]
-      - [0x01F266F0, .rodata, egghead]
-      - [0x01F26700, data, egghead]
-      - [0x01F26710, bss, egghead]
+      - [auto, c, egghead]
   - name: bskazjump_header
     dir: overlays/bskazjump
     type: bin
@@ -2624,15 +2612,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01F4A110
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F4A110, c, walk]
-      - [0x01F4B5F0, .rodata, walk]
-      - [0x01F4B630, data, walk]
-      - [0x01F4B680, bss, walk]
+      - [auto, c, walk]
   - name: bsfirstp_header
     dir: overlays/bsfirstp
     type: bin
