@@ -38,7 +38,7 @@ void func_808000CC_bsstonehead(PlayerState* arg0) {
     if (_baattach_entrypoint_1(arg0) != 0) {
         sp20 = 250.0f;
     }
-    else if ((func_8008DE24(arg0) != 0) && (player_isStable(arg0) != 0))
+    else if ((player_should_wade(arg0) != 0) && (player_isStable(arg0) != 0))
     {
         sp20 = 80.0f;
     }
@@ -64,7 +64,7 @@ void func_80800194_bsstonehead(PlayerState* arg0, s32 arg1) {
     arg0->unk15C.word = arg1;
     switch (arg1) {
     case 1:
-        if ((func_8008DE24(arg0) != 0) && (player_isStable(arg0) != 0)) {
+        if ((player_should_wade(arg0) != 0) && (player_isStable(arg0) != 0)) {
             arg0->unk16C = 150.0f;
         }
         else {

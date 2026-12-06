@@ -382,7 +382,7 @@ void bsmum_entrypoint_13(PlayerState *self) {
 
     zone_position = bastick_getZonePosition(self);
     stick_zone = bastick_getZone(self);
-    if ((func_8008DE24(self) != 0) && (player_isStable(self) != 0)) {
+    if ((player_should_wade(self) != 0) && (player_isStable(self) != 0)) {
         if (stick_zone == BS_STICK_ZONE_ID_0) {
             baphysics_set_target_horizontal_velocity(self, 0.0f);
             return;

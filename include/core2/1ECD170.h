@@ -62,8 +62,8 @@ void func_800F457C(PlayerState* , s32);
 void func_800F45B0(PlayerState*, s32, f32*);
 void player_setRotation(PlayerState*, f32 [3]);
 void func_800F4648(PlayerState*, f32 [3]);
-void func_800F468C(PlayerState*);
+void player_update(PlayerState*);
 //PlayerState defrag
-PlayerState* func_800F46D8(PlayerState*);
+PlayerState* player_defrag(PlayerState*);
 
 #endif // __CORE2_1ECD170_H__

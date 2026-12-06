@@ -9,7 +9,7 @@ void func_80800000_bswalk(PlayerState* self)
 
     sp24 = bastick_getZonePosition(self);
     sp20 = bastick_getZone(self);
-    if ((func_8008DE24(self) != 0) && (player_isStable(self) != 0))
+    if ((player_should_wade(self) != 0) && (player_isStable(self) != 0))
     {
         if (sp20 == BS_STICK_ZONE_ID_0)
         {
@@ -162,7 +162,7 @@ void bswalk_tiptoe_update(PlayerState* self)
             nextState = BS_STATE_4_RUN;
             break;
     }
-    if (func_8008DE24(self) != 0)
+    if (player_should_wade(self) != 0)
     {
         nextState = BS_STATE_7A_WADING_WALK;
     }
@@ -278,7 +278,7 @@ void bswalk_slowWalk_update(PlayerState* self)
         var_s1 = BS_STATE_4_RUN;
         break;
     }
-    if (func_8008DE24(self) != 0)
+    if (player_should_wade(self) != 0)
     {
         var_s1 = BS_STATE_7A_WADING_WALK;
     }
@@ -400,7 +400,7 @@ void bswalk_walk_update(PlayerState* self)
             nextState = BS_STATE_4_RUN;
             break;
     }
-    if (func_8008DE24(self) != 0)
+    if (player_should_wade(self) != 0)
     {
         nextState = BS_STATE_7A_WADING_WALK;
     }
@@ -561,7 +561,7 @@ void bswalk_run_update(PlayerState* self)
             }
             break;
     }
-    if (func_8008DE24(self) != 0) {
+    if (player_should_wade(self) != 0) {
         nextState = BS_STATE_7A_WADING_WALK;
     }
     if ((func_8008E300(self) != 0) && (baphysics_get_horizontal_velocity(self) > 125.0f)) {
@@ -646,7 +646,7 @@ void bswalk_wading_update(PlayerState* self)
     func_800A2CE8(self, 0.4f, 4);
     func_800A2CE8(self, 0.9f, 3);
     func_80800000_bswalk(self);
-    if (func_8008DE24(self) == 0)
+    if (player_should_wade(self) == 0)
     {
         var_s1 = BS_STATE_2_SLOW_WALK;
     }

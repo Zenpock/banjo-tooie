@@ -271,7 +271,7 @@ void func_80095C94(PlayerState* arg0)
         else if (arg0->unk94->unk56 != 0)
         {
             func_80096260(arg0);
-            if ((baphysics_get_vertical_velocity(arg0) < 0.0f) && !(func_80096628(arg0) & 0x8000))
+            if ((baphysics_get_vertical_velocity(arg0) < 0.0f) && !(player_getFloorProperties(arg0) & 0x8000))
             {
                 baphysics_set_vertical_velocity(arg0, -1.0f);
             }
@@ -341,7 +341,7 @@ void func_80096254(PlayerState* arg0, s32 arg1) {
 }
 
 void func_80096260(PlayerState* arg0) {
-    if (func_800C84B0(func_80096628(arg0)) == 0x18) {
+    if (func_800C84B0(player_getFloorProperties(arg0)) == 0x18) {
         func_80096254(arg0, 4);
     } else {
         func_80096254(arg0, 2);
@@ -458,11 +458,11 @@ s32 func_80096544(PlayerState* arg0) {
 }
 
 s32 func_80096568(PlayerState* arg0, s32 arg1) {
-    return arg1 == (func_800C6744(arg0->unk94->unk0) & 0x1F00);
+    return arg1 == (collisions_getFloorProperties(arg0->unk94->unk0) & 0x1F00);
 }
 
-s32 func_8009659C(PlayerState* arg0, s32 arg1) {
-    return func_800C6744(arg0->unk94->unk0) & arg1;
+s32 player_floorHasGivenProperty(PlayerState* arg0, s32 arg1) {
+    return collisions_getFloorProperties(arg0->unk94->unk0) & arg1;
 }
 
 s32 func_800965C8(PlayerState* arg0) {
@@ -481,8 +481,8 @@ void player_getFloorVertices(PlayerState* arg0, f32 arg1[3][3]) {
     func_800C6840(arg0->unk94->unk0, arg1);
 }
 
-s32 func_80096628(PlayerState* arg0) {
-    return func_800C6744(arg0->unk94->unk0);
+s32 player_getFloorProperties(PlayerState* arg0) {
+    return collisions_getFloorProperties(arg0->unk94->unk0);
 }
 
 s32 func_8009664C(PlayerState* arg0) {
@@ -495,7 +495,7 @@ s32 func_80096670(PlayerState* arg0) {
 
 s32 func_80096694(PlayerState* a0)
 {
-    return func_800C84B0(func_80096628(a0));
+    return func_800C84B0(player_getFloorProperties(a0));
 }
 
 s32 func_800966BC(PlayerState* arg0) {

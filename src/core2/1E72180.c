@@ -324,7 +324,7 @@ void func_8009919C(PlayerState* self, s32* arg1, s32 arg2) {
     self->unkB8->unk4 = arg2;
 }
 
-void func_800991B0(PlayerState* self)
+void player_updateComponents(PlayerState* self)
 {
     s32 sp24;
     s32 sp20;

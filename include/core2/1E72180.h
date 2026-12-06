@@ -79,7 +79,7 @@ void func_80098BE0(PlayerState* self);
 void func_80098C48(PlayerState* self);
 void func_80098E64(PlayerState* self);
 void func_8009919C(PlayerState* self, s32* arg1, s32 arg2);
-void func_800991B0(PlayerState* self);
+void player_updateComponents(PlayerState* self);
 void func_80099544(PlayerState* self);
 
 #endif

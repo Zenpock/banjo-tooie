@@ -17,7 +17,8 @@ void func_80800000_bsbbilldrill(PlayerState* self) {
 void func_80800008_bsbbilldrill(PlayerState* self) {
     f32 sp24[3];
 
-    if (func_800BF8E4() > 0) {
+    if (func_800BF8E4() > 0) 
+    {
         if (self->unk168.word == 0) {
             self->unk168.word = light_createNew();
             func_800C8E54(self->unk168.word, 80.0f, 350.0f);
@@ -141,7 +142,7 @@ void func_808005C0_bsbbilldrill(PlayerState* self) {
     player_setModelYaw(self, self->unk16C);
 }
 
-void bsbbilldrill_entrypoint_0(PlayerState* self) {
+void bsbbilldrill_end(PlayerState* self) {
     func_800931AC(self, 1);
     func_80093300(self, 0);
     func_80098520(self, 1.0f);
@@ -154,7 +155,7 @@ void bsbbilldrill_entrypoint_0(PlayerState* self) {
     func_808000C0_bsbbilldrill(self);
 }
 
-void bsbbilldrill_entrypoint_1(PlayerState* arg0) {
+void bsbbilldrill_init(PlayerState* arg0) {
     AnimCtrl* temp_v0;
 
     temp_v0 = baanim_getAnimCtrlPtr(arg0);
@@ -181,15 +182,16 @@ void bsbbilldrill_entrypoint_1(PlayerState* arg0) {
     func_80800000_bsbbilldrill(arg0);
 }
 
-void bsbbilldrill_entrypoint_2(PlayerState* self) {
-    BanjoStateId sp44;
+void bsbbilldrill_update(PlayerState* self) {
+    BanjoStateId nextState;
     f32 sp40;
     f32 sp34[3];
     s32 sp30;
     f32 temp_f0;
 
-    sp44 = BS_STATE_0_INVALID;
-    switch (self->unk15C.bytes[0]) {
+    nextState = BS_STATE_0_INVALID;
+    switch (self->unk15C.bytes[0]) 
+    {
         case 1:
             func_80800298_bsbbilldrill(self);
             temp_f0 = _batimer_get(self, 0);
@@ -210,21 +212,31 @@ void bsbbilldrill_entrypoint_2(PlayerState* self) {
             break;
         case 3:
             player_getMovementDelta(self, sp34);
-            if (mlAbsF(sp34[1]) < 1.0f) {
+            if (mlAbsF(sp34[1]) < 1.0f) 
+            {
                 self->unk15C.bytes[1] += 1;
-            } else {
+            } 
+            else 
+            {
                 self->unk15C.bytes[1] = 0;
             }
             func_808005C0_bsbbilldrill(self);
-            if (baphysics_get_vertical_velocity(self) < 0) {
+            if (baphysics_get_vertical_velocity(self) < 0) 
+            {
                 baflag_set(self, 0x22);
             }
-            if (player_inWater(self) != 0) {
-                sp44 = BS_STATE_4C_LANDING_IN_WATER;
-            } else if ((func_8008DF8C(self, 0x50) != 0) || ((s32) self->unk15C.bytes[1] >= 4)) {
-                if (func_800954E8(self, &sp30) != 0) {
-                    sp44 = BS_STATE_72_HARD_LANDING;
-                } else {
+            if (player_inWater(self) != 0) 
+            {
+                nextState = BS_STATE_4C_LANDING_IN_WATER;
+            } 
+            else if ((func_8008DF8C(self, 0x50) != 0) || ((s32) self->unk15C.bytes[1] >= 4)) 
+            {
+                if (func_800954E8(self, &sp30) != 0)
+                {
+                    nextState = BS_STATE_72_HARD_LANDING;
+                } 
+                else 
+                {
                     func_808002DC_bsbbilldrill(self, 4);
                 }
             }
@@ -243,15 +255,15 @@ void bsbbilldrill_entrypoint_2(PlayerState* self) {
         case 5:
             _bswalk_entrypoint_1(self);
             if (player_inWater(self) != 0) {
-                sp44 = BS_STATE_4C_LANDING_IN_WATER;
+                nextState = BS_STATE_4C_LANDING_IN_WATER;
             }
             if (player_isStable(self) != 0) {
                 baanim_setEndAndDuration(self, 1.0f, 1.9f);
-                sp44 = BS_STATE_20_LANDING;
+                nextState = BS_STATE_20_LANDING;
             }
             break;
     }
-    bs_setState(self, sp44);
+    bs_setState(self, nextState);
 }
 
 s32 bsbbilldrill_entrypoint_3(s32 arg0) {

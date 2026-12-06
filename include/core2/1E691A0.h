@@ -22,7 +22,7 @@ s32 activePlayer_getMaxHealth();
 void activePlayer_incrementCurrentHealth();
 TransformationId activePlayer_getTransformation();
 s32 activePlayer_getTransformationBit();
-s32 func_8008FDC4();
+s32 activePlayer_getFloorProperties();
 ActorMarker* activePlayer_getHeldMarker();
 PropId activePlayer_getHeldProp();
 void activePlayer_getCoords(f32*);

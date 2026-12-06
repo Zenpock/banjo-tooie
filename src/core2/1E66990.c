@@ -290,9 +290,9 @@ s32 player_within_horiz_dist(PlayerState* self, f32* point, f32 dist)
     return ml_vec3f_within_horizontal_distance(point, dist, coords);
 }
 
-s32 func_8008DE24(PlayerState* arg0)
+s32 player_should_wade(PlayerState* arg0)
 {
-    return func_80096568(arg0,0xE00);
+    return func_80096568(arg0,property_wading);
 }
 
 s32 func_8008DE44(s32 arg0) {
@@ -318,7 +318,7 @@ int func_8008DEA4(PlayerState* arg0, f32* arg1, f32 arg2)
 
 int bs_trotSlideTimerActive(PlayerState* self)
 {
-	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_TROT_SLIDE_TIMER) || bs_get_slope_tolerance(self) == 1.0f && func_8009659C(self, 0x40);
+	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_TROT_SLIDE_TIMER) || bs_get_slope_tolerance(self) == 1.0f && player_floorHasGivenProperty(self, property_slope);
 }
 
 int func_8008DF8C(PlayerState* arg0, s32 arg1)
@@ -371,8 +371,8 @@ int func_8008E1C4(PlayerState* self)
 	s32 var_v0;
 	s32 var_v0_2;
 
-	var_a2 = func_8009659C(self, 0x10) && baflag_isFalse(self, BA_FLAG_3);
-	var_v0_2 = func_8009659C(self, 0x40) && baflag_isFalse(self, BA_FLAG_4);
+	var_a2 = player_floorHasGivenProperty(self, property_extreme_slope) && baflag_isFalse(self, BA_FLAG_3);
+	var_v0_2 = player_floorHasGivenProperty(self, property_slope) && baflag_isFalse(self, BA_FLAG_4);
 	if ((var_a2) || (var_v0_2))
 	{
 		return 1;

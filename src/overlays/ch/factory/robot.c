@@ -949,7 +949,7 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
         }
         break;
     case 4:
-        if ((func_8010D23C() != 0) && (func_8010C500(arg0) != 0) && (func_8008FDC4() & 0x08000000))
+        if ((func_8010D23C() != 0) && (func_8010C500(arg0) != 0) && (activePlayer_getFloorProperties() & 0x08000000))
         {
             _capod_entrypoint_13(arg0->unk0, NULL, 0xCU, 0x30U);
             func_80101FDC(arg0, 6U);

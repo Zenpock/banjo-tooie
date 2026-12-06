@@ -528,16 +528,16 @@ void func_800F4648(PlayerState* self, f32 arg1[3])
     func_8009C1F8(self, sp18);
 }
 
-void func_800F468C(PlayerState* self)
+void player_update(PlayerState* self)
 {
     if ((self->unk17C != 0) && (self->unk180 == 0) && (func_800EA09C() == 2))
     {
-        func_800991B0(self);
+        player_updateComponents(self);
     }
 }
 
 //PlayerState defrag
-PlayerState* func_800F46D8(PlayerState* self)
+PlayerState* player_defrag(PlayerState* self)
 {
     s32 temp_t0;
     s32 diff;

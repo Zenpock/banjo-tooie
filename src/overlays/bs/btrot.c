@@ -61,7 +61,7 @@ void func_80800120_bsbtrot(PlayerState* self) {
 }
 
 f32 func_80800164_bsbtrot(PlayerState* self) {
-    if (func_8008DE24(self) != 0) {
+    if (player_should_wade(self) != 0) {
         return 300.0f;
     }
     return func_80800070_bsbtrot(self, 700.0f, 1000.0f, 700.0f, 700.0f);
@@ -72,14 +72,14 @@ f32 func_808001B8_bsbtrot(PlayerState* self) {
 }
 
 f32 func_808001EC_bsbtrot(PlayerState* self) {
-    if (func_8008DE24(self) != 0) {
+    if (player_should_wade(self) != 0) {
         return 0.7f;
     }
     return func_80800070_bsbtrot(self, 0.34f, 0.29f, 0.7f, 0.53f);
 }
 
 f32 func_80800248_bsbtrot(PlayerState* self) {
-    if (func_8008DE24(self) != 0) {
+    if (player_should_wade(self) != 0) {
         return 0.8f;
     }
     return func_80800070_bsbtrot(self, 0.56f, 0.51f, 1.2f, 1.4f);

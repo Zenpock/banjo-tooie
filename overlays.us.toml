@@ -127,9 +127,9 @@ entrypoints = [
 [[overlay]] # Overlay 12
 name = "bsbbilldrill"
 entrypoints = [
-  "bsbbilldrill_entrypoint_0",
-  "bsbbilldrill_entrypoint_1",
-  "bsbbilldrill_entrypoint_2",
+  "bsbbilldrill_end",
+  "bsbbilldrill_init",
+  "bsbbilldrill_update",
   "bsbbilldrill_entrypoint_3",
 ]
 

@@ -323,7 +323,7 @@ BanjoStateId func_80800D24_bskazfly(PlayerState *self, BanjoStateId nextState) {
 
     if (is_player_stable != 0) {
         player_getFloorNormal(self, sp38);
-        sp28 = func_80096628(self);
+        sp28 = player_getFloorProperties(self);
     } else {
         player_getWallTouchNormal(self, sp38);
         sp28 = func_80096434(self);

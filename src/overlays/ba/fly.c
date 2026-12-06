@@ -26,7 +26,7 @@ s32 bafly_entrypoint_2(PlayerState *self)
     if (!player_isStable(self)) {
         return 0;
     }
-    if (func_80096628(self) & 0x100000) {
+    if (player_getFloorProperties(self) & 0x100000) {
         return 0;
     }
     return 1;

@@ -298,7 +298,7 @@ void func_800A3644(PlayerState* self)
 
     sp34 = time_getDelta();
 	slopeAngle = player_getSlopeAngle(self);
-    sp30 = func_80096628(self);
+    sp30 = player_getFloorProperties(self);
     if (self->unkA0->unk3D != 0)
     {
         self->unkA0->unk38 = slopeAngle > 35.0f ? 1.0f : 0.0f;
@@ -437,7 +437,7 @@ void func_800A3A80(PlayerState* self)
     {
         player_getCoords(self, self->unkA0->unk2C);
     }
-    if ((player_isStable(self) != 0) || (bs_matchesCurrentStateType(self, 0xA) != 0))
+    if ((player_isStable(self) != 0) || (bs_matchesCurrentStateType(self, BS_STATETYPE_A_CLIMB) != 0))
     {
         baflag_clear(self, BA_FLAG_5_HAS_PECKED);
         baflag_clear(self, BA_FLAG_12_HAS_FLAPPED);

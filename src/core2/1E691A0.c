@@ -133,9 +133,9 @@ f32 activePlayer_statetimer_get(BaStateTimerId arg0)
     return character_statetimer_get(character_getActiveIndex(),arg0);
 }
 
-s32 func_8008FDC4()
+s32 activePlayer_getFloorProperties()
 {
-    return func_800F55FC(character_getActiveIndex());
+    return character_getFloorProperties(character_getActiveIndex());
 }
 
 ActorMarker* activePlayer_getHeldMarker()

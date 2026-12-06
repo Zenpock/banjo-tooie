@@ -189,7 +189,7 @@ f32 func_800C673C(UNKfunc_800C68A0_ARG0* arg0) {
     return arg0->unk78;
 }
 
-s32 func_800C6744(UNKfunc_800C68A0_ARG0* arg0) {
+s32 collisions_getFloorProperties(UNKfunc_800C68A0_ARG0* arg0) {
     return arg0->unk7C;
 }
 

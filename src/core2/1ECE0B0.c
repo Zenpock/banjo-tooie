@@ -234,14 +234,15 @@ void func_800F4FC4(void) {
 }
 
 
-void func_800F5008(GraphicsBuffers* arg0)
+void character_drawAll(GraphicsBuffers* arg0)
 {
     s32 temp;
     PlayerState* playerState;
     s32 count;
     s32 i;
 
-    for (i = 0, count = 0; i < 8; i++) {
+    for (i = 0, count = 0; i < 8; i++) 
+    {
         playerState = D_80135490.unk0[i];
         if (playerState != NULL && playerState->unk17C != 0) 
 		{
@@ -416,9 +417,9 @@ ActorMarker* character_getFloorMarker(s32 arg0)
     return player_getFloorMarker(D_80135490.unk0[arg0]);
 }
 
-s32 func_800F55FC(s32 arg0)
+s32 character_getFloorProperties(s32 arg0)
 {
-    return func_80096628(D_80135490.unk0[arg0]);
+    return player_getFloorProperties(D_80135490.unk0[arg0]);
 }
 
 f32 character_getGroundHeight(s32 arg0)
@@ -1000,7 +1001,7 @@ int func_800F69E8(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    return (player_isStable(sp1C) != 0) && (func_8009659C(sp1C, 0x2000) != 0);
+    return (player_isStable(sp1C) != 0) && (player_floorHasGivenProperty(sp1C, 0x2000) != 0);
 }
 
 s32 func_800F6A38(s32 arg0) {
@@ -1150,7 +1151,7 @@ s32 func_800F6F00(s32 arg0) {
         return 0;
     }
     character_get_velocity_vec3f(arg0, sp20);
-    if (func_800F55FC(arg0) & 0x8000) {
+    if (character_getFloorProperties(arg0) & 0x8000) {
         if (sp20[1] < 0.0f && sp20[1] >= -1.0f) {
             return 1;
         }
@@ -1726,7 +1727,7 @@ void func_800F849C(s32 arg0, f32 arg1) {
 
 void func_800F84D0(s32 arg0,s32 arg1)
 {
-    func_8009659C(D_80135490.unk0[arg0],arg1);
+    player_floorHasGivenProperty(D_80135490.unk0[arg0],arg1);
 }
 
 void func_800F84FC(void) {
@@ -1770,7 +1771,7 @@ void func_800F84FC(void) {
     {
         if (D_80135490.unk0[k] != NULL) 
         {
-            func_800F468C(D_80135490.unk0[k]);
+            player_update(D_80135490.unk0[k]);
         }
     }
 
@@ -1808,7 +1809,7 @@ void func_800F86D8(void) {
     ptr = D_80135490.unk0; end = (PlayerState**) &D_801354B0;
     do {
         if (*ptr != NULL) {
-            *ptr = (temp = func_800F46D8(*ptr));
+            *ptr = (temp = player_defrag(*ptr));
         }
         ptr++;
     } while (ptr != end);

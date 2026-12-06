@@ -29,14 +29,12 @@ typedef struct {
 } unkStruct800C84B0;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 pos[3];
     s16 unk6;
     s16 unk8;
-    u8 unkA;
-    u8 unkB;
-    u8 unkC;
+    u8 red;
+    u8 green;
+    u8 blue;
     u8 padD[3];
     f32 unk10;
     u8 unk14;
@@ -46,7 +44,7 @@ typedef struct {
     u8 unk18;
     u8 unk19;
     u8 pad1A[2];
-} unkStruct800C85A0;
+} lightStruct;
 
 typedef struct {
     s32 unk0;

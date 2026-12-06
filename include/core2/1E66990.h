@@ -31,6 +31,7 @@
 #include "ba/playerstate.h"
 #include "ba/drone.h"
 #include "gc/mapsects.h"
+#include "floorproperties.h"
 
 int player_canBeakBarge(PlayerState*);
 int player_canBeakBomb(PlayerState *);
@@ -67,7 +68,7 @@ int func_8008DD04(PlayerState *);
 s32 player_inFirstPState(PlayerState*);
 s32 func_8008DD90(PlayerState*);
 s32 player_within_horiz_dist(PlayerState*, f32*, f32);
-s32 func_8008DE24(PlayerState *);
+s32 player_should_wade(PlayerState *);
 s32 func_8008DE44(s32);
 s32 func_8008DE50(PlayerState*);
 s32 func_8008DE74(PlayerState*);

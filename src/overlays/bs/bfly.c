@@ -390,7 +390,7 @@ s32 func_80800D80_bsbfly(PlayerState* self, s32 arg1)
         {
             default:
                 player_getFloorNormal(self, &sp38);
-                var_v0 = func_80096628(self);
+                var_v0 = player_getFloorProperties(self);
                 break;
             case 0:
                 player_getWallTouchNormal(self, &sp38);

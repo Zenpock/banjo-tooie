@@ -26,7 +26,7 @@ void func_800C6060(UNKfunc_800C68A0_ARG0*);
 void func_800C6320(UNKfunc_800C68A0_ARG0*);
 void func_800C6420(UNKfunc_800C68A0_ARG0*);
 s32 func_800C670C(UNKfunc_800C68A0_ARG0*);
-s32 func_800C6744(UNKfunc_800C68A0_ARG0*);
+s32 collisions_getFloorProperties(UNKfunc_800C68A0_ARG0*);
 s32 func_800C674C(UNKfunc_800C68A0_ARG0*);
 void func_800C675C(UNKfunc_800C68A0_ARG0*, f32*);
 f32 func_800C6784(UNKfunc_800C68A0_ARG0*);
