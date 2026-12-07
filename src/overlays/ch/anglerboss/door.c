@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ch/anglerboss/door.h"
 
 extern ActorData D_80800110_changlerbossdoor;
 ActorData* changlerbossdoor_entrypoint_0()

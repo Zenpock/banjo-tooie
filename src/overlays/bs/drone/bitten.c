@@ -46,7 +46,7 @@ void bsdronebitten_entrypoint_3(PlayerState* self) {
     s32 var_t7;
     nextState = BS_STATE_0_INVALID;
     func_80800000_bsdronebitten(self);
-    if (character_includedInTransformMask(self->unk184, 0x201) && player_canGripGrab(self))
+    if (character_includedInTransformMask(self->unk184, ALLOW_BK | ALLOW_BANJO) && player_canGripGrab(self))
     {
         nextState = BS_STATE_A8_GRIP_GRAB_START;
     }

@@ -320,24 +320,24 @@ void func_800904C8(s32 arg0)
     func_800F7B9C(character_getActiveIndex(),arg0);
 }
 
-void func_800904F4(s32 arg0, ActorMarker* arg1)
+s32 func_800904F4(s32 arg0, ActorMarker* arg1)
 {
-    func_800F7BC8(character_getActiveIndex(),arg0,arg1);
+    return func_800F7BC8(character_getActiveIndex(),arg0,arg1);
 }
 
-void func_80090528(s32 arg0,f32 arg1)
+s32 func_80090528(s32 arg0,f32 arg1)
 {
-    func_800F7C0C(character_getActiveIndex(),arg0,arg1);
+    return func_800F7C0C(character_getActiveIndex(),arg0,arg1);
 }
 
-void func_8009055C(s32 arg0,s32 arg1)
+s32 func_8009055C(s32 arg0,s32 arg1)
 {
-    func_800F7C58(character_getActiveIndex(),arg0,arg1);
+    return func_800F7C58(character_getActiveIndex(),arg0,arg1);
 }
 
-void func_80090590(s32 arg0,f32* arg1)
+s32 func_80090590(s32 arg0,f32* arg1)
 {
-    func_800F7CF4(character_getActiveIndex(),arg0,arg1);
+    return func_800F7CF4(character_getActiveIndex(),arg0,arg1);
 }
 
 void func_800905C4(s32 arg0,s32 arg1)

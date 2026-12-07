@@ -157,7 +157,7 @@ void func_80800394_basetup(PlayerState* self)
     if (sp30 == 0)
     {
         currentTransform2 = player_getTransformation(self);
-        if (character_includedInTransformMask(character_getActiveIndex(), 0x10000) != 0)
+        if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_CLOCKWORK) != 0)
         {
             if ((player_isSplitUp(self) != 0) && (currentTransform2 == TRANSFORM_A_BANJO))
             {

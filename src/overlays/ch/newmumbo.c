@@ -127,7 +127,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			func_80800210_chnewmumbo((s32*)arg0);
 			return;
 		case 5:
-			func_8080073C_chnewmumbo(arg0, activePlayer_includedInTransformMask(1));
+			func_8080073C_chnewmumbo(arg0, activePlayer_includedInTransformMask(ALLOW_BK));
 			func_80800000_chnewmumbo(arg0, 2, 1);
 			return;
 		case 6:

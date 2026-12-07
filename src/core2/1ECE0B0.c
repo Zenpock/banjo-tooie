@@ -1467,46 +1467,45 @@ s32 func_800F7B9C(s32 arg0,u32 a1)
 }
 
 
-void func_800F7BC8(s32 arg0, s32 arg1, ActorMarker* arg2) {
+s32 func_800F7BC8(s32 arg0, s32 arg1, ActorMarker* arg2) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
     func_8009AD14(sp1C, arg2);
-    func_8009E7C8(sp1C, arg1);
+    return func_8009E7C8(sp1C, arg1);
 }
 
-void func_800F7C0C(s32 arg0, s32 arg1, f32 arg2) {
+s32 func_800F7C0C(s32 arg0, s32 arg1, f32 arg2) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
     func_8009ACF4(sp1C, arg2);
-    func_8009E7C8(sp1C, arg1);
+    return func_8009E7C8(sp1C, arg1);
 }
 
 s32 func_800F7C58(s32 arg0, s32 arg1, s32 arg2) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-
     func_8009AD20(sp1C, arg2);
     return func_8009E7C8(sp1C, arg1);
 }
 
-void func_800F7C9C(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_800F7C9C(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
     func_8009AD20(sp1C, arg2);
     func_8009AD2C(sp1C, arg3);
-    func_8009E7C8(sp1C, arg1);
+    return func_8009E7C8(sp1C, arg1);
 }
 
-void func_800F7CF4(s32 arg0, s32 arg1, f32* arg2) {
+s32 func_800F7CF4(s32 arg0, s32 arg1, f32* arg2) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
     func_8009AD44(sp1C, arg2);
-    func_8009E7C8(sp1C, arg1);
+    return func_8009E7C8(sp1C, arg1);
 }
 
 void func_800F7D38(s32 arg0, s32 arg1, f32* arg2, f32 arg3) {

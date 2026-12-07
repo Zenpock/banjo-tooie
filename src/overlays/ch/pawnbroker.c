@@ -273,7 +273,7 @@ void func_808006FC_chpawnbroker(Actor* arg0, s32 arg1)
 
     switch (arg1)
     {
-        case 0x136:
+        case PROP_136_CHEATOPAGE_REAL:
             func_80108528(arg1, (f32*)arg0->actorData, 0xA, &arg0);
             return;
         case 0x353:

@@ -215,7 +215,7 @@ void func_800EC370(ActorMarker* arg0, s16* arg1)
 	arg1[2] = (arg0->unk0->unk8);
 }
 
-void func_800EC398(ActorMarker* arg0, f32* arg1) {
+void func_800EC398(ActorMarker* arg0, f32 arg1[3]) {
 	ml_vec3s_to_vec3f(arg1, &arg0->unk0->unk4);
 }
 

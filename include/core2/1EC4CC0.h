@@ -33,6 +33,7 @@ void func_800EC340(ActorMarker*, s32);
 void func_800EC360(ActorMarker*, s32);
 void func_800EC368(ActorMarker*, s32);
 void func_800EC370(ActorMarker*, s16[3]);
+void func_800EC398(ActorMarker*, f32[3]);
 CallbackTable* func_800EC3C4(ActorMarker*);
 f32 func_800EC75C(s32, f32*);
 void func_800EC7D4(ActorMarker*, GraphicsBuffers*);

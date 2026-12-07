@@ -25,7 +25,7 @@ void func_80800024_chbigterrysbits(Actor* actor)
 
     isReplay = game_isReplayMinigame();
     isRetry = flag_getValue(FLAG_172_RETRY_BOSS_TERRY);
-    if ((character_includedInTransformMask(character_getActiveIndex(), 0x1000) != 0) || (_glcutDll_entrypoint_20() != 0))
+    if ((character_includedInTransformMask(character_getActiveIndex(), ALLOW_MUMBO) != 0) || (_glcutDll_entrypoint_20() != 0))
     {
         func_80101FDC(actor, 1U);
     }
