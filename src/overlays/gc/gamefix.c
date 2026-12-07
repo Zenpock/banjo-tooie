@@ -62,6 +62,6 @@ void func_80800164_gcgamefix(void)
     if ((flag_getValue(FLAG_327_UNK) != 0) && (collectable_isCollected(TDL_DIPPY, 1) == 0))
     {
         //Give the dippy reward
-        func_800D0C78(TDL_DIPPY, 1, 1);
+        func_800D0C78(TDL_DIPPY, TYPE_1_JIGGY, 1);
     }
 }

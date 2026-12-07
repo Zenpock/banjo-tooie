@@ -156,15 +156,15 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
         func_80801118_chdinofamilymother(arg0, arg0->unk0, 0x1D, 0x30);
         break;
     case 7:
-        if (character_includedInTransformMask(character_getActiveIndex(), 0x1000) != 0)
+        if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_MUMBO) != 0)
         {
-            collectable_spawnItem(TDL_SCROTTY, 1U, NULL, 1U, NULL);
+            collectable_spawnItem(TDL_SCROTTY, TYPE_1_JIGGY, NULL, 1U, NULL);
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 9, 0x10);
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x1818U, 0xCU, (f32*)arg0->actorData, 0x65U);
         }
         else
         {
-            func_800D0C78(0x2BU, 1U, 0U);
+            func_800D0C78(TDL_SCROTTY, TYPE_1_JIGGY, 0U);
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x17C2U, 0xCU, (f32*)arg0->actorData, 0x65U);
         }
         break;

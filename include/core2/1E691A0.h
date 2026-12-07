@@ -35,6 +35,7 @@ s32 func_8008FFE8();
 f32 activePlayer_getYaw(void);
 s32 func_80090080();
 void func_800900D0(s32);
+s32 activePlayer_getInventByProp(PropId);
 s32 func_80090128();
 //Does the current character match given transformation
 s32 activePlayer_includedInTransformMask(s32); 

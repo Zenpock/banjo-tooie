@@ -843,9 +843,9 @@ void character_showInventByProp(s32 arg0, PropId arg1)
     inventory_showValueByProp(D_80135490.unk0[arg0],arg1);
 }
 
-void character_getInventByProp(s32 arg0, PropId prop)
+s32 character_getInventByProp(s32 arg0, PropId prop)
 {
-    inventory_getValueByProp(D_80135490.unk0[arg0],prop);
+    return inventory_getValueByProp(D_80135490.unk0[arg0],prop);
 }
 
 s32 func_800F6438(u32 arg0) {

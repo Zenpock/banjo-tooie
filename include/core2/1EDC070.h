@@ -4,6 +4,7 @@
 #include "common.h"
 #include "core2/1ECB0F0.h"
 
+void func_80102924(Actor*, f32);
 void func_80102B2C(Actor*, f32);
 void func_80102B6C(Actor*, f32);
 void func_80102BAC(Actor*, f32, f32, f32);

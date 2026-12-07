@@ -233,7 +233,7 @@ void func_8080047C_chdippy(Actor* arg0, s32 arg1, s32 arg2)
         func_80800654_chdippy(arg0, 0xA);
         return;
     case 0x17EC:
-        func_800D0C78(0x2AU, 1U, 0U);
+        func_800D0C78(0x2AU, TYPE_1_JIGGY, 0U);
         func_80800654_chdippy(arg0, 9);
         return;
     case 0x17ED:
@@ -249,7 +249,7 @@ void func_80800530_chdippy(Actor* arg0)
     f32 sp20[3];
 
     sp2C = character_getActiveIndex();
-    if ((func_8010D23C() != 0) && (character_isStable((s32)sp2C) != 0) && (character_includedInTransformMask((s32)sp2C, 0x601) != 0) && (func_8010C500(arg0) != 0))
+    if ((func_8010D23C() != 0) && (character_isStable((s32)sp2C) != 0) && (character_includedInTransformMask((s32)sp2C, ALLOW_BK | ALLOW_BANJO | ALLOW_KAZOOIE) != 0) && (func_8010C500(arg0) != 0))
     {
         if (flag_getValue(FLAG_328_UNK) == 0)
         {

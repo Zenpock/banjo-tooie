@@ -192,7 +192,7 @@ void func_800F608C(s32, s32);
 s32 character_createNew(s32);
 void character_incrementInventByProp(s32, PropId);
 void character_showInventByProp(s32, PropId);
-void character_getInventByProp(s32, PropId);
+s32 character_getInventByProp(s32, PropId);
 s32 func_800F6438(u32);
 s32 func_800F6478(s32);
 s32 character_includedInTransformMask(s32 characterIndex, AllowedTransformation transformationType);

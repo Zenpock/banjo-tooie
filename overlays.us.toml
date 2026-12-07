@@ -2895,7 +2895,7 @@ entrypoints = [
 [[overlay]] # Overlay 226
 name = "chboggykids"
 entrypoints = [
-  "chboggykids_entrypoint_0",
+  "chboggykids_shouldAppear",
 ]
 
 [[overlay]] # Overlay 227

@@ -39,8 +39,8 @@ void inventory_incrementByProp(s32 arg0, PropId arg1) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1E68670/func_8008F7B4.s")
 
-void inventory_getValueByProp(s32 arg0, PropId arg1) {
-	inventory_getValue(inventory_getInventIdFromPropId(arg1));
+s32 inventory_getValueByProp(s32 arg0, PropId arg1) {
+	return inventory_getValue(inventory_getInventIdFromPropId(arg1));
 }
 
 void inventory_showValueByProp(s32 arg0, PropId arg1)

@@ -45,7 +45,7 @@ s32 chgoldfish_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 			_gcdialogcamera_entrypoint_3(D_80800D3C_chgoldfish, arg0->scale);
 			return 1;
 		case EVENT_3E_ACTOR_TOUCHED:
-			if (((arg0->unk70_10 == 3) || (arg0->unk70_10 == 4)) && (character_includedInTransformMask(character_getActiveIndex(), 1) != 0))
+			if (((arg0->unk70_10 == 3) || (arg0->unk70_10 == 4)) && (character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK) != 0))
 			{
 				func_808005F0_chgoldfish(arg0, 5);
 			}

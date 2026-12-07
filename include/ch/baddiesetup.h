@@ -12,5 +12,6 @@ void _chbaddiesetup_entrypoint_2(s32*, ActorMarker*, s32);
 void _chbaddiesetup_entrypoint_4(void*, s32, s32, s32, s32);
 void _chbaddiesetup_entrypoint_5(s32, s32, s32, s32, s32, s32);
 void _chbaddiesetup_entrypoint_6(s32*, s32, s32, s32, s32, u32, ActorMarker*);
+void _chbaddiesetup_entrypoint_9();
 
 #endif

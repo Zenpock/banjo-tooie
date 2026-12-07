@@ -876,7 +876,7 @@ void func_80801CBC_chhandcart(Actor* arg0)
     sp1C->unk934[2] += (func_800F1DCC(0, sp1C->unk934[2]) * 0.05f);
 }
 
-void func_80801D50_chhandcart(Actor* arg0)
+void chhandcart_cart_update(Actor* arg0)
 {
     Actor* sp3C;
     f32 gameSpeed;
@@ -1106,7 +1106,7 @@ void func_80802400_chhandcart(Actor* arg0, s32 arg1)
     }
 }
 
-s32 func_80802468_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
+s32 chhandcart_cart_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     Actor* temp_a1;
     s32 var_v1;
@@ -1712,7 +1712,7 @@ void func_80803730_chhandcart(Actor* arg0, Actor* arg1)
     }
 }
 
-void func_80803794_chhandcart(Actor* arg0)
+void chhandcart_canary_update(Actor* arg0)
 {
     f32 sp44;
     Actor* sp40;
@@ -1979,137 +1979,128 @@ void func_80803794_chhandcart(Actor* arg0)
     }
 }
 
-//Update Function
-s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, u32 arg2)
+s32 chhandcart_canary_eventHandler(Actor* arg0, s32 eventType, u32 arg2)
 {
     HandcartMemory* temp_t0;
     u32 temp_a0;
     Actor* temp_s0;
     Actor* var_a2;
 
-    if (arg1 >= 0x30)
+    switch (eventType)
     {
-        if (arg1 == 0x52)
-        {
-            goto case52;
-        }
-        return 0;
-    }
-    switch (arg1)
-    {
-    case 14:
-        func_80802400_chhandcart(arg0, arg2);
-        return 3;
-    case 47: //Callback from dialog ending
-        temp_t0 = (HandcartMemory*)actor_getAdditionalMem(actorList_getFromMarker(arg0->unk3C), 0U);
-        switch (*(s16*)&arg2)
-        {
-        case 0xF84:
-            //Won Race 1
-            //Spawn jiggy of flag C
-            collectable_spawnItem(0xC, 0x1, temp_t0->rewardSpawn, 1, arg0->unk0);
-            break;
-        case 0xF89:
-            //Won Race 2
-            //Spawn Cheato page of flag 4
-            collectable_spawnItem(0x4, 0x4, temp_t0->rewardSpawn, 1, arg0->unk0);
-            break;
-        }
-        break;
-    case 13:
-        temp_s0 = actorList_getFromMarker(arg0->unk3C);
-        switch (arg2 & 0xFFFF)
-        {
-        case 1:
-            func_8080090C_chhandcart(temp_s0, 0x1D, 0x2000, func_80101080());
-            break;
-        case 4:
-            func_8080090C_chhandcart(temp_s0, 0x19, 0x2000, func_80101080());
-            break;
-        }
-        break;
-    case 46: //Callback from dialog ending
-        if (arg0->unk3C != 0)
-        {
-            var_a2 = actorList_getFromMarker(arg0->unk3C);
-        }
-        else
-        {
-            var_a2 = NULL;
-        }
-        switch (*(s16*)&arg2)
-        {
-            case 0xF7F:
-            case 0xFA9:
-                //Set Canary Mary Cage Opened
-                flag_setValueTrue(FLAG_57A_PROGRESS_GGM_CANARY_MARY_FREED_3);
-                func_80802CE8_chhandcart(arg0, 0x1A);
-                break;
-            case 0xF80:
-            case 0xFB7:
-                //Canary Mary talk before race 1
-                func_80800AB0_chhandcart(var_a2);
-                func_808031D0_chhandcart(arg0, 2);
-                break;
-            case 0xCEC:
-                //3..2..1..Go
-                func_808031D0_chhandcart(arg0, 6);
-                break;
-            case 0xF83:
-            case 0xF88:
-                //Just too slow Reset the race state
-                func_808001D0_chhandcart(arg0, 0);
-                func_808000B4_chhandcart(arg0);
-                func_800904C8(0x28U);
-                break;
-            case 0xF82:
-                //Mary Wins
-                func_80800AB0_chhandcart(var_a2);
-                func_808031D0_chhandcart(arg0, 2);
-                break;
-            case 0xF87:
-                //Mary Wins
-                func_80800AB0_chhandcart(var_a2);
-                func_808031D0_chhandcart(arg0, 2);
-                break;
-            case 0xF85:
-                //Canary Mary Wants another Race
-                func_80800AB0_chhandcart(var_a2);
-                func_808031D0_chhandcart(arg0, 2);
-                arg0->unk64_19 = 1;
-                var_a2->unk64_19 = 1;
-                break;
-            case 0xFAF:
-                //Canary Mary Leaves CCL
-                func_80800AB0_chhandcart(var_a2);
-                func_808031D0_chhandcart(arg0, 0x12);
-                break;
-        }
-        arg0->unk74_30 = 0;
-        break;
-    case52://Such a weird thing to do
-        if (func_801022E4(arg0) == 0x7D)
-        {
-            _gcdialogcamera_entrypoint_3(D_80804E4C_chhandcart, arg0->scale);
-        }
-        else
-        {
-            _gcdialogcamera_entrypoint_3(D_80804E5C_chhandcart, arg0->scale);
-        }
-        break;
-    case 31:
-        func_801015D0(arg0);
-        if ((arg0->unk70_10 == 0x18) || (arg0->unk70_10 == 0x19))
-        {
-            func_800DF744(3, 1);
-        }
-        else
-        {
-            func_800DF744(3, 0);
-        }
-        break;
-    default:
-        return 0;
+		case 14:
+			func_80802400_chhandcart(arg0, arg2);
+			return 3;
+		case 47: //Callback from dialog ending
+			temp_t0 = (HandcartMemory*)actor_getAdditionalMem(actorList_getFromMarker(arg0->unk3C), 0U);
+			switch (*(s16*)&arg2)
+			{
+				case 0xF84:
+					//Won Race 1
+					//Spawn jiggy of flag C
+					collectable_spawnItem(0xC, 0x1, temp_t0->rewardSpawn, 1, arg0->unk0);
+					break;
+				case 0xF89:
+					//Won Race 2
+					//Spawn Cheato page of flag 4
+					collectable_spawnItem(0x4, 0x4, temp_t0->rewardSpawn, 1, arg0->unk0);
+					break;
+			}
+			break;
+		case 13:
+			temp_s0 = actorList_getFromMarker(arg0->unk3C);
+			switch (arg2 & 0xFFFF)
+			{
+			case 1:
+				func_8080090C_chhandcart(temp_s0, 0x1D, 0x2000, func_80101080());
+				break;
+			case 4:
+				func_8080090C_chhandcart(temp_s0, 0x19, 0x2000, func_80101080());
+				break;
+			}
+			break;
+		case EVENT_2E_ACTOR_DIALOG_ENDED: //Callback from dialog ending
+			if (arg0->unk3C != 0)
+			{
+				var_a2 = actorList_getFromMarker(arg0->unk3C);
+			}
+			else
+			{
+				var_a2 = NULL;
+			}
+			switch (*(s16*)&arg2)
+			{
+				case 0xF7F:
+				case 0xFA9:
+					//Set Canary Mary Cage Opened
+					flag_setValueTrue(FLAG_57A_PROGRESS_GGM_CANARY_MARY_FREED_3);
+					func_80802CE8_chhandcart(arg0, 0x1A);
+					break;
+				case 0xF80:
+				case 0xFB7:
+					//Canary Mary talk before race 1
+					func_80800AB0_chhandcart(var_a2);
+					func_808031D0_chhandcart(arg0, 2);
+					break;
+				case 0xCEC:
+					//3..2..1..Go
+					func_808031D0_chhandcart(arg0, 6);
+					break;
+				case 0xF83:
+				case 0xF88:
+					//Just too slow Reset the race state
+					func_808001D0_chhandcart(arg0, 0);
+					func_808000B4_chhandcart(arg0);
+					func_800904C8(0x28U);
+					break;
+				case 0xF82:
+					//Mary Wins
+					func_80800AB0_chhandcart(var_a2);
+					func_808031D0_chhandcart(arg0, 2);
+					break;
+				case 0xF87:
+					//Mary Wins
+					func_80800AB0_chhandcart(var_a2);
+					func_808031D0_chhandcart(arg0, 2);
+					break;
+				case 0xF85:
+					//Canary Mary Wants another Race
+					func_80800AB0_chhandcart(var_a2);
+					func_808031D0_chhandcart(arg0, 2);
+					arg0->unk64_19 = 1;
+					var_a2->unk64_19 = 1;
+					break;
+				case 0xFAF:
+					//Canary Mary Leaves CCL
+					func_80800AB0_chhandcart(var_a2);
+					func_808031D0_chhandcart(arg0, 0x12);
+					break;
+			}
+			arg0->unk74_30 = 0;
+			break;
+		case 0x52:
+			if (func_801022E4(arg0) == 0x7D)
+			{
+				_gcdialogcamera_entrypoint_3(D_80804E4C_chhandcart, arg0->scale);
+			}
+			else
+			{
+				_gcdialogcamera_entrypoint_3(D_80804E5C_chhandcart, arg0->scale);
+			}
+			break;
+		case EVENT_1F_ACTOR_ONSCREEN:
+			func_801015D0(arg0);
+			if ((arg0->unk70_10 == 0x18) || (arg0->unk70_10 == 0x19))
+			{
+				func_800DF744(3, 1);
+			}
+			else
+			{
+				func_800DF744(3, 0);
+			}
+			break;
+		default:
+			return 0;
     }
     return 1;
 }

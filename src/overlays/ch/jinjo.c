@@ -70,7 +70,7 @@ void func_80800120_chjinjo(Actor* arg0)
 
 void chjinjo_entrypoint_1(s32 arg0, u32 arg1)
 {
-    func_800D0C78(arg0 + 0x51, 1U, arg1);
+    func_800D0C78(arg0 + 0x51, TYPE_1_JIGGY, arg1);
 }
 
 s16 chjinjo_entrypoint_2(MapId arg0)

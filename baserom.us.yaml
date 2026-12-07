@@ -4719,15 +4719,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01FA16C0
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01FA16C0, c, kids]
-      - [0x01FA17A0, .rodata, kids]
-      - [0x01FA17A0, data, kids]
-      - [0x01FA17B0, bss, kids]
+      - [auto, c, kids]
   - name: chmrsboggy_header
     dir: overlays/chmrsboggy
     type: bin

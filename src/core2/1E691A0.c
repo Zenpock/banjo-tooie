@@ -225,9 +225,9 @@ void func_800900D0(s32 arg0)
     func_800F63B4(character_getActiveIndex(),arg0);
 }
 
-void activePlayer_getInventByProp(PropId arg0)
+s32 activePlayer_getInventByProp(PropId arg0)
 {
-    character_getInventByProp(character_getActiveIndex(),arg0);
+    return character_getInventByProp(character_getActiveIndex(),arg0);
 }
 
 s32 func_80090128()
