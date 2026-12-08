@@ -162,7 +162,7 @@ void func_80800320_chpawnbroker(Actor* arg0)
     s32 sp30;
 
     temp_a1 = _gccubesearch_entrypoint_0(0x154U, arg0);
-    ml_vec3s_to_vec3f((f32*)arg0->actorData, temp_a1->position);
+    ml_vec3s_to_vec3f(arg0->actorDataf, temp_a1->position);
     if ((collectable_isCollected(0x27U, 1U) != 0) && (collectable_isCollected(0xAU, 4U) != 0))
     {
         sp44 = 8;
@@ -170,7 +170,7 @@ void func_80800320_chpawnbroker(Actor* arg0)
     else if (collectable_isCollected(0x27U, 1U) != 0)
     {
         sp30 = 1;
-        if ((_plsu_entrypoint_0(&sp34, arg0->actorData) != -1) && (ml_vec3f_distance(&sp34, (f32*)arg0->actorData) < 250.0f))
+        if ((_plsu_entrypoint_0(&sp34, arg0->actorData) != -1) && (ml_vec3f_distance(&sp34, arg0->actorDataf) < 250.0f))
         {
             sp30 = 0;
         }
@@ -178,7 +178,7 @@ void func_80800320_chpawnbroker(Actor* arg0)
         {
             if (collectable_isSpawned(0xAU, 4U) == 0)
             {
-                collectable_spawnItem(0xAU, 4U, (f32*)arg0->actorData, 3U, NULL);
+                collectable_spawnItem(0xAU, 4U, arg0->actorDataf, 3U, NULL);
             }
             sp44 = 8;
         }
@@ -186,7 +186,7 @@ void func_80800320_chpawnbroker(Actor* arg0)
         {
             if (collectable_isSpawned(0xAU, 4U) == 0)
             {
-                collectable_spawnItem(0xAU, 4U, (f32*)arg0->actorData, 3U, NULL);
+                collectable_spawnItem(0xAU, 4U, arg0->actorDataf, 3U, NULL);
             }
             sp44 = 6;
         }
@@ -274,10 +274,10 @@ void func_808006FC_chpawnbroker(Actor* arg0, s32 arg1)
     switch (arg1)
     {
         case PROP_136_CHEATOPAGE_REAL:
-            func_80108528(arg1, (f32*)arg0->actorData, 0xA, &arg0);
+            func_80108528(arg1, arg0->actorDataf, 0xA, &arg0);
             return;
         case 0x353:
-            func_80108528(arg1, (f32*)arg0->actorData, 0, &arg0);
+            func_80108528(arg1, arg0->actorDataf, 0, &arg0);
             return;
         case 0x354:
             temp_v0 = func_801084B0(arg1, &arg0);

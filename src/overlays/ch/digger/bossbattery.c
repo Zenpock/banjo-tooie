@@ -51,7 +51,7 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1)
     {
     case 0x40:
-        ml_vec3f_copy(sp2C, (f32*)arg0->actorData);
+        ml_vec3f_copy(sp2C, arg0->actorDataf);
         ml_translateAngleDist(sp2C, arg0->rotation[1], -400.0f);
         sp2C[1] -= 80.0f;
         flag_setValueTrue(arg0->unk74_7 + 0xA1D);

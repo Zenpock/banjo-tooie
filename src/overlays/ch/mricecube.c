@@ -20,7 +20,7 @@ ActorData* chmricecube_entrypoint_0()
 void func_8080000C_chmricecube(Actor* actor)
 {
     ml_vec3f_copy(actor->actorData, actor->position);
-    ((f32*)actor->actorData)[5] = 0;
+    (actor->actorDataf)[5] = 0;
     actor->unk54 = actor->rotation[1];
     actor_setCollision(actor, flag_getValue(FLAG_1C9_FTT_CCL_GEORGE_ICE_CUBE));
     if (_glcutDll_entrypoint_20() != 0)
@@ -67,20 +67,20 @@ void chmricecube_update(Actor* actor)
             break;
         case 5:
             sp3C = time_getDelta();
-            ((f32*)actor->actorData)[3] = func_800F15F8(((f32*)actor->actorData)[3], 200.0f, sp3C * 150.0f);
-            ml_translateAngleDist(actor->position, actor->unk54, -(((f32*)actor->actorData)[3] * sp3C));
+            (actor->actorDataf)[3] = func_800F15F8((actor->actorDataf)[3], 200.0f, sp3C * 150.0f);
+            ml_translateAngleDist(actor->position, actor->unk54, -((actor->actorDataf)[3] * sp3C));
             actor->unk64_19 = 1;
-            ((f32*)actor->actorData)[6] = func_800F15F8((f32)((f32*)actor->actorData)[6], 100.0f, sp3C * 120.0f);
-            actor->rotation[1] += ((f32*)actor->actorData)[6] * sp3C;
-            if (ml_get_dist_sq_horiz_vec3f(actor->position, (f32*)actor->actorData) > 160000.0f) {
+            (actor->actorDataf)[6] = func_800F15F8((f32)(actor->actorDataf)[6], 100.0f, sp3C * 120.0f);
+            actor->rotation[1] += (actor->actorDataf)[6] * sp3C;
+            if (ml_get_dist_sq_horiz_vec3f(actor->position, actor->actorDataf) > 160000.0f) {
                 if (!(actor->unk64_20))
                 {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80800970_chmricecube);
                     actor->unk64_20 = 1;
                 }
-                ((f32*)actor->actorData)[5] = ((f32*)actor->actorData)[5] + (sp3C * 800.0f);
-                actor->position[1] -= sp3C * ((f32*)actor->actorData)[5];
-                if (actor->position[1] < ((f32*)actor->actorData)[1] - 8000.0f) {
+                (actor->actorDataf)[5] = (actor->actorDataf)[5] + (sp3C * 800.0f);
+                actor->position[1] -= sp3C * (actor->actorDataf)[5];
+                if (actor->position[1] < (actor->actorDataf)[1] - 8000.0f) {
                     _capod_entrypoint_14();
                     _glcutDll_entrypoint_6(MAP_127_HP_LAVA_SIDE, 0x49U);
                     return;
@@ -93,10 +93,10 @@ void chmricecube_update(Actor* actor)
             break;
         case 8:
             sp38 = time_getDelta();
-            ((f32*)actor->actorData)[6] = func_800F15F8((f32)((f32*)actor->actorData)[6], 100.0f, sp38 * 120.0f);
-            ((f32*)actor->actorData)[5] = ((f32*)actor->actorData)[5] + (sp38 * 800.0f);
-            actor->position[1] -= sp38 * (f32)((f32*)actor->actorData)[5];
-            actor->rotation[1] += ((f32*)actor->actorData)[6] * sp38;
+            (actor->actorDataf)[6] = func_800F15F8((f32)(actor->actorDataf)[6], 100.0f, sp38 * 120.0f);
+            (actor->actorDataf)[5] = (actor->actorDataf)[5] + (sp38 * 800.0f);
+            actor->position[1] -= sp38 * (f32)(actor->actorDataf)[5];
+            actor->rotation[1] += (actor->actorDataf)[6] * sp38;
             if (actor->position[1] < 600.0f)
             {
                 actor->position[1] = 600.0f;
@@ -115,10 +115,10 @@ void chmricecube_update(Actor* actor)
             _subaddiefade_entrypoint_1(actor, func_800F12D4(actor->unk58, 0, 4.0f, 0.0f, 255.0f));
             if (actor->unk58 > 1.0f)
             {
-                ((f32*)actor->actorData)[6] = func_800F15F8(((f32*)actor->actorData)[6], 0.0f, sp30 * 40.0f);
+                (actor->actorDataf)[6] = func_800F15F8((actor->actorDataf)[6], 0.0f, sp30 * 40.0f);
                 func_808007B0_chmricecube(actor);
             }
-            actor->rotation[1] += (f32)((f32*)actor->actorData)[6] * sp30;
+            actor->rotation[1] += (f32)(actor->actorDataf)[6] * sp30;
             if (sp34 != 0)
             {
                 flag_setValueTrue(FLAG_31B_PROGRESS_HFP_WATER_COOLED);
@@ -174,8 +174,8 @@ s32 chmricecube_eventHandler(Actor* actor, s32 arg1, s32 arg2) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x13CCU, 4U, NULL, 0xA9U);
                 func_80102424(actor, 8);
                 _subaddieDll_entrypoint_4(actor, 1U);
-                ((f32*)actor->actorData)[6] = 100.0f;
-                ((f32*)actor->actorData)[5] = 1200.0f;
+                (actor->actorDataf)[6] = 100.0f;
+                (actor->actorDataf)[5] = 1200.0f;
                 _capod_entrypoint_13(actor->unk0, NULL, 0x13U, 0x2831U);
                 break;
             }
@@ -210,14 +210,14 @@ void func_808007B0_chmricecube(Actor* actor)
     f32 sp34[3];
     f32 sp28[3];
 
-    if (timer_reachedZero_dupe(&((f32*)actor->actorData)[4]) != 0)
+    if (timer_reachedZero_dupe(&(actor->actorDataf)[4]) != 0)
     {
         ml_vec3f_copy(&sp34, actor->position);
         sp34[1] = 200.0f;
         ml_vec3f_copy(&sp28, actor->position);
         sp28[1] = 600.0f;
         func_800BBCB8(&sp28, &sp34, actor->scale, 5, &D_808009C8_chmricecube);
-        ((f32*)actor->actorData)[4] = rand_fBounded(0.1f, 0.15f);
+        (actor->actorDataf)[4] = rand_fBounded(0.1f, 0.15f);
     }
 }
 

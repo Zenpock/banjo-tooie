@@ -589,7 +589,7 @@ void func_80801200_chdippy(Actor* arg0)
     _idworldmake_entrypoint_1(sp24, 0x659, 1, 1);
     if (arg0->unk70_10 == 2)
     {
-        func_800C4AF0((f32*)arg0->actorData, &D_8080174C_chdippy);
+        func_800C4AF0(arg0->actorDataf, &D_8080174C_chdippy);
     }
 }
 

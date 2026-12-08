@@ -55,15 +55,15 @@ void chclimbbase_update(Actor* arg0)
 	sp48 = (((s32)arg0->unk74_7) + 0x19);
 	func_8010D254(sp3C);
 	ml_getdiff_vec3f(sp4C, arg0->position, sp3C);
-	if (((SQ(sp4C[0]) + SQ(sp4C[2])) < SQ(sp48)) && (arg0->position[1] < sp3C[1]) && (sp3C[1] <= ((f32*)arg0->actorData)[1]))
+	if (((SQ(sp4C[0]) + SQ(sp4C[2])) < SQ(sp48)) && (arg0->position[1] < sp3C[1]) && (sp3C[1] <= (arg0->actorDataf)[1]))
 	{
 		switch (arg0->unk6C_9)
 		{
 			case PROP_1F9_CLIMB_POLE_BASE:
-				character_startPoleClimb(character_getActiveIndex(), arg0->position, (f32*)arg0->actorData, (f32)(arg0->unk74_7), arg0->unk6C_0, arg0->actorData[3]);
+				character_startPoleClimb(character_getActiveIndex(), arg0->position, arg0->actorDataf, (f32)(arg0->unk74_7), arg0->unk6C_0, arg0->actorData[3]);
 				break;
 			case PROP_16E_CLIMB_LADDER_BASE:
-				character_startLadderClimb(character_getActiveIndex(), arg0->position, (f32*)arg0->actorData, (f32)(arg0->unk74_7), arg0->unk6C_0, arg0->actorData[3], arg0->rotation[1]);
+				character_startLadderClimb(character_getActiveIndex(), arg0->position, arg0->actorDataf, (f32)(arg0->unk74_7), arg0->unk6C_0, arg0->actorData[3], arg0->rotation[1]);
 				break;
 		}
 	}

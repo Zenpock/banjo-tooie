@@ -51,7 +51,7 @@ void func_8080000C_chboggygirl(Actor* arg0)
 		actor_mark_delete(arg0);
 		return;
 	}
-	((f32*)arg0->actorData)[3] = 240.0f;
+	(arg0->actorDataf)[3] = 240.0f;
 	_subaddieDll_entrypoint_1(arg0);
 	_subaddierouteDll_entrypoint_3(arg0, &sp24->unk8, arg0->position);
 	_subaddieitem_entrypoint_0(&sp24->unk18, 0x3CBU, 0x190, 1);

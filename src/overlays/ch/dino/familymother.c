@@ -83,9 +83,9 @@ void func_808000A0_chdinofamilymother(Actor* arg0)
         }
         break;
     case 9:
-        if (_subaddiedialog_entrypoint_4((f32*)arg0->actorData, 0x4B0, 0) != 0)
+        if (_subaddiedialog_entrypoint_4(arg0->actorDataf, 0x4B0, 0) != 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17C6U, 0xCU, (f32*)arg0->actorData, 0x65U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17C6U, 0xCU, arg0->actorDataf, 0x65U);
         }
         break;
     }
@@ -110,11 +110,11 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 0, 0x10);
             if (character_getTransform(character_getActiveIndex()) == TRANSFORM_A_BANJO)
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1815U, 0xCU, (f32*)arg0->actorData, 0x65U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1815U, 0xCU, arg0->actorDataf, 0x65U);
             }
             else
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x17BCU, 0xCU, (f32*)arg0->actorData, 0x65U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x17BCU, 0xCU, arg0->actorDataf, 0x65U);
             }
             event_sendToActorsOfType(0x291, 0x37, 0);
             break;
@@ -123,7 +123,7 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
         arg1 = 3;
         if (flag_getValue(FLAG_15F_UNK) == 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17BDU, 0xCU, (f32*)arg0->actorData, 0x65U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17BDU, 0xCU, arg0->actorDataf, 0x65U);
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 2, 0x10);
             break;
         }
@@ -144,15 +144,15 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
                 sp2C = 0x1817;
                 break;
             }
-            _subaddiedialog_entrypoint_11(arg0->unk0, sp2C, 0xCU, (f32*)arg0->actorData, 0x65U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, sp2C, 0xCU, arg0->actorDataf, 0x65U);
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 4, 0x10);
             break;
         }
     case 5:
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x17BFU, 0xCU, (f32*)arg0->actorData, 0x65U);
+        _subaddiedialog_entrypoint_11(arg0->unk0, 0x17BFU, 0xCU, arg0->actorDataf, 0x65U);
         break;
     case 6:
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x17C1U, 0xCU, (f32*)arg0->actorData, 0x65U);
+        _subaddiedialog_entrypoint_11(arg0->unk0, 0x17C1U, 0xCU, arg0->actorDataf, 0x65U);
         func_80801118_chdinofamilymother(arg0, arg0->unk0, 0x1D, 0x30);
         break;
     case 7:
@@ -160,12 +160,12 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
         {
             collectable_spawnItem(TDL_SCROTTY, TYPE_1_JIGGY, NULL, 1U, NULL);
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 9, 0x10);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1818U, 0xCU, (f32*)arg0->actorData, 0x65U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1818U, 0xCU, arg0->actorDataf, 0x65U);
         }
         else
         {
             func_800D0C78(TDL_SCROTTY, TYPE_1_JIGGY, 0U);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17C2U, 0xCU, (f32*)arg0->actorData, 0x65U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17C2U, 0xCU, arg0->actorDataf, 0x65U);
         }
         break;
     case 9:

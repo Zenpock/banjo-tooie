@@ -1508,23 +1508,23 @@ s32 func_800F7CF4(s32 arg0, s32 arg1, f32* arg2) {
     return func_8009E7C8(sp1C, arg1);
 }
 
-void func_800F7D38(s32 arg0, s32 arg1, f32* arg2, f32 arg3) {
+s32 func_800F7D38(s32 arg0, s32 arg1, f32* arg2, f32 arg3) {
     PlayerState* sp1C;
     PlayerState* temp_a0;
 
     sp1C = D_80135490.unk0[arg0];
     func_8009AD44(sp1C, arg2);
     func_8009ACF4(sp1C, arg3);
-    func_8009E7C8(sp1C, arg1);
+    return func_8009E7C8(sp1C, arg1);
 }
 
-void func_800F7D90(s32 arg0, s32 arg1, f32* arg2, s32 arg3) {
+s32 func_800F7D90(s32 arg0, s32 arg1, f32* arg2, s32 arg3) {
     PlayerState* sp1C;
     
     sp1C = D_80135490.unk0[arg0];
     func_8009AD44(sp1C, arg2);
     func_8009AD20(sp1C, arg3);
-    func_8009E7C8(sp1C, arg1);
+    return func_8009E7C8(sp1C, arg1);
 }
 
 s32 func_800F7DE8(s32 arg0, ActorMarker* arg1, s32 arg2) {

@@ -386,9 +386,9 @@ void func_80800D60_chmayafarmer(Actor* arg0, Actor* arg1)
     switch (arg0->unk70_10)
     {
     case 1:
-        if (((f32*)arg0->actorData)[3] < 8.0f)
+        if ((arg0->actorDataf)[3] < 8.0f)
         {
-            ((f32*)arg0->actorData)[3] += 1.0f;
+            (arg0->actorDataf)[3] += 1.0f;
         }
         if (func_80800C58_chmayafarmer(arg0) == 0) {
             func_80800D18_chmayafarmer(arg0);
@@ -405,11 +405,11 @@ void func_80800D60_chmayafarmer(Actor* arg0, Actor* arg1)
         if (func_80800C58_chmayafarmer(arg0) != 0) {
             func_80102424(arg0, 1);
         }
-        if (((f32*)arg0->actorData)[3] > 6.0f) {
-            ((f32*)arg0->actorData)[3] -= 2.0f;
+        if ((arg0->actorDataf)[3] > 6.0f) {
+            (arg0->actorDataf)[3] -= 2.0f;
         }
-        arg0->unk54 = func_800F1DF4(arg0->position, (f32*)arg0->actorData);
-        arg0->unk50 = -func_800F1828(arg0->position, (f32*)arg0->actorData);
+        arg0->unk54 = func_800F1DF4(arg0->position, arg0->actorDataf);
+        arg0->unk50 = -func_800F1828(arg0->position, arg0->actorDataf);
         break;
     }
     if (func_80102CF4(arg0, 16.0f) == 0) {
@@ -432,7 +432,7 @@ void func_80800D60_chmayafarmer(Actor* arg0, Actor* arg1)
     }
     if ((arg1->unk6C_0) == 1)
     {
-        ((f32*)arg0->actorData)[3] = 2.0f;
+        (arg0->actorDataf)[3] = 2.0f;
         arg0->rotation[1] += arg0->rotation[2] * 0.02f;
         arg0->rotation[0] = 0.0f;
     }
@@ -444,18 +444,18 @@ void func_80800D60_chmayafarmer(Actor* arg0, Actor* arg1)
         }
         arg0->rotation[1] += arg0->rotation[2] * 0.2f;
     }
-    func_800EF4E4((f32*)&arg0->actorData[4], arg0->rotation[0], arg0->rotation[1], 0.0f, 0.0f, ((f32*)arg0->actorData)[3]);
+    func_800EF4E4((f32*)&arg0->actorData[4], arg0->rotation[0], arg0->rotation[1], 0.0f, 0.0f, (arg0->actorDataf)[3]);
 }
 
 void func_80801040_chmayafarmer(Actor* arg0)
 {
     if (func_80102EC8(arg0, arg0->position) == 0)
     {
-        ((f32*)arg0->actorData)[4] = 0;
-        ((f32*)arg0->actorData)[6] = 0;
+        (arg0->actorDataf)[4] = 0;
+        (arg0->actorDataf)[6] = 0;
     }
     ml_vec3f_add(arg0->position, &arg0->actorData[4]);
-    ((f32*)arg0->actorData)[5] -= 5.0f;
+    (arg0->actorDataf)[5] -= 5.0f;
     if (arg0->position[1] < arg0->unk58)
     {
         arg0->position[1] = arg0->unk58;

@@ -68,7 +68,7 @@ s32 func_80800018_chboggyfatboy(Actor* arg0)
 		actor_mark_delete(arg0);
 		return 0;
 	}
-	((f32*)arg0->actorData)[3] = 270.0f;
+	(arg0->actorDataf)[3] = 270.0f;
 	if (flag_getValue(FLAG_08E_PROGRESS_WW_GROGGY_RETURNED) != 0)
 	{
 		return 0;
@@ -265,7 +265,23 @@ void func_80800B38_chboggyfatboy(s32 arg0, s32* arg1, u32 arg2, ActorMarker* arg
 	}
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/boggy/fatboy/func_80800BA0_chboggyfatboy.s")
+s32 func_80800BA0_chboggyfatboy(s32 arg0, f32* arg1, f32* arg2)
+{
+	Actor* sp2C;
+
+	sp2C = _subaddiefind_entrypoint_2(0x13F, 0);
+	if (sp2C != NULL)
+	{
+		if (func_800CBC3C(arg1) == sp2C->unk70_25 - 1)
+		{
+			ml_vec3f_copy(arg2, sp2C->position);
+			ml_translateAngleDist(arg2, sp2C->rotation[1] - 45.0f, 180.0f);
+			return 2;
+		}
+	}
+	func_800C05B8(0x1097, 1, NULL, NULL, 0, 0, 0);
+	return 1;
+}
 
 void func_80800C5C_chboggyfatboy(Actor* arg0, s32 arg1)
 {

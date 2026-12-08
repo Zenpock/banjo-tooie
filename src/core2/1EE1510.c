@@ -19,7 +19,7 @@ Actor* func_80107C2C(s32 coords[3], s32 arg1, ActorData* actorData, s32 arg3, Pr
     actor->scale = 1.0f;
     actor->unk54 = arg1;
     actor->unk6C_9 = actorData->unk2;
-    ((f32*)actor->actorData)[7] = 0/*.0f*/;
+    (actor->actorDataf)[7] = 0/*.0f*/;
     actor->unk74_0 = 0;
     actor->unk7A_14 = 1;
     actor->unk64_18 = 1;

@@ -7,7 +7,7 @@ ActorData* chalienbeam_entrypoint_0()
 }
 void func_8080000C_chalienbeam(Actor* actor)
 {
-    ml_vec3f_copy((f32*)actor->actorData, actor->position);
+    ml_vec3f_copy(actor->actorDataf, actor->position);
     actor->position[1] += 600.0f;
     ml_vec3f_copy((f32*)&actor->actorData[4], actor->position);
     actor->unk58 = 3.0f;

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ch/bad/jinjo.h"
 
 extern ActorData D_80801288_chbadjinjo;
 ActorData* chbadjinjo_entrypoint_0()

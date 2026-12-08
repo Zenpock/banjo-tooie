@@ -17,7 +17,7 @@ void func_8080000C_changlerbossbubble(Actor* arg0) {
 
     func_800EC75C(arg0->unk0, sp1C);
     ml_vec3s_clear(arg0->unk0->unk1E);
-    ((f32*)arg0->actorData)[7] = 0.75f;
+    (arg0->actorDataf)[7] = 0.75f;
 }
 
 void changlerbossbubble_update(Actor* arg0) {
@@ -51,7 +51,7 @@ void changlerbossbubble_update(Actor* arg0) {
             }
             func_800F7B9C(arg0->unk6C_0, 0x7BU);
         }
-        if (timer_reachedZero((f32*)arg0->actorData) != 0)
+        if (timer_reachedZero(arg0->actorDataf) != 0)
         {
             temp_a0 = arg0->unk3C;
             if (temp_a0 != NULL) {
@@ -112,7 +112,7 @@ void func_80800480_changlerbossbubble(Actor* arg0, s32 arg1) {
     func_800F18FC(sp38, sp44, sp30);
     func_800EEBF0(sp44, sp30, 75.0f);
     ml_vec3f_add(sp38, sp44);
-    sp30[0] = (func_80013970((ml_remainder_f(arg0->unk58, ((f32*)arg0->actorData)[7]) / ((f32*)arg0->actorData)[7]) * 360.0f) * 0.1f) + 1.0f;
-    sp30[1] = (func_800138D0((ml_remainder_f(arg0->unk58, ((f32*)arg0->actorData)[7]) / ((f32*)arg0->actorData)[7]) * 360.0f) * 0.15f) + 1.0f;
+    sp30[0] = (func_80013970((ml_remainder_f(arg0->unk58, (arg0->actorDataf)[7]) / (arg0->actorDataf)[7]) * 360.0f) * 0.1f) + 1.0f;
+    sp30[1] = (func_800138D0((ml_remainder_f(arg0->unk58, (arg0->actorDataf)[7]) / (arg0->actorDataf)[7]) * 360.0f) * 0.15f) + 1.0f;
     arg0->unk7C_12 = _chbubble_entrypoint_0(arg1, &sp30[2], &sp30[0], arg0->scale, 0.0f);
 }

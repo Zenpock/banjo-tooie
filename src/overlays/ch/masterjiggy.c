@@ -44,7 +44,7 @@ void func_80800220_chmasterjiggy(Actor* arg0, s32 arg1)
         func_800C0658();
         func_8008F8B0();
         func_8008F904(func_8010D5DC, (s32)arg0->unk0);
-        func_8008F9F8((f32*)arg0->actorData, 300.0f);
+        func_8008F9F8(arg0->actorDataf, 300.0f);
         func_8008F938(0);
         func_80090658(1);
         return;

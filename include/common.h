@@ -77,7 +77,11 @@ typedef struct Actor {
     /* 0x04 */ f32 position[3];
     /* 0x10 */ void* (*pointerToSyscallEntry)();
     /* 0x14 */ u32 unk14;
-    /* 0x18 */ u32 actorData[8]; //Cast this array to struct in actor
+    union
+    {
+        /* 0x18 */ u32 actorData[8];//Generally these end up as normal u32 or floats create a struct and cast for more accurate variable naming
+        /* 0x18 */ f32 actorDataf[8];//These should be renamed something else so it's not confusing with the ActorData struct
+    };
     /* 0x38 */ f32 scale;
     /* 0x3C */ ActorMarker* unk3C; //Child Object?
     /* 0x40 */ ActorMarker* unk40; //Shadow Reference?

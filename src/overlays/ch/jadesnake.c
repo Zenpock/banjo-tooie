@@ -215,7 +215,7 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         if (arg0->unk6C_0 == 0)
         {
-            ml_vec3f_copy(temp_v0_2->position, (f32*)arg0->actorData);
+            ml_vec3f_copy(temp_v0_2->position, arg0->actorDataf);
             func_80102FE8(temp_v0_2, 1);
             func_80103014(temp_v0_2);
         }

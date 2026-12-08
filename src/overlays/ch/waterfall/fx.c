@@ -25,7 +25,7 @@ void func_8080000C_chwaterfallfx(Actor* arg0)
     ml_vec3f_sum((f32*)&arg0->actorData[4], arg0->position, sp34);
     ml_getdiff_vec3f(arg0->actorData, arg0->position, sp34);
     temp_f0 = ml_vec3f_distance(&arg0->actorData[4], arg0->actorData);
-    ((f32*)arg0->actorData)[7] = 0.6f * temp_f0;
+    (arg0->actorDataf)[7] = 0.6f * temp_f0;
     temp_f0 /= 25.0f;
     temp_f0 += 8.0f;
     arg0->actorData[3] = (s32)temp_f0;
@@ -72,7 +72,7 @@ void func_808001F8_chwaterfallfx(Actor* arg0)
 
 
     camera_getCoords(spA4);
-    if ((ml_vec3f_distance_sq(arg0->position, spA4) < 2.5e7f) && (func_800E3E8C(arg0->position, ((f32*)arg0->actorData)[7])))
+    if ((ml_vec3f_distance_sq(arg0->position, spA4) < 2.5e7f) && (func_800E3E8C(arg0->position, (arg0->actorDataf)[7])))
     {
         temp_fp = func_800B5BE4(0x23);
         var_s4 = 0;

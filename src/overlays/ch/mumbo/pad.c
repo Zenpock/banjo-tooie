@@ -124,7 +124,7 @@ void func_8080063C_chmumbopad(Actor* arg0, s32 charIndex)
 
 void func_80800674_chmumbopad(Actor* arg0, s32 arg1)
 {
-    func_800F7CF4(arg1, 0x43, (f32*)arg0->actorData);
+    func_800F7CF4(arg1, 0x43, arg0->actorDataf);
     func_800C067C(ASSET_11DD_TEXT_PRESSBTOMUMBO);
     if (func_80800048_chmumbopad(arg0) == 0)
     {

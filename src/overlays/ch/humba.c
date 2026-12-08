@@ -881,7 +881,7 @@ void func_80801DB0_chhumba(Actor* arg0, s32 arg1, s32 arg2)
             return;
         case 0x11B2:
             func_808001E4_chhumba(arg0);
-            ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+            ml_vec3f_copy(arg0->actorDataf, arg0->position);
             func_80800E44_chhumba(arg0, 1);
             return;
         case 0x11B1:

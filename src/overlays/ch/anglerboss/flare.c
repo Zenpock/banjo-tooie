@@ -25,7 +25,7 @@ void func_8080000C_changlerbossflare(Actor* actor)
 void changlerbossflare_update(Actor* actor)
 {
     _subaddieaudioloop_entrypoint_4(actor, actor->position, 1U, &D_808004DC_changlerbossflare);
-    (((f32*)actor->actorData)[0]) += (time_getDelta() * 300.0f);
+    ((actor->actorDataf)[0]) += (time_getDelta() * 300.0f);
     if ((actor->unk70_10) == 1)
     {
         func_800C8E54(actor->unk54s, actor->scale * 400.0f, actor->scale * 1000.0f);

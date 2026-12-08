@@ -250,8 +250,8 @@ void func_808002DC_chintroticker(Actor* arg0)
         arg0->unk64_20 = 1;
     }
     func_80800000_chintroticker(arg0);
-    ((f32*)arg0->actorData)[4] = 0.0f;
-    ((f32*)arg0->actorData)[5] = 0.0f;
+    (arg0->actorDataf)[4] = 0.0f;
+    (arg0->actorDataf)[5] = 0.0f;
 }
 
 void func_808003BC_chintroticker(Actor* arg0)
@@ -369,8 +369,8 @@ void func_808005AC_chintroticker(Actor* actor)
         break;
     }
     _glintrosyncDll_entrypoint_4(func_800D9004());
-    ((f32*)actor->actorData)[4] += func_800D9004();
-    ((f32*)actor->actorData)[5] += time_getDelta();
+    (actor->actorDataf)[4] += func_800D9004();
+    (actor->actorDataf)[5] += time_getDelta();
 }
 
 ActorData* chintroticker_entrypoint_0()

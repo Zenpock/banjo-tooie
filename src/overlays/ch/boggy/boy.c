@@ -53,7 +53,7 @@ void func_8080000C_chboggyboy(Actor* arg0)
 		actor_mark_delete(arg0);
 		return;
 	}
-	((f32*)arg0->actorData)[3] = 300.0f;
+	(arg0->actorDataf)[3] = 300.0f;
 	if (flag_getValue(FLAG_0B8_FTT_WW_MOGGY) == 0)
 	{
 		actor_disableCollision(arg0);

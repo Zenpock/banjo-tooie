@@ -667,12 +667,12 @@ void func_808014FC_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 		func_808000DC_chnewmumbo(arg0, 0x11D9U, 7U);
 		return;
 	case 0x11D9:                                    /* switch 1 */
-		ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+		ml_vec3f_copy(arg0->actorDataf, arg0->position);
 		func_808007B0_chnewmumbo(arg0);
 		func_80800264_chnewmumbo(arg0, 0xA);
 		return;
 	case 0x11DA:                                    /* switch 1 */
-		ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+		ml_vec3f_copy(arg0->actorDataf, arg0->position);
 		func_808007B0_chnewmumbo(arg0);
 		func_80800264_chnewmumbo(arg0, 0xA);
 		return;

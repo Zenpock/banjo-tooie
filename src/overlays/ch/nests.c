@@ -712,7 +712,7 @@ void func_808006C4_chnests(Actor* arg0)
         return;
     }
     func_80800000_chnests(arg0);
-    ((f32*)arg0->actorData)[4] = arg0->rotation[1];
+    (arg0->actorDataf)[4] = arg0->rotation[1];
     if (rand_percentChance(0.5f) != 0)
     {
         var_f2 = -1.0f;
@@ -722,7 +722,7 @@ void func_808006C4_chnests(Actor* arg0)
         var_f2 = 1.0f;
     }
     sp20 = var_f2;
-    ((f32*)arg0->actorData)[5] = (rand_fBounded(540.0f, 630.0f) * var_f2);
+    (arg0->actorDataf)[5] = (rand_fBounded(540.0f, 630.0f) * var_f2);
     arg0->rotation[1] = rand_fBounded(0.0f, 360.0f);
 }
 
@@ -731,14 +731,14 @@ void chnests_noteUpdate(Actor* arg0)
 {
     if ((arg0->unk70_10 == 2) && (arg0->unk74_27))
     {
-        arg0->rotation[1] += ((f32*)arg0->actorData)[5] * time_getDelta();
+        arg0->rotation[1] += (arg0->actorDataf)[5] * time_getDelta();
         func_80103110(arg0, 0U);
     }
 }
 
 void func_8080082C_chnests(Actor* arg0, GraphicsBuffers* arg1)
 {
-    if (func_80800898_chnests(arg0, arg1, ((f32*)arg0->actorData)[4]) != 0)
+    if (func_80800898_chnests(arg0, arg1, (arg0->actorDataf)[4]) != 0)
     {
         func_80101870(arg0, arg1);
         if ((arg0->unk7C_12) && ((arg0->unk70_10) == 2))
@@ -863,8 +863,8 @@ void func_80800BD8_chnests(Actor* arg0, s32 arg1, f32 arg2, f32 arg3)
     temp_v0->unk24_22 = arg1;
     func_80800000_chnests(arg0);
     arg0->unk64_20 = 1;
-    ((f32*)arg0->actorData)[4] = arg2;
-    ((f32*)arg0->actorData)[5] = arg3;
+    (arg0->actorDataf)[4] = arg2;
+    (arg0->actorDataf)[5] = arg3;
     func_80800B4C_chnests(arg0);
 }
 

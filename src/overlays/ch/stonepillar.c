@@ -225,7 +225,7 @@ void func_80800520_chstonepillar(Actor* arg0)
     func_808005B4_chstonepillar(arg0, temp_v0->unk28, temp_v0->unk0);
     func_808005B4_chstonepillar(arg0, temp_v0->unk28 + 1, temp_v0->unkC);
     arg0->position[1] -= (temp_v0->unk28 * 200.0f);
-    ((f32*)arg0->actorData)[1] = arg0->position[1];
+    (arg0->actorDataf)[1] = arg0->position[1];
 }
 
 void func_808005B4_chstonepillar(Actor* arg0, s32 arg1, f32* arg2)
@@ -427,7 +427,7 @@ void func_80800C44_chstonepillar(Actor* arg0)
     {
         temp_v0->unk2C = -1;
     }
-    ml_vec3f_copy(arg0->position, (f32*)arg0->actorData);
+    ml_vec3f_copy(arg0->position, arg0->actorDataf);
 }
 
 void func_80800CC8_chstonepillar(Actor* arg0, s32 arg1)
@@ -506,7 +506,7 @@ void func_80800EE0_chstonepillar(Actor* arg0)
     {
         arg0->rotation[1] = 0.0f;
     }
-    ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+    ml_vec3f_copy(arg0->actorDataf, arg0->position);
     ml_vec3f_copy(temp_v0->unk18, arg0->position);
     if (collectable_isCollected(8U, 1U) != 0) 
     {
@@ -594,13 +594,13 @@ s32 func_80801238_chstonepillar(Actor* arg0)
     if (sp28->unk24 > 0.0f)
     {
         sp28->unk24 = (f32)(sp28->unk24 - time_getDelta());
-        ml_vec3f_copy(&sp2C, (f32*)arg0->actorData);
+        ml_vec3f_copy(&sp2C, arg0->actorDataf);
         sp2C[0] += rand_fBounded(-7.5f, 7.5f);
         sp2C[2] += rand_fBounded(-7.5f, 7.5f);
         ml_vec3f_copy(arg0->position, &sp2C);
         return 1;
     }
-    ml_vec3f_copy(arg0->position, (f32*)arg0->actorData);
+    ml_vec3f_copy(arg0->position, arg0->actorDataf);
     return 0;
 }
 

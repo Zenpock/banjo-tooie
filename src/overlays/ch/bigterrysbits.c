@@ -34,7 +34,7 @@ void func_80800024_chbigterrysbits(Actor* actor)
     if (_chdoormake_entrypoint_3(actor, 0.0f, actor->rotation[0] + 90.0f, -400.0f, 0x802, -1) != 0)
     {
         _chdoormake_entrypoint_5(actor, 3.0f);
-        _chdoormake_entrypoint_6(actor, 0x3F4CCCCD);
+        _chdoormake_entrypoint_6(actor, 0.8f);
         _chdoormake_entrypoint_8(actor, 0xEU);
     }
     if ((_glcutDll_entrypoint_20() == 0) && (isReplay) && (!isRetry))
@@ -112,6 +112,6 @@ void func_8080029C_chbigterrysbits(Actor* actor)
     if (_chdoormake_entrypoint_3(actor, actor->rotation[1], actor->rotation[0] + 90.0f, -400.0f, 3, -1))
     {
         _chdoormake_entrypoint_5(actor, 3.0f);
-        _chdoormake_entrypoint_6(actor, 0x3F4CCCCD);
+        _chdoormake_entrypoint_6(actor, 0.8f);
     }
 }

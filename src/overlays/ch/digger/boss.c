@@ -2255,8 +2255,8 @@ void func_80803E84_chdiggerboss(Actor* arg0)
 			}
 			break;
 		case 2:
-			sp30 = ml_map_f(((f32*)arg0->actorData)[3], 0.0f, 350.0f, 0.85f, 1.1f);
-			sp2C = ml_map_f(((f32*)arg0->actorData)[3], 0.0f, 350.0f, 25000.0f, 32000.0f);
+			sp30 = ml_map_f((arg0->actorDataf)[3], 0.0f, 350.0f, 0.85f, 1.1f);
+			sp2C = ml_map_f((arg0->actorDataf)[3], 0.0f, 350.0f, 25000.0f, 32000.0f);
 			if (temp_v0->unkB == 0)
 			{
 				func_800C4B64(sp30);
@@ -2315,8 +2315,8 @@ void func_80804140_chdiggerboss(Actor* arg0)
 	f32 sp24;
 
 	sp2C = actor_getAdditionalMem(arg0, 0U);
-	sp28 = ml_map_f(((f32*)arg0->actorData)[3], 0.0f, 350.0f, 15.0f, 25.0f);
-	sp24 = ml_map_f(((f32*)arg0->actorData)[3], 0.0f, 350.0f, 0.35f, 0.2f);
+	sp28 = ml_map_f((arg0->actorDataf)[3], 0.0f, 350.0f, 15.0f, 25.0f);
+	sp24 = ml_map_f((arg0->actorDataf)[3], 0.0f, 350.0f, 0.35f, 0.2f);
 	func_800E8DB0(sp2C->unkA, sp28);
 	func_800E8D28(sp2C->unkA, sp24);
 }
