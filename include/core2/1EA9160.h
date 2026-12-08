@@ -59,6 +59,7 @@ s32 func_800D0CC8(s32);
 ActorMarker* collectable_itemSetup(s32, f32*, s32, ActorMarker*);
 //Spawn Collectable
 void collectable_spawnItem(u32, CollectableId, f32*, u32, ActorMarker*);
+void func_800D10D4(s32, CollectableId, f32[3], s32, s32);
 //Despawn Collectable
 void func_800D119C(s32, CollectableId);
 void collectable_getJiggyActorPosition(s32, CollectableId, f32*);

@@ -66,7 +66,7 @@ typedef struct {
 	/* 0x28 */ u32 unk28_12 : 1;
     /* 0x28 */ u32 unk28_11 : 1;
     /* 0x28 */ u32 unk28_10 : 1;
-    /* 0x28 */ u32 unk28_9 : 1;
+    /* 0x28 */ u32 unk28_9 : 1; //0x80000002
     /* 0x28 */ u32 unk28_0 : 9;
     /* 0x2C */ u32 unk2C;
 } ActorMarker;
@@ -97,14 +97,14 @@ typedef struct Actor {
     /* 0x5F */ u8 unk5F;
     /* 0x60 */ s16 unk60;
 	/* 0x62 */ s16 unk62;
-    /* 0x64 */ u32 unk64_31 : 1;
-    /* 0x64 */ u32 unk64_30 : 1;
+    /* 0x64 */ u32 unk64_31 : 1; //0x80000004
+    /* 0x64 */ u32 unk64_30 : 1; //0x80000008
     /* 0x64 */ u32 unk64_29 : 1; //unk64 & 0x20000000
     /* 0x64 */ u32 unk64_28 : 1;
     /* 0x64 */ u32 unk64_27 : 1;
     /* 0x64 */ u32 unk64_26 : 1;
     /* 0x64 */ u32 unk64_25 : 1;
-    /* 0x64 */ u32 unk64_24 : 1; //unk64 & 0xFFFE
+    /* 0x64 */ u32 unk64_24 : 1; //unk64 & 0xFFFE 0x80000001
     /* 0x64 */ u32 unk64_23 : 1;
     /* 0x64 */ u32 unk64_22 : 1;
     /* 0x64 */ u32 unk64_21 : 1;
@@ -124,15 +124,15 @@ typedef struct Actor {
     /* 0x70 */ u32 unk70_23 : 1;
 	/* 0x70 */ u32 unk70_22 : 1;
     /* 0x70 */ u32 unk70_21 : 1;
-    /* 0x70 */ u32 unk70_20 : 1;
-    /* 0x70 */ u32 unk70_19 : 1;
-    /* 0x70 */ u32 unk70_18 : 1;
-    /* 0x70 */ u32 unk70_17 : 1;
-    /* 0x70 */ u32 unk70_16 : 1;
+    /* 0x70 */ u32 unk70_20 : 1; //0x100000
+    /* 0x70 */ u32 unk70_19 : 1; //0x80000080
+    /* 0x70 */ u32 unk70_18 : 1; //0x08000000
+    /* 0x70 */ u32 unk70_17 : 1; //When ActorData 0x0400 & unk3E == 1 Seems to allow for grenade explosions to affect it
+    /* 0x70 */ u32 unk70_16 : 1; //When ActorData 0x1000 & unk3E == 1
     /* 0x70 */ u32 unk70_10: 6; // unk72 >> 10 ActorState
     /* 0x70 */ u32 unk70_4 : 6; //(unk70 << 0x16) >> 0x1A
     /* 0x70 */ u32 unk70_3 : 1;
-    /* 0x70 */ u32 unk70_2 : 1;
+    /* 0x70 */ u32 unk70_2 : 1; //0x80000040
     /* 0x70 */ u32 unk70_1 : 1;
     /* 0x70 */ u32 unk70_0 : 1;
     /* 0x74 */ u32 unk74_31 : 1;
@@ -140,10 +140,10 @@ typedef struct Actor {
     /* 0x74 */ u32 unk74_29 : 1; // unk74 & 0x20000000
     /* 0x74 */ u32 unk74_28 : 1; //Has Event Handler
     /* 0x74 */ u32 unk74_27 : 1;
-    /* 0x74 */ u32 unk74_26 : 1;
+    /* 0x74 */ u32 unk74_26 : 1; //When ActorData 0x100 & unk3E == 1
     /* 0x74 */ u32 unk74_25 : 1;
     /* 0x74 */ u32 unk74_24 : 1;
-    /* 0x74 */ u32 unk74_23 : 1;
+    /* 0x74 */ u32 unk74_23 : 1; //0x80100000
     /* 0x74 */ u32 unk74_22 : 1;
     /* 0x74 */ u32 unk74_21 : 1;
     /* 0x74 */ u32 unk74_20 : 1;
@@ -153,12 +153,12 @@ typedef struct Actor {
     /* 0x74 */ u32 unk74_16 : 1;
     /* 0x74 */ u32 unk74_7 : 9; // unk76 >> 7
     /* 0x74 */ u32 unk74_6 : 1;
-    /* 0x74 */ u32 unk74_5 : 1;
+    /* 0x74 */ u32 unk74_5 : 1; //When ActorData 0x2000 & unk3E == 1
     /* 0x74 */ u32 unk74_4 : 1;
 	/* 0x74 */ u32 unk74_0 : 4; //unk77 & 0xFFF0
     /* 0x78 */ u8 unk78;
     /* 0x79 */ u8 unk79_4 : 4;
-    /* 0x79 */ u8 unk79_3 : 1; 
+    /* 0x79 */ u8 unk79_3 : 1; //0x80040000
     /* 0x79 */ u8 unk79_2 : 1;
     /* 0x79 */ u8 unk79_0 : 2; //unk78 & 3
     /* 0x7A */ u16 unk7A_14 : 2;
@@ -171,7 +171,7 @@ typedef struct Actor {
     /* 0x7A */ u16 unk7A_4 : 1; 
     /* 0x7A */ u16 unk7A_3 : 1;
     /* 0x7A */ u16 unk7A_2 : 1; //unk78 & 4
-    /* 0x7A */ u16 unk7A_1 : 1;
+    /* 0x7A */ u16 unk7A_1 : 1; //0x80000010
     /* 0x7A */ u16 unk7A_0 : 1;
     union {
         struct {
@@ -183,8 +183,8 @@ typedef struct Actor {
             /* 0x7C */ u32 unk7C_28 : 1;
             /* 0x7C */ u32 pad7C_16 : 12;
             /* 0x7C */ u32 unk7C_15 : 1; //unk7E | 0x80 IsInitialized
-            /* 0x7C */ u32 unk7C_14 : 1;
-            /* 0x7C */ u32 unk7C_13 : 1;
+            /* 0x7C */ u32 unk7C_14 : 1; 
+            /* 0x7C */ u32 unk7C_13 : 1; //When ActorData 0x4000 & unk3E == 1
             /* 0x7C */ u32 unk7C_12 : 1; // unk7C & 0x1000
             /* 0x7C */ u32 unk7C_0 : 12; // unk7C & 0xFFF
         };
@@ -198,14 +198,14 @@ typedef struct Actor {
 	/* 0x8E */ s16 unk8E;
     /* 0x90 */ s16 unk90;
     /* 0x92 */ s16 unk92;
-    /* 0x94 */ u32 unk94_31 : 1;
-    /* 0x94 */ u32 unk94_30 : 1;
+    /* 0x94 */ u32 unk94_31 : 1; //0x80400000
+    /* 0x94 */ u32 unk94_30 : 1; //0x80800000
     /* 0x94 */ u32 unk94_20 : 10; //(unk94 * 4) >> 0x16
     /* 0x94 */ u32 pad94_18 : 2;
-    /* 0x94 */ u32 unk94_17 : 1;
-    /* 0x94 */ u32 unk94_16 : 1;
+    /* 0x94 */ u32 unk94_17 : 1; //0x80200000
+    /* 0x94 */ u32 unk94_16 : 1; //0x82000000
     /* 0x94 */ u32 pad94_15 : 1;
-    /* 0x94 */ u32 unk94_14 : 1;
+    /* 0x94 */ u32 unk94_14 : 1; //0x84000000
     /* 0x94 */ u32 pad94_0 : 14;
     /* 0x98 */ u8 unk98; //r
     /* 0x99 */ u8 unk99; //g

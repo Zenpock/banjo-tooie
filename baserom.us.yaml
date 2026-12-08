@@ -7367,15 +7367,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x02014F80
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x02014F80, c, billdrillcover]
-      - [0x02015290, .rodata, billdrillcover]
-      - [0x020152B0, data, billdrillcover]
-      - [0x02015350, bss, billdrillcover]
+      - [auto, c, billdrillcover]
   - name: chgobicommon_header
     dir: overlays/chgobicommon
     type: bin
@@ -9935,15 +9929,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x0209A230
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x0209A230, c, entrygrille]
-      - [0x0209A370, .rodata, entrygrille]
-      - [0x0209A370, data, entrygrille]
-      - [0x0209A410, bss, entrygrille]
+      - [auto, c, entrygrille]
   - name: chlavaentrydoor_header
     dir: overlays/chlavaentrydoor
     type: bin
