@@ -8118,8 +8118,8 @@ rom:0x01F982F4 symbol:func_80800144_chcaveofhorrorsdoors reloc:MIPS_26
 rom:0x01F9834C symbol:D_80800208_chcaveofhorrorsdoors reloc:MIPS_HI16
 rom:0x01F98350 symbol:D_80800208_chcaveofhorrorsdoors reloc:MIPS_LO16
 rom:0x01F9835C symbol:func_808001A4_chcaveofhorrorsdoors reloc:MIPS_26
-rom:0x01F983D4 symbol:func_8080000C_chcaveofhorrorsdoors reloc:MIPS_32
-rom:0x01F983E0 symbol:func_8080006C_chcaveofhorrorsdoors reloc:MIPS_32
+rom:0x01F983D4 symbol:chcaveofhorrorsdoors_init reloc:MIPS_32
+rom:0x01F983E0 symbol:chcaveofhorrorsdoors_eventHandler reloc:MIPS_32
 rom:0x01F986D0 symbol:D_80802E50_chinflatableboss reloc:MIPS_HI16
 rom:0x01F986D8 symbol:D_80802E50_chinflatableboss reloc:MIPS_LO16
 rom:0x01F9877C symbol:D_80802D8C_chinflatableboss reloc:MIPS_HI16
@@ -22823,8 +22823,8 @@ rom:0x02087B98 symbol:D_80800270_chcolldoors reloc:MIPS_HI16
 rom:0x02087BA8 symbol:D_80800270_chcolldoors reloc:MIPS_LO16
 rom:0x02087C24 symbol:D_80800280_chcolldoors reloc:MIPS_HI16
 rom:0x02087C2C symbol:D_80800280_chcolldoors reloc:MIPS_LO16
-rom:0x02087C4C symbol:func_808000B8_chcolldoors reloc:MIPS_32
-rom:0x02087C74 symbol:func_80800000_chcolldoors reloc:MIPS_32
+rom:0x02087C4C symbol:chcolldoors_update reloc:MIPS_32
+rom:0x02087C74 symbol:chcolldoors_init reloc:MIPS_32
 rom:0x02087CF8 symbol:D_808000C0_chmole_cuckoo reloc:MIPS_HI16
 rom:0x02087D00 symbol:D_808000C0_chmole_cuckoo reloc:MIPS_LO16
 rom:0x02087D88 symbol:D_808000C0_chmole_cuckoo reloc:MIPS_HI16
@@ -23881,7 +23881,7 @@ rom:0x02098660 symbol:D_80800128_chcoderoomdoor reloc:MIPS_HI16
 rom:0x02098664 symbol:D_80800128_chcoderoomdoor reloc:MIPS_LO16
 rom:0x02098680 symbol:D_80800170_chcoderoomdoor reloc:MIPS_HI16
 rom:0x02098688 symbol:D_80800170_chcoderoomdoor reloc:MIPS_LO16
-rom:0x02098710 symbol:func_8080000C_chcoderoomdoor reloc:MIPS_32
+rom:0x02098710 symbol:chcoderoomdoor_eventHandler reloc:MIPS_32
 rom:0x02098850 symbol:D_808000A0_chlavaslab reloc:MIPS_HI16
 rom:0x02098858 symbol:D_808000A0_chlavaslab reloc:MIPS_LO16
 rom:0x02098894 symbol:func_80800000_chlavaslab reloc:MIPS_32

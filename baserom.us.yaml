@@ -9427,10 +9427,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x020926C0, c, crackarwall]
-      - [0x020927B0, .rodata, crackarwall]
-      - [0x020927B0, data, crackarwall]
-      - [0x02092850, bss, crackarwall]
+      - [0x020926C0, c, crackarchwall]
+      - [0x020927B0, .rodata, crackarchwall]
+      - [0x020927B0, data, crackarchwall]
+      - [0x02092850, bss, crackarchwall]
   - name: chtntbox_header
     dir: overlays/chtntbox
     type: bin

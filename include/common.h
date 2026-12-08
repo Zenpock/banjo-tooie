@@ -260,7 +260,7 @@ typedef struct ActorData {
     void* (*unk2C_func)();
     u16 unk30; //Size of additional memory 1
     u16 unk32; //Size of additional memory 2
-    void (*unk34_func)(Actor* actor); //Initializer
+    void (*init_func)(Actor* actor); //Initializer
     //Arg2 is ActorData*
 	Actor* (*unk38_func)(void* arg0, s32 arg1, void* arg2, s32 arg3, Prop* arg4); // argument types unknown currently
 	union {

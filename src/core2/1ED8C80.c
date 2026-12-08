@@ -270,12 +270,12 @@ void* actor_getAdditionalMem(Actor* actor, u32 arg1)
 
 void func_80100120(Actor* arg0)
 {
-	void (*actorData)(Actor*);
+	void (*initFunc)(Actor*);
 
 	if (!(arg0->unk74_21))
 	{
-		actorData = actor_getActorData(arg0)->unk34_func;
-		if (actorData != NULL)
+		initFunc = actor_getActorData(arg0)->init_func;
+		if (initFunc != NULL)
 		{
 			if (arg0->unk70_3)
 			{
@@ -284,7 +284,7 @@ void func_80100120(Actor* arg0)
 					func_8010381C(arg0);
 				}
 			}
-			actorData(arg0);
+			initFunc(arg0);
 			if (arg0->unk64_17) //If we are Marked for deletion
 			{
 				arg0->unk7C_15 = 1;
