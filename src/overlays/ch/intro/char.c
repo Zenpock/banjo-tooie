@@ -118,7 +118,7 @@ void func_80803A78_chintrochar(Actor* arg0, GraphicsBuffers* arg1)
 				}
 			}
 			func_800DF47C(func_801017D0, arg0);
-			func_800DF944(arg1, sp60, 0.0f, arg0->scale * 0.35f, 0U, 1U, func_8010347C(arg0->unk0));
+			func_800DF944(arg1, sp60, 0.0f, arg0->scale * 0.35f, 0U, 1U, func_8010347C(arg0->marker));
 		}
 		else
 		{
@@ -131,11 +131,11 @@ void func_80803A78_chintrochar(Actor* arg0, GraphicsBuffers* arg1)
 			func_800DF47C(func_801017D0, arg0);
 			if (sp74 & 4)
 			{
-				func_800DE448(sp3C, sp48, arg0->scale, NULL, func_801039E4(arg0->unk0));
+				func_800DE448(sp3C, sp48, arg0->scale, NULL, func_801039E4(arg0->marker));
 			}
 			else
 			{
-				func_800DE448(sp3C, arg0->rotation, arg0->scale, NULL, func_801039E4(arg0->unk0));
+				func_800DE448(sp3C, arg0->rotation, arg0->scale, NULL, func_801039E4(arg0->marker));
 			}
 		}
 	}
@@ -154,7 +154,7 @@ void func_80803A78_chintrochar(Actor* arg0, GraphicsBuffers* arg1)
 			func_800DF464(func_80804168_chintrochar[arg0->unk74_7][0]);
 		}
 		func_800DF47C(func_801017D0, arg0);
-		func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, func_801039E4(arg0->unk0));
+		func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, func_801039E4(arg0->marker));
 	}
 	if (sp74 & 0x1000)
 	{
@@ -190,7 +190,7 @@ void func_80803F24_chintrochar(Actor* arg0, Actor* arg1, s32 arg2)
 {
 	if (arg0->unk7C_12)
 	{
-		func_800DBEFC(arg0->unk0->unk4, D_80805374_chintrochar[arg2], arg1->position);
+		func_800DBEFC(arg0->marker->unk4, D_80805374_chintrochar[arg2], arg1->position);
 	}
 	func_80103014(arg1);
 }
@@ -205,8 +205,8 @@ void func_80804238_chintrochar(Actor* arg0)
 	sp1C = func_801065A4();
 	if (sp1C != 0)
 	{
-		_glid_entrypoint_0(sp1C, 1, _chintrochar_entrypoint_1, arg0->unk0);
-		_glid_entrypoint_0(sp1C, 2, _chintrochar_entrypoint_1, arg0->unk0);
+		_glid_entrypoint_0(sp1C, 1, _chintrochar_entrypoint_1, arg0->marker);
+		_glid_entrypoint_0(sp1C, 2, _chintrochar_entrypoint_1, arg0->marker);
 	}
 }
 

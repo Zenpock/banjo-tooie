@@ -73,7 +73,7 @@ typedef struct {
 
 // size: unknown
 typedef struct Actor {
-    /* 0x00 */ ActorMarker* unk0;
+    /* 0x00 */ ActorMarker* marker;
     /* 0x04 */ f32 position[3];
     /* 0x10 */ void* (*pointerToSyscallEntry)();
     /* 0x14 */ u32 unk14;

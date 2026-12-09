@@ -215,14 +215,14 @@ void func_8080079C_chclockworkmouse(Actor *actor, Actor *arg1, s32 arg2, s32 arg
     }
     switch (sp1C->unkFA) {
     case 0:
-        func_80800700_chclockworkmouse(&actor->unk0, 0);
+        func_80800700_chclockworkmouse(&actor->marker, 0);
         /* fallthrough */
     case 1:
     case 3:
     case 4:
         _capod_entrypoint_8(1);
         sp1C->unkFA = 2;
-        _gcdialogcamera_entrypoint_6(arg1->unk0);
+        _gcdialogcamera_entrypoint_6(arg1->marker);
         _gcdialogcamera_entrypoint_8();
         /* fallthrough */
     case 2:
@@ -238,7 +238,7 @@ void func_80800850_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2, ActorMarke
     func_80800734_chclockworkmouse(actor);
     switch (sp1C->unkFA) {
     case 0:
-        func_80800700_chclockworkmouse(&actor->unk0, arg2);
+        func_80800700_chclockworkmouse(&actor->marker, arg2);
         /* fallthrough */
     case 2:
     case 3:
@@ -258,7 +258,7 @@ void func_808008DC_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2, ActorMarke
     func_80800734_chclockworkmouse(actor);
     switch (sp1C->unkFA) {
     case 0:
-        func_80800700_chclockworkmouse(&actor->unk0, arg2);
+        func_80800700_chclockworkmouse(&actor->marker, arg2);
         /* fallthrough */
     case 1:
     case 2:
@@ -278,7 +278,7 @@ void func_80800968_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
     func_80800734_chclockworkmouse(actor);
     switch (sp1C->unkFA) {
     case 0:
-        func_80800700_chclockworkmouse(&actor->unk0, arg2);
+        func_80800700_chclockworkmouse(&actor->marker, arg2);
         /* fallthrough */
     case 1:
     case 2:
@@ -329,14 +329,14 @@ void func_80800A44_chclockworkmouse(Actor *actor) {
                 break;
             case 2:
                 if (temp_v0->unkFE != 0) {
-                    func_808008DC_chclockworkmouse(actor, D_80803E08_chclockworkmouse[temp_v1][var_s0].unkE, 5, actor->unk0);
+                    func_808008DC_chclockworkmouse(actor, D_80803E08_chclockworkmouse[temp_v1][var_s0].unkE, 5, actor->marker);
                 }
                 break;
             case 3:
                 if (temp_v0->unkFE != 0) {
                     temp_v0->unk104 = D_80803E08_chclockworkmouse[temp_v1][var_s0].unk4;
                     temp_v0->unk108 = D_80803E08_chclockworkmouse[temp_v1][var_s0].unk8;
-                    func_80800850_chclockworkmouse(actor, D_80803E08_chclockworkmouse[temp_v1][var_s0].unkE, 4, actor->unk0);
+                    func_80800850_chclockworkmouse(actor, D_80803E08_chclockworkmouse[temp_v1][var_s0].unkE, 4, actor->marker);
                 }
                 break;
             }
@@ -385,7 +385,7 @@ void func_80800D14_chclockworkmouse(Actor* actor, s32 arg1) {
         func_800F4CC0(character_getActiveIndex());
         break;
     case 23:
-        func_80103140(actor, 0x8A0, ((u16*)actor->unk0)[0xB]);
+        func_80103140(actor, 0x8A0, ((u16*)actor->marker)[0xB]);
         break;
     }
     func_80102424(actor, arg1);
@@ -394,12 +394,12 @@ void func_80800D14_chclockworkmouse(Actor* actor, s32 arg1) {
         func_800903D0(actor->position);
         break;
     case 4:
-        func_800904F4(0x27, actor->unk0);
+        func_800904F4(0x27, actor->marker);
         sp24->unk100 = 1;
         func_800F4CEC(character_getActiveIndex(), 0x3B);
         break;
     case 5:
-        func_800904F4(0x27, actor->unk0);
+        func_800904F4(0x27, actor->marker);
         sp24->unk100 = 1;
         break;
     case 6:
@@ -655,8 +655,8 @@ void func_80801850_chclockworkmouse(Actor *actor) {
 
     _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x226, actor->position), sp1C);
     temp_v0 = func_80108528(0x383, sp1C, 0, &actor);
-    actor->unk3C = temp_v0->unk0;
-    temp_v0->unk3C = actor->unk0;
+    actor->unk3C = temp_v0->marker;
+    temp_v0->unk3C = actor->marker;
     func_80100120(temp_v0);
 }
 
@@ -722,7 +722,7 @@ void func_80801A94_chclockworkmouse(Actor* actor) {
 
 void func_80801B44_chclockworkmouse(Actor *actor, s32 arg1, s32 arg2) {
     arg2 |= 4;
-    _subaddiedialog_entrypoint_11(actor->unk0, arg1, arg2, actor->position, 0x36);
+    _subaddiedialog_entrypoint_11(actor->marker, arg1, arg2, actor->position, 0x36);
     actor->unk74_30 = 1;
 }
 
@@ -933,13 +933,13 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
     case 20:
         flag_setValueTrue(FLAG_504_PROGRESS_CANARY_MARY_IN_CCL);
         CLOCKWORK_DATA(actor)->unkC = 40.0f;
-        func_80800850_chclockworkmouse(sp2C, 0x47, 0x20B0, actor->unk0);
+        func_80800850_chclockworkmouse(sp2C, 0x47, 0x20B0, actor->marker);
         break;
     case 23:
         actor->unk58 = 1.0f;
         break;
     case 5:
-        func_808008DC_chclockworkmouse(sp2C, 4, 5, sp2C->unk0);
+        func_808008DC_chclockworkmouse(sp2C, 4, 5, sp2C->marker);
         func_80801B44_chclockworkmouse(actor, 0xCEC, 3);
         func_801058C4(actor, sp28->unkC.shorts[0], CLOCKWORK_DATA(actor)->unkC, 0);
         break;
@@ -959,7 +959,7 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
         if (func_80105AE8(actor) < 0.93f) {
             func_80800968_chclockworkmouse(sp2C, actor->unk64_19 ? 4 : 2, 4);
         } else {
-            func_808008DC_chclockworkmouse(sp2C, 5, 5, actor->unk0);
+            func_808008DC_chclockworkmouse(sp2C, 5, 5, actor->marker);
         }
         break;
     case 9:
@@ -969,7 +969,7 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
         if (func_80105AE8(sp2C) < 0.93f) {
             func_80800968_chclockworkmouse(sp2C, actor->unk64_19 ? 3 : 1, 4);
         } else {
-            func_808008DC_chclockworkmouse(sp2C, 5, 5, sp2C->unk0);
+            func_808008DC_chclockworkmouse(sp2C, 5, 5, sp2C->marker);
         }
         break;
     case 14:
@@ -1014,7 +1014,7 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
         CLOCKWORK_DATA(actor)->unkC = 40.0f;
         func_801058C4(actor, (s16)sp28->unkC.shorts[0], 40.0f, 0);
         func_808021C4_chclockworkmouse(actor);
-        func_80800850_chclockworkmouse(sp2C, 0x4B, 0x20B0, actor->unk0);
+        func_80800850_chclockworkmouse(sp2C, 0x4B, 0x20B0, actor->marker);
         break;
     }
     func_80800CC0_chclockworkmouse(actor);
@@ -1164,7 +1164,7 @@ void func_80802C04_chclockworkmouse(Actor *actor, Actor *actor2) {
     sp1C = (Unk80100094 *)actor_getAdditionalMem(actor2, 0);
     if (func_80105998(actor2, 0.94f) != 0) {
         sp1C->unkFE = 0;
-        func_808008DC_chclockworkmouse(actor2, 5, 5, actor2->unk0);
+        func_808008DC_chclockworkmouse(actor2, 5, 5, actor2->marker);
     }
 }
 
@@ -1174,7 +1174,7 @@ void func_80802C64_chclockworkmouse(Actor *actor, Actor *actor2) {
     sp1C = (Unk80100094 *)actor_getAdditionalMem(actor2, 0);
     if (func_80105998(actor, 0.94f) != 0) {
         sp1C->unkFE = 0;
-        func_808008DC_chclockworkmouse(actor2, 5, 5, actor->unk0);
+        func_808008DC_chclockworkmouse(actor2, 5, 5, actor->marker);
     }
 }
 
@@ -1186,7 +1186,7 @@ void func_80802CC8_chclockworkmouse(Actor* arg0) {
     sp34 = actorList_getFromMarker(arg0->unk3C);
     sp30 = (Unk80100094 *)actor_getAdditionalMem(sp34, 0);
     sp2C = time_getDelta();
-    _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1), arg0->unk0, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1), arg0->marker, 0);
     switch (arg0->unk70_10) {
     case 20:
         func_808021C4_chclockworkmouse(arg0);
@@ -1358,10 +1358,10 @@ s32 func_808032F8_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
         temp_t0 = (Unk80100094 *)actor_getAdditionalMem(actorList_getFromMarker(actor->unk3C), 0);
         switch (*new_var) {
         case 0x142A:
-            collectable_spawnItem(0x4A, 1, &temp_t0->unk114, 1, actor->unk0);
+            collectable_spawnItem(0x4A, 1, &temp_t0->unk114, 1, actor->marker);
             break;
         case 0x142E:
-            collectable_spawnItem(0x16, 4, &temp_t0->unk114, 1, actor->unk0);
+            collectable_spawnItem(0x16, 4, &temp_t0->unk114, 1, actor->marker);
             break;
         }
         break;

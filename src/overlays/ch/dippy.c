@@ -102,7 +102,7 @@ void func_808000D8_chdippy(Actor* arg0)
         func_80800800_chdippy(arg0);
         if (func_80101DDC(arg0) != 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17E9, 6, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x17E9, 6, arg0->position, 0xAC);
             func_80800654_chdippy(arg0, 5);
             return;
         }
@@ -117,7 +117,7 @@ void func_808000D8_chdippy(Actor* arg0)
                 func_80800654_chdippy(arg0, 0xA);
                 return;
             }
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17EA, 7, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x17EA, 7, arg0->position, 0xAC);
             func_80800654_chdippy(arg0, 5);
             return;
         }
@@ -134,7 +134,7 @@ void func_808000D8_chdippy(Actor* arg0)
         func_80800990_chdippy(arg0);
         if (func_80101DDC(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17EB, 6, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x17EB, 6, arg0->position, 0xAC);
             func_80800654_chdippy(arg0, 8);
             return;
         }
@@ -151,7 +151,7 @@ void func_808000D8_chdippy(Actor* arg0)
         func_808009D8_chdippy(arg0);
         if (func_80101DDC(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17EC, 6, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x17EC, 6, arg0->position, 0xAC);
             func_80800654_chdippy(arg0, 8);
             return;
         }
@@ -159,7 +159,7 @@ void func_808000D8_chdippy(Actor* arg0)
     case 11:
         if (func_80101DDC(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17ED, 7, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x17ED, 7, arg0->position, 0xAC);
             func_80800654_chdippy(arg0, 0xC);
             return;
         }
@@ -277,7 +277,7 @@ void func_80800654_chdippy(Actor* arg0, s32 arg1)
 {
     f32 sp1C[3];
 
-    _subaddieskeleton_entrypoint_3(arg0->unk0, 5, &sp1C);
+    _subaddieskeleton_entrypoint_3(arg0->marker, 5, &sp1C);
     func_80102424(arg0, arg1);
     arg0->unk64_16 = 1;
     switch (arg1)
@@ -333,13 +333,13 @@ void func_80800800_chdippy(Actor* arg0)
 
     sp30 = func_80101F24(arg0);
     sp2C = func_8001211C();
-    _subaddieskeleton_entrypoint_3(arg0->unk0, 5, sp34);
+    _subaddieskeleton_entrypoint_3(arg0->marker, 5, sp34);
     _subaddieaudioquick_entrypoint_4(arg0, sp34, &D_808014A0_chdippy, &D_80801688_chdippy);
     _subaddieaudioquick_entrypoint_3(arg0, sp34, &D_80801480_chdippy, 0.43f);
     _subaddieaudioquick_entrypoint_4(arg0, sp34, &D_8080164C_chdippy, &D_80801698_chdippy);
     _subaddieaudioquick_entrypoint_3(arg0, sp34, &D_8080165C_chdippy, 0.9f);
     _subaddieaudioquick_entrypoint_3(arg0, sp34, &D_8080166C_chdippy, 0.61f);
-    if ((sp30 > 0.61f) && (sp30 < 0.66f) && !(sp2C & 1) && (_subaddieskeleton_entrypoint_2(arg0->unk0, 4, sp34) != 0)) {
+    if ((sp30 > 0.61f) && (sp30 < 0.66f) && !(sp2C & 1) && (_subaddieskeleton_entrypoint_2(arg0->marker, 4, sp34) != 0)) {
         func_800BBCB8(sp34, NULL, 1.0f, 1, &D_80801620_chdippy);
     }
 }
@@ -348,7 +348,7 @@ void func_80800948_chdippy(Actor* arg0)
 {
     f32 sp1C[3];
 
-    _subaddieskeleton_entrypoint_3(arg0->unk0, 5, sp1C);
+    _subaddieskeleton_entrypoint_3(arg0->marker, 5, sp1C);
     _subaddieaudioquick_entrypoint_3(arg0, &sp1C, &D_80801480_chdippy, 0.4f);
 }
 
@@ -356,7 +356,7 @@ void func_80800990_chdippy(Actor* arg0)
 {
     f32 sp1C[3];
 
-    _subaddieskeleton_entrypoint_3(arg0->unk0, 5, sp1C);
+    _subaddieskeleton_entrypoint_3(arg0->marker, 5, sp1C);
     _subaddieaudioquick_entrypoint_3(arg0, sp1C, &D_80801490_chdippy, 0.15f);
 }
 
@@ -372,15 +372,15 @@ void func_808009D8_chdippy(Actor* arg0)
     s32 i;
 
     sp88 = func_80101F24(arg0);
-    _subaddieskeleton_entrypoint_3((s32)arg0->unk0, 5, sp8C);
+    _subaddieskeleton_entrypoint_3((s32)arg0->marker, 5, sp8C);
     _subaddieaudioquick_entrypoint_4(arg0, sp8C, &D_808016A4_chdippy, &D_808016C4_chdippy);
     _subaddieaudioquick_entrypoint_4(arg0, sp8C, &D_808016B4_chdippy, &D_808016DC_chdippy);
-    if (_subaddieskeleton_entrypoint_2(arg0->unk0, 4, sp7C) && sp7C[1] < 1500.0f)
+    if (_subaddieskeleton_entrypoint_2(arg0->marker, 4, sp7C) && sp7C[1] < 1500.0f)
     {
-        _subaddieskeleton_entrypoint_2(arg0->unk0, 5, sp8C);
+        _subaddieskeleton_entrypoint_2(arg0->marker, 5, sp8C);
         sp8C[1] = 1500.0f;
         func_800BBCB8(sp8C, NULL, 1.5f, 1, &D_808014B0_chdippy);
-        _subaddieskeleton_entrypoint_2(arg0->unk0, 7, sp8C);
+        _subaddieskeleton_entrypoint_2(arg0->marker, 7, sp8C);
         sp8C[1] = 1500.0f;
         func_800BBCB8(sp8C, NULL, 1.5f, 1, &D_808014B0_chdippy);
     }
@@ -388,7 +388,7 @@ void func_808009D8_chdippy(Actor* arg0)
     {
         sp78 = rand_iBounded(0, 3);
         for (i = 0; i < 4; i++) {
-            _subaddieskeleton_entrypoint_2(arg0->unk0, i + 5, sp48[i].f);
+            _subaddieskeleton_entrypoint_2(arg0->marker, i + 5, sp48[i].f);
         }
         temp_v0 = func_800B53A4(1);
         func_800BA994(temp_v0, -0x2D, arg0->rotation[1] - 25.0f, 0x19, -0x19, arg0->rotation[1] + 25.0f, 0x4B);
@@ -416,7 +416,7 @@ void func_80800CBC_chdippy(Actor* arg0, u32 arg1, u32 arg2)
     {
         arg2 |= 0x800;
     }
-    _capod_entrypoint_13(arg0->unk0, NULL, arg1, arg2);
+    _capod_entrypoint_13(arg0->marker, NULL, arg1, arg2);
     arg0->unk64_20 = 1;
 }
 
@@ -505,8 +505,8 @@ void func_80800D9C_chdippy(Actor* arg0)
         case 1:
         case 3:
             sp40 = func_800BEA88(1);
-            _glid_entrypoint_0(sp40, 1, _chdippy_entrypoint_3, arg0->unk0);
-            _glid_entrypoint_0(sp40, 2, _chdippy_entrypoint_3, arg0->unk0);
+            _glid_entrypoint_0(sp40, 1, _chdippy_entrypoint_3, arg0->marker);
+            _glid_entrypoint_0(sp40, 2, _chdippy_entrypoint_3, arg0->marker);
             if (arg0->unk79_4-- == 0)
             {
                 actor_mark_delete(arg0);
@@ -519,7 +519,7 @@ void func_80800D9C_chdippy(Actor* arg0)
     {
         _idwibble_entrypoint_5(sp40, DIPPY_DATA(arg0)->unk0);
     }
-    _glid_entrypoint_0(sp3C, 2, _chdippy_entrypoint_3, arg0->unk0);
+    _glid_entrypoint_0(sp3C, 2, _chdippy_entrypoint_3, arg0->marker);
 }
 
 s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2)

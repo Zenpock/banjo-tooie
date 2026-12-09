@@ -154,24 +154,24 @@ s32 func_80800228_chgameselect(Actor* arg0, s32 arg1, s32 arg2)
             switch (arg2)
             {
             default:
-                arg0->unk3C = temp_v0->unk0;
+                arg0->unk3C = temp_v0->marker;
                 break;
             case 0x4AB:
-                arg0->actorData[4] = (u32)temp_v0->unk0;
+                arg0->actorData[4] = (u32)temp_v0->marker;
                 temp_v0->scale = arg0->scale;
                 break;
             case 0x4AA:
-                arg0->actorData[5] = (u32)temp_v0->unk0;
+                arg0->actorData[5] = (u32)temp_v0->marker;
                 break;
             case 0x4A9:
-                arg0->actorData[3] = (u32)temp_v0->unk0;
+                arg0->actorData[3] = (u32)temp_v0->marker;
                 temp_v0->unk64_20 = 1;
                 break;
             case 0x4AC:
-                arg0->actorData[6] = (u32)temp_v0->unk0;
+                arg0->actorData[6] = (u32)temp_v0->marker;
                 break;
             case 0x1E8:
-                arg0->actorData[7] = (u32)temp_v0->unk0;
+                arg0->actorData[7] = (u32)temp_v0->marker;
                 break;
             }
         }
@@ -181,7 +181,7 @@ s32 func_80800228_chgameselect(Actor* arg0, s32 arg1, s32 arg2)
             temp_v0->unk79_4 = arg2;
             func_808020CC_chgameselect(temp_v0, func_80803D60_chgameselect(arg2));
         }
-        temp_v0->unk3C = arg0->unk0;
+        temp_v0->unk3C = arg0->marker;
         break;
     }
     case 0xA:

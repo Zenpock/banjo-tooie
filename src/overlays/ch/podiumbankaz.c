@@ -14,7 +14,7 @@ void func_80800044_chpodiumbankaz(Actor* arg0)
 {
     if (flag_getValue(FLAG_4F4_FTT_SPLIT_UP_PAD) == 0)
     {
-        if ((_subaddiedialog_entrypoint_1(arg0->position, 0xFA, 0)) && (_subaddiedialog_entrypoint_11(arg0->unk0, 0xD82U, 0xEU, arg0->position, 0U)))
+        if ((_subaddiedialog_entrypoint_1(arg0->position, 0xFA, 0)) && (_subaddiedialog_entrypoint_11(arg0->marker, 0xD82U, 0xEU, arg0->position, 0U)))
         {
             flag_setValueTrue(FLAG_4F4_FTT_SPLIT_UP_PAD);
         }
@@ -114,7 +114,7 @@ s32 func_808003EC_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2)
         return 1;
     case 0x91:
         if (flag_getValue(FLAG3_A84_UNK) != 0) {
-            func_80800228_chpodiumbankaz(arg0->unk0, arg2);
+            func_80800228_chpodiumbankaz(arg0->marker, arg2);
         }
         return 1;
     default:
@@ -131,7 +131,7 @@ s32 func_80800464_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2)
             return 1;
         case 0x91:
             if (flag_getValue(FLAG3_AC2_UNK) != 0) {
-                func_80800318_chpodiumbankaz(arg0->unk0, arg2);
+                func_80800318_chpodiumbankaz(arg0->marker, arg2);
             }
             return 1;
         default:

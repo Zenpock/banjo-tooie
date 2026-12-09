@@ -69,7 +69,7 @@ void func_80800080_chbottlesfamily(Actor* arg0)
 {
 	_sudeflect_entrypoint_0(arg0->position, 50.0f * arg0->scale, 50.0f * arg0->scale, 0xA);
 	_subaddieaudioquick_entrypoint_4(arg0, arg0->position, &D_80800EB8_chbottlesfamily, &D_80800ECC_chbottlesfamily);
-	_suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0U);
+	_suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->marker, 0U);
 	if ((arg0->unk70_10) == 1)
 	{
 		func_808009F0_chbottlesfamily(arg0, &D_80800EDC_chbottlesfamily);
@@ -96,7 +96,7 @@ void func_808001B0_chbottlesfamily(Actor* arg0)
 
 	sp3C = actor_getAdditionalMem(arg0, 0U);
 	_sudeflect_entrypoint_0(arg0->position, arg0->scale * 50.0f, arg0->scale * 50.0f, 0xA);
-	_suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0U);
+	_suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->marker, 0U);
 	switch (arg0->unk70_10)
 	{
 	case 1:
@@ -213,7 +213,7 @@ void func_80800630_chbottlesfamily(Actor* arg0)
 
 	temp_s1 = arg0->position;
 	_sudeflect_entrypoint_0(temp_s1, arg0->scale * 50.0f, arg0->scale * 50.0f, 0xA);
-	_suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0U);
+	_suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->marker, 0U);
 	if ((arg0->unk70_10) == 1)
 	{
 		func_808009F0_chbottlesfamily(arg0, &D_80800F2C_chbottlesfamily);
@@ -389,7 +389,7 @@ void func_80800C08_chbottlesfamily(Actor* arg0, s32 arg1, s32 arg2)
 	switch (arg0->unk6C_0)
 	{
 		case 0:
-			_capod_entrypoint_2(arg0->unk0, 0x18U, 0);
+			_capod_entrypoint_2(arg0->marker, 0x18U, 0);
 		case 1:
 			_capod_entrypoint_8(1);
 			arg0->unk6C_0 = 2;
@@ -407,11 +407,11 @@ void func_80800CA4_chbottlesfamily(Actor* arg0, s32 arg1, s32 arg2)
 	switch (arg0->unk6C_0)
 	{
 		case 0:
-			_capod_entrypoint_2(arg0->unk0, 0x18U, arg2);
+			_capod_entrypoint_2(arg0->marker, 0x18U, arg2);
 		case 2:
 			arg0->unk6C_0 = 1;
 		case 1:
-			_capod_entrypoint_6(arg0->unk0, arg1, arg2);
+			_capod_entrypoint_6(arg0->marker, arg1, arg2);
 			return;
 	}
 }

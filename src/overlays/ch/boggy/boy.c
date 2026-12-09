@@ -168,7 +168,7 @@ void func_80800978_chboggyboy(Actor* arg0, s32 arg1)
 	boggyBoyStruct1* sp2C;
 
 	sp2C = actor_getAdditionalMem(arg0, 0U);
-	_subaddiedialog_entrypoint_11(arg0->unk0, 0x108AU, 0xEU, arg0->position, 0x3BU);
+	_subaddiedialog_entrypoint_11(arg0->marker, 0x108AU, 0xEU, arg0->position, 0x3BU);
 	func_80102424(arg0, 0xE);
 	actor_disableCollision(arg0);
 	sp2C->unk16_7 = 1;
@@ -188,7 +188,7 @@ void func_808009F4_chboggyboy(Actor* arg0) {
 	{
 		var_a1 = 0x1098;
 	}
-	_subaddiedialog_entrypoint_11(arg0->unk0, var_a1, 0xFU, arg0->position, 0x3BU);
+	_subaddiedialog_entrypoint_11(arg0->marker, var_a1, 0xFU, arg0->position, 0x3BU);
 	temp_v0 = actor_getAdditionalMem(arg0, 0U);
 	temp_v0->unk16_5 = 1;
 }

@@ -162,7 +162,7 @@ s32 chmricecube_eventHandler(Actor* actor, s32 arg1, s32 arg2) {
             ml_vec3f_copy(sp38, actor->position);
             ml_translateAngleDist(sp38, actor->rotation[1], 300.0f);
             func_800F77E8(sp34->unk18_5, sp38);
-            _capod_entrypoint_13(actor->unk0, NULL, 0U, 0x831U);
+            _capod_entrypoint_13(actor->marker, NULL, 0U, 0x831U);
             func_80102424(actor, 5);
             _subaddieDll_entrypoint_4(actor, 1U);
             actor_disableCollision(actor);
@@ -171,12 +171,12 @@ s32 chmricecube_eventHandler(Actor* actor, s32 arg1, s32 arg2) {
         case 0x49:
             if ((map_getCurrent() == MAP_127_HP_LAVA_SIDE) && (_glcutDll_entrypoint_19(0x49U) != 0))
             {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x13CCU, 4U, NULL, 0xA9U);
+                _subaddiedialog_entrypoint_11(actor->marker, 0x13CCU, 4U, NULL, 0xA9U);
                 func_80102424(actor, 8);
                 _subaddieDll_entrypoint_4(actor, 1U);
                 (actor->actorDataf)[6] = 100.0f;
                 (actor->actorDataf)[5] = 1200.0f;
-                _capod_entrypoint_13(actor->unk0, NULL, 0x13U, 0x2831U);
+                _capod_entrypoint_13(actor->marker, NULL, 0x13U, 0x2831U);
                 break;
             }
             return 0;

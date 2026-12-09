@@ -20,7 +20,7 @@ void func_80800000_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg0->unk6C_0)
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 8U, 0);
+        _capod_entrypoint_2(arg0->marker, 8U, 0);
     case 1:
         _capod_entrypoint_8(1);
         arg0->unk6C_0 = 2;
@@ -40,7 +40,7 @@ void func_808000B0_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2, ActorMarker* ar
     switch (arg0->unk6C_0)
     {
         case 0:
-            _capod_entrypoint_2(arg0->unk0, 8U, arg2);
+            _capod_entrypoint_2(arg0->marker, 8U, arg2);
         case 2:
             arg0->unk6C_0 = 1;
         case 1:
@@ -61,7 +61,7 @@ void func_80800138_chmayafarmer(Actor* arg0)
 void func_80800180_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2)
 {
     arg2 = arg2 | 4;
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x2AU);
+    _subaddiedialog_entrypoint_11(arg0->marker, arg1, arg2, arg0->position, 0x2AU);
     arg0->unk74_30 = 1;
 }
 
@@ -101,7 +101,7 @@ s32 func_80800228_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2)
             if (((s16*)&arg2)[0] == 0xF07)
             {
                 func_800C01A8(0x64, 0);
-                func_808000B0_chmayafarmer(arg0, 4, 0x2010, arg0->unk0);
+                func_808000B0_chmayafarmer(arg0, 4, 0x2010, arg0->marker);
                 collectable_spawnItem(4U, TYPE_1_JIGGY, NULL, 1U, NULL);
             }
         }
@@ -148,7 +148,7 @@ s32 func_80800228_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2)
         for (var_s0 = 0; var_s0 < (s32)arg0->unk74_7; var_s0 += 1)
         {
             func_800CD08C(temp_a0, &D_8080126C_chmayafarmer);
-            func_80108528(PROP_2F8_FLY, &D_8080126C_chmayafarmer, (s32)rand_fBounded(0.0f, 360.0f), &arg0)->unk3C = arg0->unk0;
+            func_80108528(PROP_2F8_FLY, &D_8080126C_chmayafarmer, (s32)rand_fBounded(0.0f, 360.0f), &arg0)->unk3C = arg0->marker;
 
         }
         break;
@@ -176,7 +176,7 @@ void func_80800540_chmayafarmer(Actor* arg0)
         return;
     }
     arg0->unk64_16 = 1;
-    _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->unk0, 0U);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->marker, 0U);
     sp28 = arg0->position;
     _sudeflect_entrypoint_1(arg0->position, 140.0f, 0.0f, 110.0f, 0xE);
     if (!(arg0->unk74_30) && (activePlayer_includedInTransformMask(ALLOW_BK) != 0) && (collectable_isSpawned(4, TYPE_1_JIGGY) == 0))
@@ -314,10 +314,10 @@ void func_808009A0_chmayafarmer(Actor* arg0)
     case 2:
         if (func_800DA9E4(FLAG0_005_UNK, 0) != 0)
         {
-            func_808000B0_chmayafarmer(sp44, 0xF, 0x418, arg0->unk0);
+            func_808000B0_chmayafarmer(sp44, 0xF, 0x418, arg0->marker);
         }
         func_80800D60_chmayafarmer(arg0, sp44);
-        ml_vec3f_add(arg0->position, (f32*)&arg0->actorData[4]);
+        ml_vec3f_add(arg0->position, &arg0->actorDataf[4]);
         func_808010DC_chmayafarmer(arg0);
         break;
     case 3:
@@ -329,7 +329,7 @@ void func_808009A0_chmayafarmer(Actor* arg0)
         else
         {
             (f32)arg0->actorData[5] = 0;
-            ml_vec3f_add(arg0->position, (f32*)&arg0->actorData[4]);
+            ml_vec3f_add(arg0->position, &arg0->actorDataf[4]);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_8080123C_chmayafarmer);
             func_80102424(arg0, 4);
         }
@@ -444,7 +444,7 @@ void func_80800D60_chmayafarmer(Actor* arg0, Actor* arg1)
         }
         arg0->rotation[1] += arg0->rotation[2] * 0.2f;
     }
-    func_800EF4E4((f32*)&arg0->actorData[4], arg0->rotation[0], arg0->rotation[1], 0.0f, 0.0f, (arg0->actorDataf)[3]);
+    func_800EF4E4(&arg0->actorDataf[4], arg0->rotation[0], arg0->rotation[1], 0.0f, 0.0f, (arg0->actorDataf)[3]);
 }
 
 void func_80801040_chmayafarmer(Actor* arg0)

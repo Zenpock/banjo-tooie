@@ -88,7 +88,7 @@ void func_80800204_chattract(Actor* arg0, GraphicsBuffers* arg1) {
 	}
 	func_800DF410(arg0->alpha);
 	func_800DF47C(func_801015D0, arg0);
-	func_800DF944(arg1, arg0->position, 0.0f, arg0->scale, 0U, 1U, func_8010347C(arg0->unk0));
+	func_800DF944(arg1, arg0->position, 0.0f, arg0->scale, 0U, 1U, func_8010347C(arg0->marker));
 }
 
 s32 func_808002AC_chattract(Actor* arg0, s32 arg1, s32 arg2) {
@@ -128,7 +128,7 @@ void chattract_entrypoint_2(s32 arg0)
     if (temp_v0 != 0)
     {
         temp_v0->unk74_7 = arg0 + 1;
-        temp_v0->unk0->unk12_1 = 1;
+        temp_v0->marker->unk12_1 = 1;
         func_800EC828();
     }
 }

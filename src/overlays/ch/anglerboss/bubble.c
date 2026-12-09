@@ -15,8 +15,8 @@ ActorData* changlerbossbubble_entrypoint_0()
 void func_8080000C_changlerbossbubble(Actor* arg0) {
     f32 sp1C[3];
 
-    func_800EC75C(arg0->unk0, sp1C);
-    ml_vec3s_clear(arg0->unk0->unk1E);
+    func_800EC75C(arg0->marker, sp1C);
+    ml_vec3s_clear(arg0->marker->unk1E);
     (arg0->actorDataf)[7] = 0.75f;
 }
 
@@ -27,7 +27,7 @@ void changlerbossbubble_update(Actor* arg0) {
     s32 sp2C;
 
     arg0->unk58 += time_getDelta();
-    ml_vec3s_clear(arg0->unk0->unk1E);
+    ml_vec3s_clear(arg0->marker->unk1E);
     switch (arg0->unk70_10)
     {
     case 1:
@@ -95,7 +95,7 @@ void func_80800334_changlerbossbubble(Actor* arg0)
     func_800BA7C4(temp_v0_2, 0.25f * temp_f20, 0.6f * temp_f20);
     func_800BA7FC(temp_v0_2, 0.1f * temp_f20, 0.2f * temp_f20);
     func_800BA22C(temp_v0_2, sp3C);
-    actorMarker_mark_delete(arg0->unk0);
+    actorMarker_mark_delete(arg0->marker);
 }
 
 void func_80800450_changlerbossbubble(Actor* arg0) {

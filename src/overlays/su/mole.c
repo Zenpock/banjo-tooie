@@ -35,7 +35,7 @@ void sumole_entrypoint_0(Actor* arg0, s32 arg1)
     }
     if ((arg0->unk3C == NULL) && !(arg0->unk64_20))
     {
-        _chbaddiesetup_entrypoint_2(&_sumole_entrypoint_21, arg0->unk0, arg1);
+        _chbaddiesetup_entrypoint_2(&_sumole_entrypoint_21, arg0->marker, arg1);
         arg0->unk64_20 = 1;
     }
     _subaddieDll_entrypoint_4(arg0, 1U);
@@ -97,7 +97,7 @@ void func_808002E0_sumole(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
     switch (arg0->unk7A_9)
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 4U, 0x800);
+        _capod_entrypoint_2(arg0->marker, 4U, 0x800);
     case 1:
         _capod_entrypoint_8(1);
         arg0->unk7A_9 = 2;
@@ -115,7 +115,7 @@ void func_8080037C_sumole(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
     switch (arg0->unk7A_9)
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 4, 0x800);
+        _capod_entrypoint_2(arg0->marker, 4, 0x800);
     case 2:
         arg0->unk7A_9 = 1;
     case 1:
@@ -643,7 +643,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
     MoveData* temp_v0;
     s32 sp28;
 
-    event_sendToActorByMarker((s32)arg0->unk0, 0x21, 0);
+    event_sendToActorByMarker(arg0->marker, 0x21, 0);
     temp_v0 = (MoveData*)func_80101080();
     arg0->unk58 = 0.0f;
     switch (arg0->unk70_10)
@@ -935,7 +935,7 @@ ActorMarker* func_80802178_sumole(Actor* arg0)
     temp_v0 = _subaddiefind_entrypoint_0(arg0->position, 0x18F, -1, 0);
     if (temp_v0 != NULL)
     {
-        return temp_v0->unk0;
+        return temp_v0->marker;
     }
     return 0;
 }
@@ -950,11 +950,11 @@ void sumole_entrypoint_21(ActorMarker* arg0, s32 arg1)
     sp24 = actorList_getFromMarker(arg0);
     temp_v0 = func_801084B0(0x247, &sp24);
     sp20 = temp_v0;
-    sp24->unk3C = temp_v0->unk0;
-    _chmolehill_entrypoint_4(temp_v0, sp24->unk0);
+    sp24->unk3C = temp_v0->marker;
+    _chmolehill_entrypoint_4(temp_v0, sp24->marker);
     func_80108944(sp20, sp24);
     if (arg1 != 0)
     {
-        func_80103140(sp20, 0x629U, sp24->unk0->unk16);
+        func_80103140(sp20, 0x629U, sp24->marker->unk16);
     }
 }

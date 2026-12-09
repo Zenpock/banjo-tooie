@@ -401,7 +401,7 @@ s32 func_80800880_chglowbo(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_3E_ACTOR_TOUCHED:
             _fxsparkle_entrypoint_1(arg0->position, 6U);
             if (arg0->unk74_29) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xD03U, 0U, arg0->position, 0U);
+                _subaddiedialog_entrypoint_11(arg0->marker, 0xD03U, 0U, arg0->position, 0U);
                 flag_setValueTrue(FLAG_056_STATE_MEGA_GLOWBO);
                 inventory_incrementValue(0x54U);
             }
@@ -624,7 +624,7 @@ void func_80801118_chglowbo(Actor* arg0, GraphicsBuffers* arg1)
 
 s32 func_8080115C_chglowbo(Actor* arg0, s32 arg1, u32 arg2) {
     if (arg1 == 0x4D) {
-        actorMarker_mark_delete(arg0->unk0);
+        actorMarker_mark_delete(arg0->marker);
         return 1;
     }
     return 0;

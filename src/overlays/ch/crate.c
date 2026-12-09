@@ -1,5 +1,6 @@
 #include "ch/crate.h"
 
+void func_80800104_chcrate(Actor*);
 GameFlag func_80800380_chcrate();
 u32 func_808003AC_chcrate(s32);
 
@@ -36,7 +37,27 @@ void func_80800024_chcrate(Actor* arg0)
 		actor_mark_delete(arg0);
 	}
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/crate/func_80800064_chcrate.s")
+
+s32 func_80800064_chcrate(Actor* arg0, s32 arg1, s32 arg2)
+{
+	ActorMarker* marker;
+	switch (arg1)
+	{
+		case 0x40:
+			marker = *(s32*)&arg2;
+			func_800EC398(marker, arg0->actorDataf);
+			arg0->actorDataf[1] += func_800EC708(marker);
+			_chexploder_entrypoint_4(arg0, &marker->unk0->unk4, 4);
+			break;
+		case 0x90:
+			func_80800104_chcrate(arg0);
+			break;
+		default:
+			return 0;
+	}
+
+	return 1;
+}
 
 void func_80800104_chcrate(Actor* arg0)
 {

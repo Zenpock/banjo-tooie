@@ -49,7 +49,7 @@ void chboggykidshome_update(Actor* arg0)
 		func_80800214_chboggykidshome(arg0);
 	}
 	_sudeflect_entrypoint_0(arg0->position, 100.0f, 50.0f, 0xA);
-	_suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0U);
+	_suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->marker, 0U);
 	func_80800300_chboggykidshome(arg0);
 }
 

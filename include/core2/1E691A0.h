@@ -7,10 +7,10 @@
 
 void func_8008F8B0();
 void func_8008F8D8(s32);
-void func_8008F904(void*, s32);
+void func_8008F904(void*, ActorMarker*);
 void func_8008F938(s32);
 void func_8008F964(f32*);
-void func_8008F990(s32, f32);
+void func_8008F990(f32*, f32);
 void func_8008F9F8(f32*, f32);
 s32 func_8008FA2C(s32, s32);
 s32 func_8008FA60(s32, s32);

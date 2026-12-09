@@ -37,11 +37,11 @@ void func_80800000_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 	switch (temp_v0->unk24)
 	{
 	case 0:
-		_capod_entrypoint_2(arg0->unk0, 0xAU, 0);
+		_capod_entrypoint_2(arg0->marker, 0xAU, 0);
 	case 1:
 		_capod_entrypoint_8(1);
 		temp_v0->unk24 = 2;
-		_gcdialogcamera_entrypoint_6(arg0->unk0);
+		_gcdialogcamera_entrypoint_6(arg0->marker);
 		_gcdialogcamera_entrypoint_8();
 	case 2:
 		_capod_entrypoint_7(arg1, arg2);
@@ -62,7 +62,7 @@ void func_8080009C_chnewmumbo(Actor* arg0) {
 void func_808000DC_chnewmumbo(Actor* arg0, u32 arg1, u32 arg2)
 {
 	arg0->unk74_30 = 1;
-	_subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x10U);
+	_subaddiedialog_entrypoint_11(arg0->marker, arg1, arg2, arg0->position, 0x10U);
 }
 
 GameFlag func_8080011C_chnewmumbo(void) {
@@ -297,7 +297,7 @@ void func_808007FC_chnewmumbo(Actor* arg0, s32 arg1)
 	{
 		func_80101808(arg0, func_801017D0);
 		if ((temp_v0->unk1 != 0) && (arg0->unk7C_12)) {
-			func_800DBEFC(arg0->unk0->unk4, 0xB, temp_v0->unk4);
+			func_800DBEFC(arg0->marker->unk4, 0xB, temp_v0->unk4);
 		}
 	}
 }
@@ -370,7 +370,7 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 		func_8008FB10(arg0->position, arg0->scale * 150.0f, arg0->scale * -75.0f, arg0->scale * 100.0f);
 	}
 	func_8010D254(sp60);
-	_suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->unk0, 0U);
+	_suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->marker, 0U);
 	switch (arg0->unk70_10)
 	{
 	case 19:

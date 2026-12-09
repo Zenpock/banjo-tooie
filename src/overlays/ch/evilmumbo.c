@@ -34,7 +34,7 @@ extern u32 D_80804208_chevilmumbo;
 extern s32 D_80804220_chevilmumbo;
 extern u32 D_80804234_chevilmumbo;
 extern f32 D_8080427C_chevilmumbo[3];
-extern s32 D_80804294_chevilmumbo;
+extern f32 D_80804294_chevilmumbo;
 extern s32 D_808042A0_chevilmumbo;
 extern s32 D_808042D0_chevilmumbo;
 extern s32 D_808042F4_chevilmumbo;
@@ -99,11 +99,11 @@ void func_80800144_chevilmumbo(Actor* arg0, s32 arg1, s32 arg2)
     case 3:
         func_800F4B20(character_getActiveIndex());
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 3U, 0);
+        _capod_entrypoint_2(arg0->marker, 3U, 0);
     case 1:
         _capod_entrypoint_8(1);
         sp1C->unk95 = 2;
-        _gcdialogcamera_entrypoint_6(arg0->unk0);
+        _gcdialogcamera_entrypoint_6(arg0->marker);
         _gcdialogcamera_entrypoint_8();
     case 2:
         _capod_entrypoint_7(arg1, arg2);
@@ -121,7 +121,7 @@ void func_808001F4_chevilmumbo(Actor* arg0, s32 arg1, s32 arg2, ActorMarker* arg
     case 3:
         func_800F4B20(character_getActiveIndex());
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 3U, arg2);
+        _capod_entrypoint_2(arg0->marker, 3U, arg2);
     case 2:
         sp1C->unk95 = 1;
     case 1:
@@ -151,8 +151,8 @@ void func_80800300_chevilmumbo(Actor* arg0)
     func_8008F8B0();
     func_8008F8D8(1);
     func_8008F938(1);
-    func_8008F904(func_8010D5DC, arg0->unk0);
-    func_8008F990((s32)&D_80804294_chevilmumbo, 200.0f);
+    func_8008F904(func_8010D5DC, arg0->marker);
+    func_8008F990(&D_80804294_chevilmumbo, 200.0f);
 }
 
 void func_80800354_chevilmumbo(Actor* arg0, s16 arg1, s32 arg2)
@@ -180,7 +180,7 @@ void func_80800354_chevilmumbo(Actor* arg0, s16 arg1, s32 arg2)
     {
         var_a1 = 7;
     }
-    func_800C05B8((s32)arg1, var_a1, arg0->position, arg0->unk0, 0, 0, var_v0);
+    func_800C05B8((s32)arg1, var_a1, arg0->position, arg0->marker, 0, 0, var_v0);
     arg0->unk74_30 = 1;
 }
 
@@ -231,7 +231,7 @@ void func_808003DC_chevilmumbo(Actor* arg0, s32 arg1)
             actor_disableCollision(arg0);
             if (game_isReplayMinigame() == 0)
             {
-                collectable_spawnItem(0x47U, TYPE_1_JIGGY, NULL, 1U, arg0->unk0);
+                collectable_spawnItem(0x47U, TYPE_1_JIGGY, NULL, 1U, arg0->marker);
                 func_808001F4_chevilmumbo(arg0, 0xF, 0x20, NULL);
                 arg0->unk58 = 2.0f;
                 return;
@@ -279,7 +279,7 @@ void func_80800670_chevilmumbo(Actor* actor)
 
 void func_80800774_chevilmumbo(Actor* actor)
 {
-    func_801032B0(actor, 0x816, actor->unk0->unk16);
+    func_801032B0(actor, 0x816, actor->marker->unk16);
     actor->unk64_20 = 1;
     _suexpression_entrypoint_4(actor_getAdditionalMem(actor, 1U), 0x77);
 }
@@ -376,7 +376,7 @@ void func_808007C4_chevilmumbo(Actor* arg0, s32 arg1)
             arg0->unk74_29 = 0;
             return;
         case 14:
-            ml_vec3f_copy((f32*)&arg0->actorData[4], arg0->position);
+            ml_vec3f_copy(&arg0->actorDataf[4], arg0->position);
             (arg0->actorDataf)[3] = 500.0f;
             if (rand_percentChance(0.5f) != 0)
             {
@@ -570,7 +570,7 @@ void func_80800FF8_chevilmumbo(Actor* arg0)
     f32 sp34[3];
     s32 sp30;
 
-    _subaddieskeleton_entrypoint_2(arg0->unk0, 0xC, sp34);
+    _subaddieskeleton_entrypoint_2(arg0->marker, 0xC, sp34);
     sp30 = func_800BABB8(0, sp34, NULL, arg0->scale, &D_808042A0_chevilmumbo);
     func_800BA994((unkStruct800BA198*)sp30, -0x4B, arg0->unk50, 0x96, -0x4B, arg0->unk50, 0xFA);
     func_800BA22C(sp30, 8);
@@ -587,7 +587,7 @@ void func_808010C4_chevilmumbo(Actor* actor)
     f32 sp30[3];
     s32 temp_v0;
 
-    _subaddieskeleton_entrypoint_2(actor->unk0, 0xC, sp30);
+    _subaddieskeleton_entrypoint_2(actor->marker, 0xC, sp30);
     sp3C[1] = actor->rotation[1];
     sp3C[0] = 0.0f;
     sp3C[2] = 0.0f;
@@ -696,7 +696,7 @@ void func_808030AC_chevilmumbo(Actor* arg0)
                 (arg0->actorDataf)[7] *= 0.5f;
             }
         }
-        func_800EEC30((f32*)&arg0->actorData[4], arg0->rotation[0], arg0->rotation[1], (arg0->actorDataf)[3]);
+        func_800EEC30(&arg0->actorDataf[4], arg0->rotation[0], arg0->rotation[1], (arg0->actorDataf)[3]);
         if (func_8010B990(arg0, 0x400007) & 0x20) {
             func_8080300C_chevilmumbo(arg0);
         }
@@ -925,7 +925,7 @@ void func_8080398C_chevilmumbo(Actor* arg0, s32 arg1)
     ml_vec3f_copy(arg0->position, temp_v0->unk78);
     ml_vec3f_assign_value(sp38, 0.0f, 0.0f, 0.0f);
     func_800DF47C(func_801017D0, arg0);
-    func_800DE448(arg0->position, sp38, arg0->scale, NULL, func_801039E4(arg0->unk0));
+    func_800DE448(arg0->position, sp38, arg0->scale, NULL, func_801039E4(arg0->marker));
 }
 
 void func_80803A24_chevilmumbo(Actor* arg0, s32 arg1)

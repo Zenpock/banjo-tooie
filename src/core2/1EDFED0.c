@@ -40,7 +40,7 @@ void actorList_erase(u32 index)
 	if ((s32)index < vector_size(D_80136EE0))
 	{
 		//Get the new actor that is at this index
-		temp_v1 = ((Actor*)vector_at(D_80136EE0, index))->unk0;
+		temp_v1 = ((Actor*)vector_at(D_80136EE0, index))->marker;
 		//Update the actor's index array reference
 		temp_v1->unk18_5 = index;
 	}

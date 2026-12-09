@@ -465,7 +465,7 @@ void func_80800000_chnests(Actor* arg0)
 
     for (var_v1 = 0; var_v1 < temp_v0; var_v1++)
     {
-        if (arg0->unk0->unk24_22 == D_80801118_chnests[var_v1].unk0)
+        if (arg0->marker->unk24_22 == D_80801118_chnests[var_v1].unk0)
         {
             break;
         }
@@ -535,7 +535,7 @@ void func_808001F0_chnests(Actor* arg0, UnkArg2ChNest* arg1)
     s32 temp_v1;
     s16* temp_v0;
 
-    sp24 = arg0->unk0;
+    sp24 = arg0->marker;
     temp_v1 = (arg0->unk74_7) - 0x32;
     func_80800144_chnests(arg0,arg1);
     func_808000E8_chnests(arg0);
@@ -608,7 +608,7 @@ s32 chnests_eventHandler(Actor* arg0, s32 eventType, s32 arg2)
             {
                 return 0;
             }
-            switch (arg0->unk0->unk24_22)
+            switch (arg0->marker->unk24_22)
             {
             case 0x1D9:
             case 0x1DA:
@@ -837,7 +837,7 @@ s32 func_80800A74_chnests(s32 nestIndex)
 
 void func_80800B4C_chnests(Actor* arg0)
 {
-    arg0->unk58 = rand_fBounded(((f32*)&arg0->actorData)[4], ((f32*)&arg0->actorData)[5]);
+    arg0->unk58 = rand_fBounded(arg0->actorDataf[4], arg0->actorDataf[5]);
     arg0->actorData[6] = 0;
 }
 
@@ -852,14 +852,14 @@ void func_80800B80_chnests(Actor* arg0)
 void func_80800BA0_chnests(Actor* arg0, s32 arg1)
 {
     arg0->actorData[1] = arg1;
-    arg0->unk0->unk24_22 = (D_80801118_chnests[arg1].unk0);
+    arg0->marker->unk24_22 = (D_80801118_chnests[arg1].unk0);
 }
 
 void func_80800BD8_chnests(Actor* arg0, s32 arg1, f32 arg2, f32 arg3)
 {
     ActorMarker* temp_v0;
 
-    temp_v0 = arg0->unk0;
+    temp_v0 = arg0->marker;
     temp_v0->unk24_22 = arg1;
     func_80800000_chnests(arg0);
     arg0->unk64_20 = 1;

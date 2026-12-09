@@ -122,7 +122,7 @@ void func_808002E0_chjinjo(Actor* arg0)
         return;
     }
 
-    _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->unk0, 0U);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->marker, 0U);
     if (arg0->unk74_29)
     {
         camera_getCoords(sp74);

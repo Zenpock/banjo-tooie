@@ -25,7 +25,7 @@ void func_80800014_chjiggypost(Actor* arg0, s32 arg1)
     {
         var_a2 = 0xF;
     }
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, var_a2, arg0->position, 0x97);
+    _subaddiedialog_entrypoint_11(arg0->marker, arg1, var_a2, arg0->position, 0x97);
     func_80101FDC(arg0, 2);
 }
 

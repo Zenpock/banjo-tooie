@@ -40,7 +40,7 @@ void chpumproomswitch_inside_eventHandler(Actor* arg0, s32 eventType, s32 arg2)
     switch (eventType)
     {
         case EVENT_95_ACTOR_SPAWNED:
-            func_801032B0(arg0, (arg0->unk74_7 == 0x32 ? 0x7B9 : 0x7B8) & 0xFFFF, arg0->unk0->unk16);
+            func_801032B0(arg0, (arg0->unk74_7 == 0x32 ? 0x7B9 : 0x7B8) & 0xFFFF, arg0->marker->unk16);
             if (flag_getValue(FLAG_0B2_UNK) != 0)
             {
                 func_80103110(arg0, 0U);
@@ -97,7 +97,7 @@ s32 chpumproomswitch_outside_eventHandler(Actor* arg0, s32 eventType, s32 arg2)
             {
                 arg0->unk58 = 3.5f;
                 func_80101FDC(arg0, 2U);
-                _capod_entrypoint_13(arg0->unk0, NULL, 0U, 0x10U);
+                _capod_entrypoint_13(arg0->marker, NULL, 0U, 0x10U);
             }
             break;
         case 11:

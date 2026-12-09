@@ -176,8 +176,8 @@ void chmolehill_entrypoint_0(ActorMarker* arg0)
     sp24 = actorList_getFromMarker(arg0);
     if (arg0) {}
     temp_v0 = func_801084B0(0x18F, &sp24);
-    sp24->unk3C = temp_v0->unk0;
-    temp_v0->unk3C = sp24->unk0;
+    sp24->unk3C = temp_v0->marker;
+    temp_v0->unk3C = sp24->marker;
     func_80108944(temp_v0, sp24);
     _chmoley_entrypoint_1(temp_v0, sp24->unk70_10);
 }
@@ -209,7 +209,7 @@ void func_8080058C_chmolehill(Actor* arg0)
         func_8008F8B0();
         func_8008F8D8(1);
         func_8008F938(1);
-        func_8008F904(func_8010D5DC, arg0->unk0);
+        func_8008F904(func_8010D5DC, arg0->marker);
         func_8008F990(sp3C, 300.0f);
         arg0->unk64_20 = 1;
     }
@@ -224,12 +224,12 @@ void chmolehill_entrypoint_1(Actor* arg0, s32 arg1)
     {
     case 1:
     case 3:
-        _chbaddiesetup_entrypoint_1(&_chmolehill_entrypoint_0, arg0->unk0);
+        _chbaddiesetup_entrypoint_1(&_chmolehill_entrypoint_0, arg0->marker);
         func_8080058C_chmolehill(arg0);
         break;
     case 7:
         arg0->unk70_10 = 13;
-        _chbaddiesetup_entrypoint_1(&_chmolehill_entrypoint_0, arg0->unk0);
+        _chbaddiesetup_entrypoint_1(&_chmolehill_entrypoint_0, arg0->marker);
         break;
     }
     if (arg0->unk3C != NULL)
@@ -298,29 +298,29 @@ void func_80800884_chmolehill(Actor* arg0)
 {
     u8 sp27;
 
-    sp27 = func_800D731C(arg0->unk0->unk14);
+    sp27 = func_800D731C(arg0->marker->unk14);
     if (arg0->unk74_30)
     {
-        *(f32*)&arg0->actorData[4] += 15.0f * time_getDelta();
-        if (*(f32*)&arg0->actorData[4] >= 8.49f)
+        arg0->actorDataf[4] += 15.0f * time_getDelta();
+        if (arg0->actorDataf[4] >= 8.49f)
         {
-            *(f32*)&arg0->actorData[4] = 8.49f;
+            arg0->actorDataf[4] = 8.49f;
             arg0->unk74_30 = 0;
         }
     }
     else
     {
-        *(f32*)&arg0->actorData[4] -= (15.0f * time_getDelta());
-        if (*(f32*)&arg0->actorData[4] <= 0.0f)
+        arg0->actorDataf[4] -= (15.0f * time_getDelta());
+        if (arg0->actorDataf[4] <= 0.0f)
         {
-            *(f32*)&arg0->actorData[4] = 0.0f;
+            arg0->actorDataf[4] = 0.0f;
             arg0->unk74_30 = 1;
         }
     }
     if (sp27 != 0)
     {
-        func_800DBE60(sp27, 0, *(f32*)&arg0->actorData[4]);
-        func_800DBE60(sp27, 1, *(f32*)&arg0->actorData[4]);
+        func_800DBE60(sp27, 0, arg0->actorDataf[4]);
+        func_800DBE60(sp27, 1, arg0->actorDataf[4]);
     }
 }
 s32 func_808009A0_chmolehill(Actor* arg0, s32 arg1, s32 arg2)

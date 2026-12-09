@@ -15378,7 +15378,7 @@ rom:0x02013750 symbol:D_808000F0_chboilerbossdoor reloc:MIPS_HI16
 rom:0x02013758 symbol:D_808000F0_chboilerbossdoor reloc:MIPS_LO16
 rom:0x020137A0 symbol:R_808000E0_chboilerbossdoor reloc:MIPS_HI16
 rom:0x020137A4 symbol:R_808000E0_chboilerbossdoor reloc:MIPS_LO16
-rom:0x02013874 symbol:func_8080000C_chboilerbossdoor reloc:MIPS_32
+rom:0x02013874 symbol:chboilerbossdoor_init reloc:MIPS_32
 rom:0x020138F0 symbol:D_80800140_chinflatablebossdoor reloc:MIPS_HI16
 rom:0x020138F8 symbol:D_80800140_chinflatablebossdoor reloc:MIPS_LO16
 rom:0x02013990 symbol:R_80800130_chinflatablebossdoor reloc:MIPS_HI16

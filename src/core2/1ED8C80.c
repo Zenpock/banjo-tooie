@@ -56,7 +56,7 @@ void func_800FF4A4(Actor* arg0)
 	ActorMarker* temp_s0;
 	u32 var_s0;
 
-	temp_s0 = arg0->unk0;
+	temp_s0 = arg0->marker;
 	func_8010381C(arg0);
 	func_80103938(arg0);
 	if (arg0->unk7C_0)
@@ -110,7 +110,7 @@ void func_800FF62C(void)
 	//Loop through all actors
 	while (actor != NULL)
 	{
-		temp_s1 = actor->unk0;
+		temp_s1 = actor->marker;
 		if (!(actor->unk64_17))
 		{
 			if (actor->unk74_4)
@@ -189,7 +189,7 @@ void func_800FFA3C(Actor* actor)
 {
 	ActorMarker* sp1C;
 
-	sp1C = actor->unk0;
+	sp1C = actor->marker;
 	func_800FF3EC(actor);
 	func_800FF4A4(actor);
 	actorList_erase(sp1C->unk18_5);

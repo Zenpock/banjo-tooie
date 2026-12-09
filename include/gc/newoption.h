@@ -69,7 +69,7 @@ int gcnewoption_entrypoint_2(void);
 int _gcnewoption_entrypoint_2(void);
 
 void _gcnewoption_entrypoint_4(Actor*, u32, u32*, u32, s32);
-void _gcnewoption_entrypoint_5(OptionState*, void*, u8, s32, s32);
+void _gcnewoption_entrypoint_5(OptionState*, void*, u8, s32, ActorMarker*);
 void _gcnewoption_entrypoint_6(OptionState*, u32);
 void gcnewoption_entrypoint_7(OptionState* a0);
 void _gcnewoption_entrypoint_7(OptionState* a0);

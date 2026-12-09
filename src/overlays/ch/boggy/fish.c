@@ -51,7 +51,7 @@ void func_80800000_chboggyfish(Actor* arg0, unkStructBoggyFish* arg1)
 		inventory_incrementValue(0x51);
 		func_800FC6B0(0xEU);
 		flag_setValueTrue(FLAG_438_UNK);
-		actorMarker_mark_delete(arg0->unk0);
+		actorMarker_mark_delete(arg0->marker);
 	}
 }
 
@@ -68,7 +68,7 @@ s32 chboggyfish_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 			//On Screen
 		case EVENT_1F_ACTOR_ONSCREEN:
 			func_801015D0(arg0);
-			temp_v0 = func_800D731C(arg0->unk0->unk14);
+			temp_v0 = func_800D731C(arg0->marker->unk14);
 			if (temp_v0 != 0)
 			{
 				temp_f6 = BOGGYFISH_DATA(arg0)->unk10;

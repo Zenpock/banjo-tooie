@@ -22,7 +22,7 @@ void func_8080000C_chwaterfallfx(Actor* arg0)
     ml_vec2f_to_vec3f(sp34, sp40);
 
     ml_vec3f_apply_scale(sp34, arg0->unk74_7);
-    ml_vec3f_sum((f32*)&arg0->actorData[4], arg0->position, sp34);
+    ml_vec3f_sum(&arg0->actorDataf[4], arg0->position, sp34);
     ml_getdiff_vec3f(arg0->actorData, arg0->position, sp34);
     temp_f0 = ml_vec3f_distance(&arg0->actorData[4], arg0->actorData);
     (arg0->actorDataf)[7] = 0.6f * temp_f0;

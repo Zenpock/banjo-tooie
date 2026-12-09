@@ -727,7 +727,7 @@ ActorMarker* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, ActorM
         {
             event_sendToActor(sp2C, 0x14, 1);
         }
-        collectable_setMarkerForJiggy(itemFlag, itemType, sp2C->unk0);
+        collectable_setMarkerForJiggy(itemFlag, itemType, sp2C->marker);
         break;
     case TYPE_0_JINJO:
         sp2C = collectable_itemSpawnMovement(PROP_1F4_JINJO_REAL, coords, spawnStyle, &sp28);
@@ -761,10 +761,10 @@ ActorMarker* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, ActorM
     func_800CFBC8(sp2C, itemFlag, itemType, 0);
     if ((arg3 != NULL) && (arg3->unk18_16))
     {
-        func_80101074(sp2C->unk0);
+        func_80101074(sp2C->marker);
         event_sendToActorByMarker(arg3, 0xD, arg0);
     }
-    return sp2C->unk0;
+    return sp2C->marker;
 }
 
 void collectable_itemInit(s32 arg0, s32 x, s32 y, s32 z, s32 spawnStyle, ActorMarker* arg5)

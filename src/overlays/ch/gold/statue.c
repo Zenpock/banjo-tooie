@@ -54,14 +54,14 @@ void func_80800150_chgoldstatue(Actor* arg0, s32 arg1)
     {
     case 2:
         _subaddieDll_entrypoint_4(arg0, 1U);
-        func_801032B0(arg0, 0x673, (s32)arg0->unk0->unk16);
+        func_801032B0(arg0, 0x673, (s32)arg0->marker->unk16);
         if (flag_getValue(FLAG_57C_MAGIC_SUMMON_GOLDEN_GOLIATH) == 0)
         {
-            _capod_entrypoint_13(arg0->unk0, NULL, 2U, 0x20U);
+            _capod_entrypoint_13(arg0->marker, NULL, 2U, 0x20U);
         }
         else
         {
-            _capod_entrypoint_13(arg0->unk0, NULL, 8U, 0x20U);
+            _capod_entrypoint_13(arg0->marker, NULL, 8U, 0x20U);
         }
         event_sendToActorsOfType(0x2B0, 0xBB, 2);
         func_80800000_chgoldstatue(arg0);
@@ -88,7 +88,7 @@ void func_80800150_chgoldstatue(Actor* arg0, s32 arg1)
     default:
         return;
     case 7:
-        func_801032B0(arg0, 0x673, (s32)arg0->unk0->unk16);
+        func_801032B0(arg0, 0x673, (s32)arg0->marker->unk16);
         break;
     }
 }
@@ -118,7 +118,7 @@ void func_8080032C_chgoldstatue(Actor* arg0)
     void* temp_s0;
 
     temp_s0 = actor_getAdditionalMem(arg0, 1U);
-    if ((arg0->unk7C_12) && (_subaddieskeleton_entrypoint_2(arg0->unk0, 2, sp58), _sumumbofx_entrypoint_7(temp_s0, 175.0f, 0, 0x14, sp40, sp58, sp64), _sumumbofx_entrypoint_6(temp_s0, 150.0f, 150.0f, 0x15, 0x23, sp34, sp58, sp64), _sumumbofx_entrypoint_6(temp_s0, 150.0f, 100.0f, 0x24, 0x2D, sp4C, sp58, sp64), _sumumbofx_entrypoint_14(temp_s0), ((arg0->unk70_10) == 2)) && (_sumumbofx_entrypoint_21(temp_s0) == 0.0f) && (_sumumbofx_entrypoint_5(temp_s0, 0x40000000) != 0))
+    if ((arg0->unk7C_12) && (_subaddieskeleton_entrypoint_2(arg0->marker, 2, sp58), _sumumbofx_entrypoint_7(temp_s0, 175.0f, 0, 0x14, sp40, sp58, sp64), _sumumbofx_entrypoint_6(temp_s0, 150.0f, 150.0f, 0x15, 0x23, sp34, sp58, sp64), _sumumbofx_entrypoint_6(temp_s0, 150.0f, 100.0f, 0x24, 0x2D, sp4C, sp58, sp64), _sumumbofx_entrypoint_14(temp_s0), ((arg0->unk70_10) == 2)) && (_sumumbofx_entrypoint_21(temp_s0) == 0.0f) && (_sumumbofx_entrypoint_5(temp_s0, 0x40000000) != 0))
     {
         _sumumbofx_entrypoint_17(temp_s0, 1.0f);
         if (flag_getValue(FLAG_57C_MAGIC_SUMMON_GOLDEN_GOLIATH) == 0)

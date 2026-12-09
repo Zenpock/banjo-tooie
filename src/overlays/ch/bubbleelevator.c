@@ -114,7 +114,7 @@ void func_80800124_chbubbleelevator(Actor* arg0)
                 {
                     //Set the listened to flag and talk to player
                     flag_setValueTrue(FLAG2_6EA_BUBBLE_AS_BK_WARNING);
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1229, 3, arg0->position, 0x6F);
+                    _subaddiedialog_entrypoint_11(arg0->marker, 0x1229, 3, arg0->position, 0x6F);
                 }
                 sp44 = 1;
             }
@@ -187,7 +187,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
         ml_vec3f_assign_value(&sp2C, 0.0f, func_800F1DF4(arg0->position, ELEVATOR_DATA(arg0)->unk0), 0.0f);
         character_setRotation(character_getActiveIndex(), &sp2C);
         func_800F80E4(character_getActiveIndex(), 0);
-        _capod_entrypoint_13(arg0->unk0, arg0->unk0, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk0, 0x2001);
+        _capod_entrypoint_13(arg0->marker, arg0->marker, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk0, 0x2001);
         arg0->unk6C_0 = func_80015184();
         func_80015178(3);
         new_var2 = 0;
@@ -243,7 +243,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
         //Move Player to bubble position
         func_800F8294(character_getActiveIndex(), arg0->position);
         //Set Cutscene camera
-        _capod_entrypoint_13(arg0->unk0, arg0->unk0, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk1, 0x4001);
+        _capod_entrypoint_13(arg0->marker, arg0->marker, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk1, 0x4001);
         arg0->unk6C_0 = func_80015184();
         func_80015178(3);
         arg0->unk50 = 3.0f;

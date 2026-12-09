@@ -135,7 +135,7 @@ typedef struct {
 
 void func_800F48BC(s32, f32*);
 void func_800F497C(s32);
-void func_800F49D4(s32 arg0, void* arg1, s32 arg2);
+void func_800F49D4(s32 arg0, void* arg1, ActorMarker* arg2);
 void func_800F4A58(s32, f32*,f32);
 void func_800F4A8C(s32, f32*, f32);
 void func_800F4AC0(s32, f32*, f32);

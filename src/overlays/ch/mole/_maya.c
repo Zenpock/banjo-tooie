@@ -33,8 +33,8 @@ void func_808000C0_chmole_maya(Actor* actor)
     {
         actor->unk7C_14 = 0;
         flag_setValueTrue(FLAG_506_FTT_CS_JAMJARS);
-        _subaddiedialog_entrypoint_11(actor->unk0, 0xDBFU, 0xCU, actor->position, 0x6FU);
-        _capod_entrypoint_13(actor->unk0, NULL, 0xBU, 0x20U);
+        _subaddiedialog_entrypoint_11(actor->marker, 0xDBFU, 0xCU, actor->position, 0x6FU);
+        _capod_entrypoint_13(actor->marker, NULL, 0xBU, 0x20U);
     }
 }
 

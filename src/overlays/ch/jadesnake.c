@@ -25,7 +25,7 @@ void func_80800000_chjadesnake(Actor* arg0)
 
 void func_80800048_chjadesnake(Actor* arg0)
 {
-    collectable_spawnItem(MT_SSSLUMBER, 1U, &arg0->actorData[4], 3U, arg0->unk0);
+    collectable_spawnItem(MT_SSSLUMBER, 1U, &arg0->actorData[4], 3U, arg0->marker);
     _subaddieaudioquick_entrypoint_2(arg0, &arg0->actorData[4], &D_80800938_chjadesnake);
 }
 
@@ -71,7 +71,7 @@ void func_80800150_chjadesnake(Actor* arg0)
     case 1:
         if ((arg0->unk7C_12) && (sp50 == 0) && (sp4C == 0))
         {
-            collectable_spawnItem(0xAU, 1U, &arg0->actorData[0], 3U, arg0->unk0);
+            collectable_spawnItem(0xAU, 1U, &arg0->actorData[0], 3U, arg0->marker);
         }
         temp_v0 = func_80101E4C(arg0, &D_808009C0_chjadesnake);
         if (temp_v0 != 0)
@@ -88,7 +88,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             if (func_800DA9E4(FLAG2_677_UNK, 1) == 0)
             {
                 arg0->unk64_20 = 1;
-                _capod_entrypoint_13(arg0->unk0, NULL, 2U, 0x10U);
+                _capod_entrypoint_13(arg0->marker, NULL, 2U, 0x10U);
             }
             else
             {
@@ -118,7 +118,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             else
             {
                 flag_setValueTrue(FLAG_434_FTT_MT_SSSLUMBER);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xF3CU, 0xCU, arg0->position, 0x46U);
+                _subaddiedialog_entrypoint_11(arg0->marker, 0xF3CU, 0xCU, arg0->position, 0x46U);
                 func_80102424(arg0, 5);
             }
         }
@@ -136,7 +136,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             func_80102424(arg0, 4);
             if (arg0->unk64_20)
             {
-                _capod_entrypoint_13(arg0->unk0, NULL, 0U, 0x10U);
+                _capod_entrypoint_13(arg0->marker, NULL, 0U, 0x10U);
             }
         }
         if ((sp44 > 0.13f) && (sp44 < 0.64f))
@@ -155,7 +155,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             else
             {
                 flag_setValueTrue(FLAG_435_UNK);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xF3DU, 0xCU, arg0->position, 0x46U);
+                _subaddiedialog_entrypoint_11(arg0->marker, 0xF3DU, 0xCU, arg0->position, 0x46U);
                 func_80102424(arg0, 7);
             }
         }

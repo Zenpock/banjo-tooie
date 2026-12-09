@@ -7,9 +7,9 @@ ActorData* chalienbeam_entrypoint_0()
 }
 void func_8080000C_chalienbeam(Actor* actor)
 {
-    ml_vec3f_copy(actor->actorDataf, actor->position);
+    ml_vec3f_copy(&actor->actorDataf, actor->position);
     actor->position[1] += 600.0f;
-    ml_vec3f_copy((f32*)&actor->actorData[4], actor->position);
+    ml_vec3f_copy(&actor->actorDataf[4], actor->position);
     actor->unk58 = 3.0f;
     actor->unk7A_14 = 2;
     _subaddiefade_entrypoint_1(actor, 0xC0);
@@ -22,7 +22,7 @@ void func_80800088_chalienbeam(Actor* actor)
     if (actor->unk70_10 == 1)
     {
         sp2C = timer_reachedZero(&actor->unk58);
-        func_800EFE50(actor->position, (f32*)&actor->actorData[4], (f32*)&actor->actorData[0], func_800F12D4(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
+        func_800EFE50(actor->position, &actor->actorDataf[4], &actor->actorDataf[0], func_800F12D4(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
         if (sp2C != 0)
         {
             func_80102424(actor, 2);

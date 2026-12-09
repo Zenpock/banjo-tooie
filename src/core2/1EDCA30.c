@@ -18,13 +18,13 @@ void func_80103328(Actor* actor)
 		return;
 	}
 
-	asset_pointer = func_80103964(actor->unk0);
+	asset_pointer = func_80103964(actor->marker);
 
 	if (asset_pointer == NULL)
 	{
 		return;
 	}
-	func_800D62E4(actor->unk0->unk14);
+	func_800D62E4(actor->marker->unk14);
 	sp28 = func_800B2840(asset_pointer);
 	actor->unk68 = sp28->unk12;
 	actor->unk6A = sp28->unk14;
@@ -33,8 +33,8 @@ void func_80103328(Actor* actor)
 	actor->unk88 = sp44[1];
 	actor->unk8A = sp38[1];
 	func_800B237C(sp28, sp2C, &sp24);
-	ml_vec3f_to_vec3s(actor->unk0->unk1E, sp2C);
-	actor->unk0->unk18_21 = sp24;
+	ml_vec3f_to_vec3s(actor->marker->unk1E, sp2C);
+	actor->marker->unk18_21 = sp24;
 }
 
 s32 func_8010347C(ActorMarker* arg0)

@@ -89,7 +89,7 @@ s32 func_80800514_chmumbopad(Actor* arg0, s32 arg1, s32 arg2)
     {
     case EVENT_91_ACTOR_STOOD_ON:
 
-        if (!(arg0->unk64_19) && !(arg0->unk74_29) && !(arg0->unk0->unk28_13))
+        if (!(arg0->unk64_19) && !(arg0->unk74_29) && !(arg0->marker->unk28_13))
         {
             func_808008CC_chmumbopad(arg0, arg2);
         }
@@ -101,7 +101,7 @@ s32 func_80800514_chmumbopad(Actor* arg0, s32 arg1, s32 arg2)
     case 0xBB:
         if (arg2 == (arg0->unk6C_0))
         {
-            arg0->unk0->unk28_13 = 0;
+            arg0->marker->unk28_13 = 0;
         }
         break;
     case EVENT_2E_ACTOR_DIALOG_ENDED:
@@ -118,7 +118,7 @@ s32 func_80800514_chmumbopad(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_8080063C_chmumbopad(Actor* arg0, s32 charIndex)
 {
-    func_800F7874(charIndex, arg0->unk0, arg0->position);
+    func_800F7874(charIndex, arg0->marker, arg0->position);
     func_800F5FA8(charIndex);
 }
 
@@ -128,7 +128,7 @@ void func_80800674_chmumbopad(Actor* arg0, s32 arg1)
     func_800C067C(ASSET_11DD_TEXT_PRESSBTOMUMBO);
     if (func_80800048_chmumbopad(arg0) == 0)
     {
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_11DE_TEXT_HOPETHISWORKS, 6U, arg0->position, 0U);
+        _subaddiedialog_entrypoint_11(arg0->marker, ASSET_11DE_TEXT_HOPETHISWORKS, 6U, arg0->position, 0U);
         arg0->unk64_19 = 1;
     }
     arg0->unk64_20 = 1;
@@ -191,7 +191,7 @@ void func_80800674_chmumbopad(Actor* arg0, s32 arg1)
             break;
     }
     if (arg0->unk64_20);
-    arg0->unk0->unk28_13 = arg0->unk64_20 < 1;
+    arg0->marker->unk28_13 = arg0->unk64_20 < 1;
 }
 void func_808008CC_chmumbopad(Actor* arg0, s32 charIndex)
 {
@@ -206,7 +206,7 @@ void func_808008CC_chmumbopad(Actor* arg0, s32 charIndex)
             if (flag_getValue(FLAG_09B_FTT_MUMBO_PAD_INSTRUCTIONS) == 0)
             {
                 flag_setValueTrue(FLAG_09B_FTT_MUMBO_PAD_INSTRUCTIONS);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_11DD_TEXT_PRESSBTOMUMBO, 6U, arg0->position, 0U);
+                _subaddiedialog_entrypoint_11(arg0->marker, ASSET_11DD_TEXT_PRESSBTOMUMBO, 6U, arg0->position, 0U);
             }
             if ((sp30[1] == 1) && !(arg0->unk64_20) && (flag_getValue(FLAG3_9DE_UNK) == 0))
             {
@@ -273,7 +273,7 @@ void func_808008CC_chmumbopad(Actor* arg0, s32 charIndex)
                             if (!((s32)arg0->unk74_30))
                             {
                                 arg0->unk74_30 = 1;
-                                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_11E9_TEXT_MUMBOMAGICONETHING, 0xEU, arg0->position, 0x10U);
+                                _subaddiedialog_entrypoint_11(arg0->marker, ASSET_11E9_TEXT_MUMBOMAGICONETHING, 0xEU, arg0->position, 0x10U);
                                 return;
                             }
                         }
@@ -289,7 +289,7 @@ void func_808008CC_chmumbopad(Actor* arg0, s32 charIndex)
                             if (!((s32)arg0->unk74_30))
                             {
                                 arg0->unk74_30 = 1;
-                                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_11E9_TEXT_MUMBOMAGICONETHING, 0xEU, arg0->position, 0x10U);
+                                _subaddiedialog_entrypoint_11(arg0->marker, ASSET_11E9_TEXT_MUMBOMAGICONETHING, 0xEU, arg0->position, 0x10U);
                                 return;
                             }
                         }
@@ -316,7 +316,7 @@ void func_808008CC_chmumbopad(Actor* arg0, s32 charIndex)
                         if (!((s32)arg0->unk74_30))
                         {
                             arg0->unk74_30 = 1;
-                            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_11EC_TEXT_MUMBONOTFIND, 0xEU, arg0->position, 0x10U);
+                            _subaddiedialog_entrypoint_11(arg0->marker, ASSET_11EC_TEXT_MUMBONOTFIND, 0xEU, arg0->position, 0x10U);
                             return;
                         }
                         break;
@@ -329,7 +329,7 @@ void func_808008CC_chmumbopad(Actor* arg0, s32 charIndex)
                         if (!(arg0->unk74_30))
                         {
                             arg0->unk74_30 = 1;
-                            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_11EC_TEXT_MUMBONOTFIND, 0xEU, arg0->position, 0x10U);
+                            _subaddiedialog_entrypoint_11(arg0->marker, ASSET_11EC_TEXT_MUMBONOTFIND, 0xEU, arg0->position, 0x10U);
                             return;
                         }
                         break;
@@ -345,10 +345,10 @@ void func_808008CC_chmumbopad(Actor* arg0, s32 charIndex)
                                 }
                                 if (flag_getValue(FLAG2_6DB_UNK) != 0)
                                 {
-                                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x150EU, 0xEU, arg0->position, 0x10U);
+                                    _subaddiedialog_entrypoint_11(arg0->marker, 0x150EU, 0xEU, arg0->position, 0x10U);
                                     return;
                                 }
-                                _subaddiedialog_entrypoint_11(arg0->unk0, 0x150FU, 0xEU, arg0->position, 0x10U);
+                                _subaddiedialog_entrypoint_11(arg0->marker, 0x150FU, 0xEU, arg0->position, 0x10U);
                                 flag_setValueTrue(FLAG2_6DB_UNK);
                                 return;
                             }
@@ -357,10 +357,10 @@ void func_808008CC_chmumbopad(Actor* arg0, s32 charIndex)
                         {
                             if (flag_getValue(FLAG2_6DC_UNK) != 0)
                             {
-                                _subaddiedialog_entrypoint_11(arg0->unk0, 0x150DU, 0xEU, arg0->position, 0x10U);
+                                _subaddiedialog_entrypoint_11(arg0->marker, 0x150DU, 0xEU, arg0->position, 0x10U);
                                 return;
                             }
-                            _subaddiedialog_entrypoint_11(arg0->unk0, 0x150CU, 0xEU, arg0->position, 0x10U);
+                            _subaddiedialog_entrypoint_11(arg0->marker, 0x150CU, 0xEU, arg0->position, 0x10U);
                             flag_setValueTrue(FLAG2_6DC_UNK);
                             return;
                         }
@@ -371,7 +371,7 @@ void func_808008CC_chmumbopad(Actor* arg0, s32 charIndex)
         else if (flag_getValue(FLAG_09A_FTT_MUMBO_PAD) == 0)
         {
             flag_setValueTrue(FLAG_09A_FTT_MUMBO_PAD);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_11DC_TEXT_THISMUMBOPAD, 6U, arg0->position, 0U);
+            _subaddiedialog_entrypoint_11(arg0->marker, ASSET_11DC_TEXT_THISMUMBOPAD, 6U, arg0->position, 0U);
         }
     }
 }

@@ -247,7 +247,7 @@ ActorMarker* func_80800508_chmrsicecube(Actor* arg0)
         {
             func_80103014(var_v0);
         }
-        return var_v0->unk0;
+        return var_v0->marker;
     }
     return NULL;
 }
@@ -274,7 +274,7 @@ void func_808006C4_chmrsicecube(Actor* arg0)
     temp_v1 = arg0->actorData[4];
     if (!temp_v1)
     {
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x12D3U, 0x44U, NULL, 0xA7U);
+        _subaddiedialog_entrypoint_11(arg0->marker, 0x12D3U, 0x44U, NULL, 0xA7U);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800A54_chmrsicecube);
         flag_setValueTrue(FLAG_378_PHYSICAL_HFP_KilledMildred);
     }

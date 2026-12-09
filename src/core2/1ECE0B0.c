@@ -78,7 +78,7 @@ void func_800F49A8(s32 arg0,s32 arg1)
     _badrone_entrypoint_10(D_80135490.unk0[arg0], arg1);
 }
 
-void func_800F49D4(s32 arg0,void* arg1,s32 arg2)
+void func_800F49D4(s32 arg0,void* arg1,ActorMarker* arg2)
 {
     _badrone_entrypoint_11(D_80135490.unk0[arg0],arg1,arg2);
 }

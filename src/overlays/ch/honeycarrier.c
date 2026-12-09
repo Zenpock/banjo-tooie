@@ -60,7 +60,7 @@ void func_80800000_chhoneycarrier(Actor* arg0, ActorMarker* arg1)
         //Increment Inventory Value for honeycomb
         inventory_incrementValue(0x49);
         _fxsparkle_entrypoint_1(arg0->position, 0);
-        actorMarker_mark_delete(arg0->unk0);
+        actorMarker_mark_delete(arg0->marker);
     }
 }
 

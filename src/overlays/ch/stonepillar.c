@@ -89,7 +89,7 @@ void func_80800018_chstonepillar(Actor* arg0)
                     {
                         var_a3 = 0x910;
                     }
-                    _capod_entrypoint_13(arg0->unk0, NULL, 0xCU, var_a3);
+                    _capod_entrypoint_13(arg0->marker, NULL, 0xCU, var_a3);
                     flag_setValueTrue(FLAG3_9D9_UNK);
                     return;
                 }
@@ -257,7 +257,7 @@ void func_808006AC_chstonepillar(Actor* arg0)
 {
     if (flag_getValue(FLAG3_9D5_UNK) != 0)
     {
-        _capod_entrypoint_13(arg0->unk0, NULL, D_80801480_chstonepillar[flag_getMultipleValue(FLAG3_9CD_UNK, 3)], 0x810U);
+        _capod_entrypoint_13(arg0->marker, NULL, D_80801480_chstonepillar[flag_getMultipleValue(FLAG3_9CD_UNK, 3)], 0x810U);
     }
 }
 
@@ -498,7 +498,7 @@ void func_80800EE0_chstonepillar(Actor* arg0)
     temp_v0->unk24 = 0.0f;
     temp_v0->unk28 = temp_v0->unk2C;
     temp_v0->unk2E = (s8)((s32)arg0->rotation[1] - 1);
-    if ((arg0->unk0->unk24_22) == 0x19F)
+    if ((arg0->marker->unk24_22) == 0x19F)
     {
         arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] - ((f32)temp_v0->unk2C * 18.0f));
     }
@@ -526,7 +526,7 @@ void func_80800FE0_chstonepillar(Actor* arg0)
         if (flag_getValue(FLAG3_9D9_UNK) != 0)
         {
             func_80801174_chstonepillar(arg0);
-            if (((u32)arg0->unk0->unk24_22) != 0x19F)
+            if (((u32)arg0->marker->unk24_22) != 0x19F)
             {
                 flag_setValueFalse(FLAG3_9D7_UNK);
             }
@@ -587,7 +587,7 @@ s32 func_80801238_chstonepillar(Actor* arg0)
     StonePillarStruct* sp28;
 
     sp28 = actor_getAdditionalMem(arg0, 0U);
-    if ((timer_reachedZero(&arg0->unk58) != 0) && (((u32)arg0->unk0->unk24_22) != 0x19F) && (collectable_isCollected(8U, 1U) == 0) && (sp28->unk2C != 4) && (func_8080112C_chstonepillar(arg0) != 0))
+    if ((timer_reachedZero(&arg0->unk58) != 0) && (((u32)arg0->marker->unk24_22) != 0x19F) && (collectable_isCollected(8U, 1U) == 0) && (sp28->unk2C != 4) && (func_8080112C_chstonepillar(arg0) != 0))
     {
         func_800FC660(0xEU);
     }

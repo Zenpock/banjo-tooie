@@ -1,4 +1,15 @@
-#include "common.h"
+#include "su/expression.h"
+
+typedef struct SUEXPRESSION_STRUCT{
+    s16 unk0;
+    s16 unk2;
+    u8 unk4;
+    u8 unk5;
+}SUEXPRESSION_STRUCT;
+
+
+extern SUEXPRESSION_STRUCT D_80800D60_suexpression[];
+SUEXPRESSION_STRUCT* func_80800CF4_suexpression(s32);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/expression/suexpression_entrypoint_0.s")
 
@@ -42,4 +53,13 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/expression/suexpression_entrypoint_20.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/expression/func_80800CF4_suexpression.s")
+SUEXPRESSION_STRUCT* func_80800CF4_suexpression(s32 arg0)
+{
+    u32 temp_v1;
+    temp_v1 = arg0 - 0xC;
+    if (temp_v1 >= 0xC6U)
+    {
+        return NULL;
+    }
+    return &D_80800D60_suexpression[temp_v1];
+}

@@ -164,7 +164,7 @@ void func_80800808_chboggyfatboy(Actor* arg0, s32 arg1, s32 arg2)
 	switch (arg1)
 	{
 	case 0x1093:
-		_subaddiedialog_entrypoint_11(arg0->unk0, 0x108BU, 0x4EU, arg0->position, 0x3DU);
+		_subaddiedialog_entrypoint_11(arg0->marker, 0x108BU, 0x4EU, arg0->position, 0x3DU);
 		return;
 	case 0x1095:
 	case 0x1111:
@@ -176,14 +176,14 @@ void func_80800808_chboggyfatboy(Actor* arg0, s32 arg1, s32 arg2)
 			_subaddieitem_entrypoint_2(&sp2C->unkC);
 			return;
 		}
-		_subaddiedialog_entrypoint_11(arg0->unk0, 0x1094U, 0xEU, arg0->position, 0x3DU);
+		_subaddiedialog_entrypoint_11(arg0->marker, 0x1094U, 0xEU, arg0->position, 0x3DU);
 		return;
 	default:
 		if (_subaddiedialog_entrypoint_9(arg0, arg1, (s32)&D_80801128_chboggyfatboy, 4) == 1)
 		{
 			flag_setValueTrue(FLAG_0BA_FTT_WW_GROGGY);
 			if (func_80800FE0_chboggyfatboy(0x3CA) != 0) {
-				_subaddiedialog_entrypoint_11(arg0->unk0, 0x1093U, 0xEU, arg0->position, 0x3DU);
+				_subaddiedialog_entrypoint_11(arg0->marker, 0x1093U, 0xEU, arg0->position, 0x3DU);
 				return;
 			}
 			func_800C01A8(0x64, 0);
@@ -239,7 +239,7 @@ void func_808009E0_chboggyfatboy(Actor* arg0)
 	temp_v0 = _subaddiefind_entrypoint_2(0x13F, 0);
 	if (temp_v0 != NULL)
 	{
-		arg0->unk3C = temp_v0->unk0;
+		arg0->unk3C = temp_v0->marker;
 	}
 	else
 	{

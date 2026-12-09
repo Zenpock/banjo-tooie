@@ -18,7 +18,7 @@ extern s32 D_80800A80_bsride[];
 extern s32 D_80800A90_bsride[];
 
 void func_80800000_bsride(PlayerState* arg0) {
-    arg0->unk15C.word = _subaddiefind_entrypoint_2(func_8009EA64(), 0)->unk0;
+    arg0->unk15C.word = _subaddiefind_entrypoint_2(func_8009EA64(), 0)->marker;
     baphysics_set_target_horizontal_velocity(arg0, 0.0f);
     func_800A34E4(arg0, 0);
     func_800961AC(arg0, 8);

@@ -21,7 +21,7 @@ void func_80800070_chjigsaw(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    collectable_setMarkerForJiggy((s32)arg0->unk50, 1, arg0->unk0);
+    collectable_setMarkerForJiggy((s32)arg0->unk50, 1, arg0->marker);
     if (arg0->unk58 != 0.0f)
     {
         func_800FC6B0(0x18U);
@@ -84,7 +84,7 @@ void chjigsaw_update(Actor* arg0)
             }
             else
             {
-                arg0->position[1] += *(f32*)&arg0->actorData[7] * spA0;
+                arg0->position[1] += arg0->actorDataf[7] * spA0;
             }
         }
     }
@@ -131,7 +131,7 @@ void func_808004A0_chjigsaw(Actor* arg0, GraphicsBuffers* arg1)
     ml_vec3f_assign_value(sp2C, 0.0f, arg0->unk54, 0.0f);
     func_80101970(arg0);
     func_800DF47C(func_801015D0, arg0);
-    func_800DE448(arg0->position, sp2C, arg0->scale, NULL, func_8010347C(arg0->unk0));
+    func_800DE448(arg0->position, sp2C, arg0->scale, NULL, func_8010347C(arg0->marker));
 }
 
 s32 chjigsaw_eventHandler(Actor* arg0, s32 eventId, s32 arg2)

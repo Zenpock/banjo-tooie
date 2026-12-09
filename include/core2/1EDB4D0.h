@@ -18,6 +18,7 @@ void func_80101EE4(Actor*, f32);
 f32 func_80101F24(Actor *);
 s32 func_80101F64();
 void func_80101FDC(Actor*, u32);
+f32 func_8010203C(Actor*, u32);
 void func_801020DC(Actor*, s32);
 void func_80102190(Actor*, s32);
 s32 func_801022E4(Actor*);

@@ -264,7 +264,7 @@ void func_80800528_chhandcart(Actor* arg0)
 
 void func_808007BC_chhandcart(Actor* arg0, s32 arg1) 
 {
-    _capod_entrypoint_2(arg0->unk0, 0x1D, arg1 | 0x800);
+    _capod_entrypoint_2(arg0->marker, 0x1D, arg1 | 0x800);
 }
 
 void func_808007F0_chhandcart(Actor* arg0)
@@ -298,7 +298,7 @@ void func_80800858_chhandcart(Actor* arg0, Actor* arg1, s32 arg2, s32 arg3)
     case 4:
         _capod_entrypoint_8(1);
         sp1C->unk8F4 = 2U;
-        _gcdialogcamera_entrypoint_6(arg1->unk0);
+        _gcdialogcamera_entrypoint_6(arg1->marker);
         _gcdialogcamera_entrypoint_8();
     case 2:
         _capod_entrypoint_7(arg2, arg3);
@@ -404,14 +404,14 @@ void func_80800B00_chhandcart(Actor* arg0)
                     case 2:
                         if (temp_v0->unk8F8 != 0)
                         {
-                            func_80800998_chhandcart(arg0, D_80804D84_chhandcart[temp_v1][var_s4].unkE, 5U, arg0->unk0);
+                            func_80800998_chhandcart(arg0, D_80804D84_chhandcart[temp_v1][var_s4].unkE, 5U, arg0->marker);
                         }
                         break;
                     case 3:
                         if (temp_v0->unk8F8 != 0) {
                             temp_v0->unk8FC = D_80804D84_chhandcart[temp_v1][var_s4].unk4;
                             temp_v0->unk900 = D_80804D84_chhandcart[temp_v1][var_s4].unk8;
-                            func_8080090C_chhandcart(arg0, D_80804D84_chhandcart[temp_v1][var_s4].unkE, 4, arg0->unk0);
+                            func_8080090C_chhandcart(arg0, D_80804D84_chhandcart[temp_v1][var_s4].unkE, 4, arg0->marker);
                         }
                         break;
                     }
@@ -434,7 +434,7 @@ void func_80800CD0_chhandcart(Actor* arg0)
     if (!arg0->unk5F)
     {
     }
-    sp30 = (Unkfunc_800E0960_1 *)func_8010262C(arg0->unk0, 2);
+    sp30 = (Unkfunc_800E0960_1 *)func_8010262C(arg0->marker, 2);
     temp_v0->unk918 = ml_normalizeAngle_f(temp_v0->unk918 + (HANDCART_DATA(arg0)->unkC * 0.5f));
     if (sp30 != 0)
     {
@@ -517,7 +517,7 @@ void func_80800FA0_chhandcart(Actor* arg0, s32 arg1)
         func_800F4CC0(character_getActiveIndex());
         break;
     case 23:
-        func_80103140(arg0, 0x67C, arg0->unk0->unk16);
+        func_80103140(arg0, 0x67C, arg0->marker->unk16);
         break;
     }
     func_80102424(arg0, arg1);
@@ -538,12 +538,12 @@ void func_80800FA0_chhandcart(Actor* arg0, s32 arg1)
         break;
     case 4:
         sp24->unk8FA = 1;
-        func_800904F4(0x27, arg0->unk0);
+        func_800904F4(0x27, arg0->marker);
         func_800F4CEC(character_getActiveIndex(), 0x3B);
         break;
     case 5:
         sp24->unk8FA = 1;
-        func_800904F4(0x27, arg0->unk0);
+        func_800904F4(0x27, arg0->marker);
         break;
     case 7:
         func_80800EE4_chhandcart(arg0, 1);
@@ -981,8 +981,8 @@ void func_80801FFC_chhandcart(Actor* arg0)
 
     _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x226, arg0->position), sp1C);
     temp_v0 = func_80108528(0x51E, sp1C, 0, &arg0);
-    arg0->unk3C = temp_v0->unk0;
-    temp_v0->unk3C = arg0->unk0;
+    arg0->unk3C = temp_v0->marker;
+    temp_v0->unk3C = arg0->marker;
     func_80100120(temp_v0);
 }
 
@@ -1027,7 +1027,7 @@ void func_80802120_chhandcart(Actor* arg0)
     {
         if ((flag_getValue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) == 0) || (collectable_isSpawned(4, 4) != 0))
         {
-            func_80103140(arg0, 0x68BU, arg0->unk0->unk16);
+            func_80103140(arg0, 0x68BU, arg0->marker->unk16);
             return;
         }
         switch (func_80800000_chhandcart())
@@ -1035,7 +1035,7 @@ void func_80802120_chhandcart(Actor* arg0)
         case 0:
             if (flag_getValue(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE) == 0)
             {
-                func_80103140(arg0, 0x68BU, arg0->unk0->unk16);
+                func_80103140(arg0, 0x68BU, arg0->marker->unk16);
             }
             func_80802068_chhandcart(arg0, 1 - arg0->unk64_19);
             break;
@@ -1071,7 +1071,7 @@ void func_80802120_chhandcart(Actor* arg0)
             func_80802068_chhandcart(arg0, arg0->unk64_19);
             if (arg0->unk64_19 && (func_80800090_chhandcart() == 2))
             {
-                func_80103140(arg0, 0x68BU, arg0->unk0->unk16);
+                func_80103140(arg0, 0x68BU, arg0->marker->unk16);
             }
             break;
 
@@ -1090,7 +1090,7 @@ void func_80802394_chhandcart(Actor* arg0)
 void func_808023B4_chhandcart(Actor* arg0, u32 arg1, u32 arg2)
 {
     arg2 = arg2 | 0x4;
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x36);
+    _subaddiedialog_entrypoint_11(arg0->marker, arg1, arg2, arg0->position, 0x36);
     arg0->unk74_30 = 1;
 }
 
@@ -1419,7 +1419,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
         func_801058C4(arg0, *((s16*)(&canaryMary->unkC)), 40.0f, 0);
         func_80802BC8_chhandcart(arg0);
         func_800C01A8(0x6B, 0);
-        _capod_entrypoint_13(arg0->unk0, arg0->unk0, 0, 0x28B0);
+        _capod_entrypoint_13(arg0->marker, arg0->marker, 0, 0x28B0);
         break;
 
         case 19:
@@ -1431,7 +1431,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
             //Canary Mary Freed and ready to race
             flag_setValueTrue(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE);
             HANDCART_DATA(arg0)->unkC = 40.0f;
-            func_8080090C_chhandcart(sp2C, 0x1F, 0x28B0, arg0->unk0);
+            func_8080090C_chhandcart(sp2C, 0x1F, 0x28B0, arg0->marker);
             break;
 
         case 23:
@@ -1439,7 +1439,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
             break;
 
         case 5:
-            func_80800998_chhandcart(sp2C, 0U, 5U, sp2C->unk0);
+            func_80800998_chhandcart(sp2C, 0U, 5U, sp2C->marker);
             func_808023B4_chhandcart(arg0, 0xCEC, 3);
             func_801058C4(arg0, *((s16*)(&canaryMary->unkC)), HANDCART_DATA(arg0)->unkC, 0);
             break;
@@ -1469,7 +1469,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
             }
             else
             {
-                func_80800998_chhandcart(sp2C, 1U, 5U, arg0->unk0);
+                func_80800998_chhandcart(sp2C, 1U, 5U, arg0->marker);
             }
             break;
 
@@ -1488,7 +1488,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
             }
             else
             {
-                func_80800998_chhandcart(sp2C, 1U, 5U, sp2C->unk0);
+                func_80800998_chhandcart(sp2C, 1U, 5U, sp2C->marker);
             }
             break;
 
@@ -1550,7 +1550,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
             HANDCART_DATA(arg0)->unkC = 40.0f;
             func_801058C4(arg0, *((s16*)(&canaryMary->unkC)), 40.0f, 0);
             func_80802BC8_chhandcart(arg0);
-            func_8080090C_chhandcart(sp2C, 0x1B, 0x20B0, arg0->unk0);
+            func_8080090C_chhandcart(sp2C, 0x1B, 0x20B0, arg0->marker);
             break;
 
     }
@@ -1694,7 +1694,7 @@ void func_808036D0_chhandcart(s32 arg0, Actor* arg1)
     if (func_80105998(arg1, 0.9399872f) != 0)
     {
         sp1C->unk8F8 = 0;
-        func_80800998_chhandcart(arg1, 1, 5, arg1->unk0);
+        func_80800998_chhandcart(arg1, 1, 5, arg1->marker);
     }
 }
 
@@ -1702,13 +1702,13 @@ void func_80803730_chhandcart(Actor* arg0, Actor* arg1)
 {
     HandcartMemory* sp1C;
     sp1C = (HandcartMemory*)actor_getAdditionalMem(arg1, 0U);
-    if (arg0->unk0)
+    if (arg0->marker)
     {
     }
     if (func_80105998(arg0, 0.9399872f) != 0)
     {
         sp1C->unk8F8 = 0;
-        func_80800998_chhandcart(arg1, 1, 5, arg0->unk0);
+        func_80800998_chhandcart(arg1, 1, 5, arg0->marker);
     }
 }
 
@@ -1730,7 +1730,7 @@ void chhandcart_canary_update(Actor* arg0)
         sp40 = NULL;
         sp3C = NULL;
     }
-    _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->unk0, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->marker, 0);
     switch (arg0->unk70_10)
     {
     case 24:
@@ -1998,12 +1998,12 @@ s32 chhandcart_canary_eventHandler(Actor* arg0, s32 eventType, u32 arg2)
 				case 0xF84:
 					//Won Race 1
 					//Spawn jiggy of flag C
-					collectable_spawnItem(0xC, 0x1, temp_t0->rewardSpawn, 1, arg0->unk0);
+					collectable_spawnItem(0xC, 0x1, temp_t0->rewardSpawn, 1, arg0->marker);
 					break;
 				case 0xF89:
 					//Won Race 2
 					//Spawn Cheato page of flag 4
-					collectable_spawnItem(0x4, 0x4, temp_t0->rewardSpawn, 1, arg0->unk0);
+					collectable_spawnItem(0x4, 0x4, temp_t0->rewardSpawn, 1, arg0->marker);
 					break;
 			}
 			break;

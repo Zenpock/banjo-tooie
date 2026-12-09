@@ -130,7 +130,7 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
 			sp2C->unk14 = 0;
 			return;
 		case 0x108E:
-			_subaddiedialog_entrypoint_11(arg0->unk0, 0x108BU, 0x4EU, arg0->position, 0x3CU);
+			_subaddiedialog_entrypoint_11(arg0->marker, 0x108BU, 0x4EU, arg0->position, 0x3CU);
 			return;
 		case 0x108B:
 			if (arg2 > 0)
@@ -139,7 +139,7 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
 				_subaddieitem_entrypoint_2(&sp2C->unk18);
 				return;
 			}
-			_subaddiedialog_entrypoint_11(arg0->unk0, 0x108FU, 0xEU, arg0->position, 0x3CU);
+			_subaddiedialog_entrypoint_11(arg0->marker, 0x108FU, 0xEU, arg0->position, 0x3CU);
 			return;
 		case 0x1098:
 		case 0x1099:
@@ -151,7 +151,7 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
 				case 1:
 					flag_setValueTrue(FLAG_0B9_FTT_WW_SOGGY);
 					if (func_80800B5C_chboggygirl(0x3CB) != 0) {
-						_subaddiedialog_entrypoint_11(arg0->unk0, 0x108EU, 0xEU, arg0->position, 0x3CU);
+						_subaddiedialog_entrypoint_11(arg0->marker, 0x108EU, 0xEU, arg0->position, 0x3CU);
 						return;
 					}
 					func_800C01A8(0x64, 0);
@@ -219,7 +219,7 @@ void func_80800A4C_chboggygirl(Actor* arg0)
 {
 	boggyGirlStruct1* temp_v0;
 
-	_subaddiedialog_entrypoint_11(arg0->unk0, func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) == 3 ? 0x1099 : 0x1098, 0xFU, arg0->position, 0x3CU);
+	_subaddiedialog_entrypoint_11(arg0->marker, func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) == 3 ? 0x1099 : 0x1098, 0xFU, arg0->position, 0x3CU);
 	temp_v0 = actor_getAdditionalMem(arg0, 0U);
 	temp_v0->unk16_6 = 1;
 }

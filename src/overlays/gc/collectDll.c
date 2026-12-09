@@ -227,7 +227,7 @@ void func_808005BC_gccollectDll(u32 arg0, Prop* arg1)
     sp18[2] = (s32)arg1->position[2];
     sp24 = func_80108C90(PROP_21F_JIGGY_REAL, sp18, 0U, NULL);
     func_800D053C(arg0, 1);
-    collectable_setMarkerForJiggy((s32)arg0, 1, sp24->unk0);
+    collectable_setMarkerForJiggy((s32)arg0, 1, sp24->marker);
     func_800CFBC8(sp24, arg0, TYPE_1_JIGGY, 0);
     if ((_glreflight_entrypoint_0() & 0xFF) != 0xFE) 
     {

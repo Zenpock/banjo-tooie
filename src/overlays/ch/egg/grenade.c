@@ -132,7 +132,7 @@ void cheggGrenade_update(Actor* arg0)
     }
     if (sp2C->unk39_7 && !sp2C->unk39_6)
     {
-        _chbaddiesetup_entrypoint_1(&_chegggrenade_entrypoint_0, arg0->unk0);
+        _chbaddiesetup_entrypoint_1(&_chegggrenade_entrypoint_0, arg0->marker);
     }
 }
 

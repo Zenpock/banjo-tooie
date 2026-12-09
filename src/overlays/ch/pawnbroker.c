@@ -66,7 +66,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
     inventory_showValue(0x4E);
     _sudeflect_entrypoint_1(&D_808010B8_chpawnbroker, 60.0f, 0.0f, 60.0f, 2);
     _sudeflect_entrypoint_1(arg0->position, 250.0f, 0.0f, 100.0f, 0xA);
-    _suexpression_entrypoint_10(sp3C, arg0->unk0, 0U);
+    _suexpression_entrypoint_10(sp3C, arg0->marker, 0U);
     if ((func_801022E4(arg0) != 0x115) || (func_80102320(arg0, 0.55f, 0.99f) == 0))
     {
         _suexpression_entrypoint_18((s32)sp3C, 1);
@@ -128,7 +128,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
             if (_subaddieitem_entrypoint_3(arg0, &temp, actor_getAdditionalMem(arg0, 0U)) != 0)
             {
                 //Start Sale Complete Dialog
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xFE8U, 0xEU, arg0->position, 0x53U);
+                _subaddiedialog_entrypoint_11(arg0->marker, 0xFE8U, 0xEU, arg0->position, 0x53U);
                 func_80102424(arg0, 1);
                 return;
             }
@@ -283,7 +283,7 @@ void func_808006FC_chpawnbroker(Actor* arg0, s32 arg1)
             temp_v0 = func_801084B0(arg1, &arg0);
             func_80102FDC(temp_v0, arg0->scale);
             func_80108944(temp_v0, arg0);
-            arg0->unk3C = temp_v0->unk0;
+            arg0->unk3C = temp_v0->marker;
             return;
     }
 }
@@ -317,13 +317,13 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
         case 0xFE4:
         case 0xFE6:
         case 0x105B:
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0xFEAU, 0x4EU, arg0->position, 0x53U);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0xFEAU, 0x4EU, arg0->position, 0x53U);
             return;
         case 0xFEA:
             if (flag_getValue(FLAG_0B4_PROGRESS_JRL_PAWNOS_JIGGY_PURCHASED) != 0)
             {
                 SecondSaleResponse = func_80800C00_chpawnbroker(5, choiceResult);
-                _subaddiedialog_entrypoint_11(arg0->unk0, (u32)SecondSaleResponse, 0xEU, arg0->position, 0x53U);
+                _subaddiedialog_entrypoint_11(arg0->marker, (u32)SecondSaleResponse, 0xEU, arg0->position, 0x53U);
                 //If we are going through with the sale
                 if (SecondSaleResponse == 0x1040)
                 {
@@ -333,7 +333,7 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
             else
             {
                 FirstSaleResponse = func_80800C00_chpawnbroker(20, choiceResult);
-                _subaddiedialog_entrypoint_11(arg0->unk0, FirstSaleResponse, 0xEU, arg0->position, 0x53U);
+                _subaddiedialog_entrypoint_11(arg0->marker, FirstSaleResponse, 0xEU, arg0->position, 0x53U);
                 //If we are going through with the sale
                 if (FirstSaleResponse == 0x1040)
                 {
@@ -421,7 +421,7 @@ void func_80800AE4_chpawnbroker(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg0->actorData[4])
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 0x11U, 0);
+        _capod_entrypoint_2(arg0->marker, 0x11U, 0);
     case 1:
         _capod_entrypoint_8(1);
         arg0->actorData[4] = 2;
@@ -440,11 +440,11 @@ void func_80800B88_chpawnbroker(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg0->actorData[4])
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 0x11U, arg2);
+        _capod_entrypoint_2(arg0->marker, 0x11U, arg2);
     case 2:
         arg0->actorData[4] = 1;
     case 1:
-        _capod_entrypoint_6(arg0->unk0, arg1, arg2);
+        _capod_entrypoint_6(arg0->marker, arg1, arg2);
         return;
     }
 }
@@ -502,7 +502,7 @@ void func_80800CB4_chpawnbroker(Actor* arg0)
         ItemForSale = _subaddiefind_entrypoint_0(arg0->position, 0x136, -1, 0);
     }
 
-    arg0->unk3C = ItemForSale->unk0;
+    arg0->unk3C = ItemForSale->marker;
     //Disable Collision
     actor_disableCollision(ItemForSale);
     func_80102424(arg0, 2);
