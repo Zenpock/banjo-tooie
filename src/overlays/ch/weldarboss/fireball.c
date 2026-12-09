@@ -2,10 +2,11 @@
 
 void func_808002E0_chweldarbossfireball(Actor*);
 void func_80800404_chweldarbossfireball(Actor*);
+extern s32 D_80800458_chweldarbossfireball;
 extern u32 D_80800468_chweldarbossfireball;
 extern u32 D_80800474_chweldarbossfireball;
-extern f32 B_808004E0_chweldarbossfireball;
 extern s32 D_80800480_chweldarbossfireball;
+extern f32 B_808004E0_chweldarbossfireball;
 extern s32 D_808004C4_chweldarbossfireball;
 
 extern ActorData D_80800410_chweldarbossfireball;
@@ -13,7 +14,21 @@ ActorData* chweldarbossfireball_entrypoint_0()
 {
     return &D_80800410_chweldarbossfireball;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/weldarboss/fireball/func_8080000C_chweldarbossfireball.s")
+void func_8080000C_chweldarbossfireball(Actor* arg0)
+{
+	f32 sp30[2];
+
+	arg0->actorData[7] = 0;
+	arg0->unk50 = rand_fBounded(0.0f, 360.0f);
+	_subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800458_chweldarbossfireball);
+	ml_getdiff_vec3f(&arg0->actorDataf[4], &arg0->actorDataf[0], arg0->position);
+	func_800F18FC(arg0->position, &arg0->actorDataf[0], sp30);
+	arg0->rotation[0] = -sp30[0];
+	arg0->rotation[1] = sp30[1];
+	ml_vec3f_set_length(&arg0->actorDataf[4], 1800.0f);
+	arg0->actorData[7] = light_createNew();
+	func_800C8E54(arg0->actorData[7], 500.0f, 800.0f);
+}
 
 void func_808000C4_chweldarbossfireball(Actor* arg0)
 {

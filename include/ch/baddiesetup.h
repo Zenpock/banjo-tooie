@@ -13,5 +13,5 @@ void _chbaddiesetup_entrypoint_4(void*, s32, s32, s32, s32);
 void _chbaddiesetup_entrypoint_5(s32, s32, s32, s32, s32, s32);
 void _chbaddiesetup_entrypoint_6(s32*, s32, s32, s32, s32, u32, ActorMarker*);
 void _chbaddiesetup_entrypoint_9();
-
+void _chbaddiesetup_entrypoint_10(); //unk ARGS
 #endif
