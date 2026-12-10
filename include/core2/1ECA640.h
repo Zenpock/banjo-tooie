@@ -11,6 +11,8 @@ s32 ml_clamp_i(s32, s32, s32);
 f32 func_800F0DC0(f32, f32);
 f32 ml_max_f(f32, f32);
 s32 ml_max_i(s32, s32);
+s32 ml_normalizeAngle_i(s32);
+f32 func_800F0E7C(f32, f32);
 void func_800F0EF0(s32, f32*);
 f32 ml_quotient_fractional_f(f32, f32);
 f32 func_800F101C(f32, f32);

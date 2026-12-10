@@ -339,82 +339,65 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
 
     // FAKE
     if (&arg2) {}
-
-    if (eventId >= 0x7F)
-    {
-        if (eventId != 0x95)
-        {
-            return 0;
-        }
-        goto dummy;
-    }
-    if (eventId >= 0x3F)
-    {
-        if (eventId != 0x7E)
-        {
-            return 0;
-        }
-        goto dummy2;
-    }
     switch (eventId)
     {
-    case 0x29:
-        _suexpression_entrypoint_7(arg0, 1U, func_808000DC_chjinjo(arg0));
-        _suexpression_entrypoint_12(_suexpression_entrypoint_20(arg0), 65.0f, 30.0f);
-        return 1;
-    case 0x2A:
-        _suexpression_entrypoint_8(arg0, 1U);
-        break;
-    case EVENT_3E_ACTOR_TOUCHED:
-        pad = arg2;
-        if ((s32)arg0->unk70_10 < 5)
-        {
-            if (func_8010A6B0(arg0, pad->unk18_5))
-            {
-                sp40 = func_800D0CC8(arg0->unk6C_0);
-                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801324_chjinjo);
-                func_80102424(arg0, 6);
-                _subaddieDll_entrypoint_4(arg0, 1U);
-                actor_disableCollision(arg0);
-                if (func_800DA9E4(FLAG_035_FTT_JINJO, 1) == 0)
-                {
-                    func_800C05B8(0xCDA, 0xC, NULL, NULL, (s32)&_chjinjo_entrypoint_4, 0, func_808000DC_chjinjo(arg0));
-                }
-                collectable_collectItem(arg0->unk6C_0, 0U);
-                func_800D24E8(sp40 + 0xE1, collectable_getNumJinjoCollectedColor(sp40), func_800D129C(sp40));
-                func_80801098_chjinjo(arg0, pad->unk18_5);
-            }
-        }
-        break;
-    case 0x13:
-        arg0->unk6C_0 = arg2;
-        if ((arg0->unk6C_0) == 0x1E)
-        {
-            arg0->unk74_29 = 1;
-        }
-        break;
-    dummy2:
-        if (arg0->rotation[1] == 0.0f)
-        {
-            func_80108A30(0x4D6, arg0->position, 0, 0x32);
-        }
-        break;
-    case 0x14:
-        arg0->unk64_20 = 1;
-        break;
-    dummy:
-        if (arg0->unk6C_9 == 0x48F)
-        {
-            var_v0 = chjinjo_entrypoint_2(-1);
-        }
-        else
-        {
-            var_v0 = func_800D0CC8(arg0->unk6C_0);
-        }
-        func_80103140(arg0, 0x643U, var_v0 + 0xC31);
-        break;
-    default:
-        return 0;
+		case 0x29:
+			_suexpression_entrypoint_7(arg0, 1U, func_808000DC_chjinjo(arg0));
+			_suexpression_entrypoint_12(_suexpression_entrypoint_20(arg0), 65.0f, 30.0f);
+			return 1;
+		case 0x2A:
+			_suexpression_entrypoint_8(arg0, 1U);
+			break;
+		case EVENT_3E_ACTOR_TOUCHED:
+			pad = arg2;
+			if ((s32)arg0->unk70_10 < 5)
+			{
+				if (func_8010A6B0(arg0, pad->unk18_5))
+				{
+					sp40 = func_800D0CC8(arg0->unk6C_0);
+					_subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801324_chjinjo);
+					func_80102424(arg0, 6);
+					_subaddieDll_entrypoint_4(arg0, 1U);
+					actor_disableCollision(arg0);
+					if (func_800DA9E4(FLAG_035_FTT_JINJO, 1) == 0)
+					{
+						func_800C05B8(0xCDA, 0xC, NULL, NULL, (s32)&_chjinjo_entrypoint_4, 0, func_808000DC_chjinjo(arg0));
+					}
+					collectable_collectItem(arg0->unk6C_0, 0U);
+					func_800D24E8(sp40 + 0xE1, collectable_getNumJinjoCollectedColor(sp40), func_800D129C(sp40));
+					func_80801098_chjinjo(arg0, pad->unk18_5);
+				}
+			}
+			break;
+		case 0x13:
+			arg0->unk6C_0 = arg2;
+			if ((arg0->unk6C_0) == 0x1E)
+			{
+				arg0->unk74_29 = 1;
+			}
+			break;
+		case 0x7E:
+			if (arg0->rotation[1] == 0.0f)
+			{
+				func_80108A30(0x4D6, arg0->position, 0, 0x32);
+			}
+			break;
+		case 0x14:
+			arg0->unk64_20 = 1;
+			break;
+		case EVENT_95_ACTOR_SPAWNED:
+			if (arg0->unk6C_9 == 0x48F)
+			{
+				var_v0 = chjinjo_entrypoint_2(-1);
+			}
+			else
+			{
+				var_v0 = func_800D0CC8(arg0->unk6C_0);
+			}
+			func_80103140(arg0, 0x643U, var_v0 + 0xC31);
+			break;
+		default:
+			return 0;
     }
     return 1;
 }

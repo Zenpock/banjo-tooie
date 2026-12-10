@@ -38,7 +38,7 @@ void func_80800AA8_chpawnbroker(Actor*);
 void func_80800AE4_chpawnbroker(Actor*, s32, s32);
 void func_80800B88_chpawnbroker(Actor*, s32, s32);
 s32 func_80800C00_chpawnbroker(s32, s32);
-void func_80800CB4_chpawnbroker(Actor*);
+void chpawnbroker_glass_init(Actor*);
 void func_80800E3C_chpawnbroker(Actor*);
 
 //Pawno
@@ -58,7 +58,7 @@ ActorData* chpawnbroker_entrypoint_2(void) {
 }
 
 //Pawno Update
-void func_80800024_chpawnbroker(Actor* arg0)
+void chpawnbroker_pawno_update(Actor* arg0)
 {
     u32* sp3C;
     f32 temp[3];
@@ -152,7 +152,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
 }
 
 //Pawno
-void func_80800320_chpawnbroker(Actor* arg0)
+void chpawnbroker_pawno_init(Actor* arg0)
 {
     u32 sp44;
     Prop* temp_a1;
@@ -214,13 +214,13 @@ void func_80800320_chpawnbroker(Actor* arg0)
 }
 
 //Pawno
-void func_80800514_chpawnbroker(Actor* arg0) 
+void chpawnbroker_pawno_destroy(Actor* arg0) 
 {
     _suexpression_entrypoint_8(arg0, 1);
 }
 
 //Pawno Event Handler
-s32 func_80800534_chpawnbroker(Actor* actor, s32 eventType, s32 arg2)
+s32 chpawnbroker_pawno_eventHandler(Actor* actor, s32 eventType, s32 arg2)
 {
     s32 sp1C;
     s16* temp = &arg2;
@@ -244,8 +244,8 @@ s32 func_80800534_chpawnbroker(Actor* actor, s32 eventType, s32 arg2)
             return 4;
         case EVENT_95_ACTOR_SPAWNED:
             sp1C = _suexpression_entrypoint_7(actor, 1U, 0x53U);
-            _suexpression_entrypoint_12((void*)sp1C, 70.0f, 30.0f);
-            _suexpression_entrypoint_17(sp1C, 0x3E8);
+            _suexpression_entrypoint_12(sp1C, 70.0f, 30.0f);
+			_suexpression_entrypoint_17(sp1C, 0x3E8);
             func_80108B04(actor, 0x354U);
             break;
         default:
@@ -474,19 +474,19 @@ s32 func_80800C00_chpawnbroker(s32 NumDoubloons, s32 SaleConfirmation)
 }
 
 //Glass Cabinet Update
-void func_80800C70_chpawnbroker(Actor* arg0)
+void chpawnbroker_glass_update(Actor* arg0)
 {
     switch (arg0->unk70_10)
     {
         case 1:
-            func_80800CB4_chpawnbroker(arg0);
+            chpawnbroker_glass_init(arg0);
         case 2:
             return;
     }
 }
 
 //Glass Cabinet
-void func_80800CB4_chpawnbroker(Actor* arg0)
+void chpawnbroker_glass_init(Actor* arg0)
 {
     Actor* ItemForSale;
 
@@ -509,7 +509,7 @@ void func_80800CB4_chpawnbroker(Actor* arg0)
 }
 
 //Glass Cabinet Event Handler
-s32 func_80800D5C_chpawnbroker(Actor* arg0, s32 arg1, s32 arg2)
+s32 chpawnbroker_glass_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     if (arg1 == 5)
     {
@@ -523,7 +523,7 @@ s32 func_80800D5C_chpawnbroker(Actor* arg0, s32 arg1, s32 arg2)
 }
 
 //Cash Register Update
-void func_80800DE8_chpawnbroker(Actor* arg0)
+void chpawnbroker_register_update(Actor* arg0)
 {
     if (arg0->unk70_10 == 2)
     {
@@ -536,7 +536,7 @@ void func_80800DE8_chpawnbroker(Actor* arg0)
 }
 
 //Cash Register
-void func_80800E34_chpawnbroker(s32 arg0) 
+void chpawnbroker_register_init(s32 arg0) 
 {
 }
 

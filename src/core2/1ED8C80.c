@@ -29,9 +29,9 @@ void func_800FF3EC(Actor* actor)
 	if (!(actor->unk64_26))
 	{
 		temp_v0 = actor_getActorData(actor);
-		if (temp_v0->unk28_func != NULL)
+		if (temp_v0->destroy_func != NULL)
 		{
-			temp_v0->unk28_func(actor);
+			temp_v0->destroy_func(actor);
 		}
 		actor->unk64_26 = 1;
 	}

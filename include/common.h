@@ -201,7 +201,7 @@ typedef struct Actor {
     /* 0x94 */ u32 unk94_31 : 1; //0x80400000
     /* 0x94 */ u32 unk94_30 : 1; //0x80800000
     /* 0x94 */ u32 unk94_20 : 10; //(unk94 * 4) >> 0x16
-    /* 0x94 */ u32 pad94_18 : 2;
+    /* 0x94 */ u32 unk94_18 : 2;
     /* 0x94 */ u32 unk94_17 : 1; //0x80200000
     /* 0x94 */ u32 unk94_16 : 1; //0x82000000
     /* 0x94 */ u32 pad94_15 : 1;
@@ -256,7 +256,7 @@ typedef struct ActorData {
 		};
 		s32 unk24w;
 	};
-    void (*unk28_func)(Actor* actor); //Destructor
+    void (*destroy_func)(Actor* actor); //Destructor
     void* (*unk2C_func)();
     u16 unk30; //Size of additional memory 1
     u16 unk32; //Size of additional memory 2
