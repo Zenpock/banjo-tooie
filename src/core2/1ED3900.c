@@ -29,6 +29,7 @@ extern UNKD_80123880 D_80123880[];
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED3900/func_800FA240.s")
 
+//UI Update
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED3900/func_800FA2C0.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED3900/func_800FA508.s")

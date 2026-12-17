@@ -109,11 +109,14 @@ void func_800A73F4(s32 arg0, s32 arg1) {
     sp24 = D_80127658.mtx;
     sp20 = D_80127658.vtx;
     do {} while (0);
+	//Camera Update of some kind, updates camera rotation and the culling of stuff offscreen
     func_800A8670();
     func_800A9378();
     func_800F5184();
     func_800A8BA8(&D_80127658, arg1);
-    while (func_800A8BD4(&D_80127658, -1, arg1) != 0) {
+    while (func_800A8BD4(&D_80127658, -1, arg1) != 0) 
+	{
+		//3d draw
         func_800E9F20(func_800A89F8(), arg1);
     }
     func_800A8CCC(&D_80127658, arg1);
@@ -129,6 +132,7 @@ void func_800A73F4(s32 arg0, s32 arg1) {
     if (func_800EA358() != 0) {
         func_800EB51C(4, &D_80127658);
     }
+	//Draw UI
     func_800FA508(&D_80127658);
     func_800B7448(&D_80127658);
     func_800C940C(&D_80127658, arg1);
