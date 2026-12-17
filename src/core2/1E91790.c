@@ -103,7 +103,7 @@ void func_800B8CB0(s32 unk)
 	D_801282C0.unk7 = unk;
 }
 
-void graphics_setTextColors(s8 arg0, s8 arg1, s8 arg2)
+void graphics_setTextColors(u8 arg0, u8 arg1, u8 arg2)
 {
 	D_801282C0.red = arg0;
 	D_801282C0.green = arg1;

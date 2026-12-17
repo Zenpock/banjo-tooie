@@ -28,7 +28,7 @@ void graphics_setTextAlpha(s32 Transparency);
 void graphics_setTextFont(s32 Font);
 void graphics_setTextShaky(s32 shakiness);
 void func_800B8CB0(s32);
-void graphics_setTextColors(s8, s8, s8);
+void graphics_setTextColors(u8, u8, u8);
 void graphics_setTextPattern(s32 pattern);
 void graphics_setTextScale(f32 size);
 s32 func_800B8CFC(char*);

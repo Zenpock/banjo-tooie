@@ -16238,15 +16238,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x02171E70
-    bss_size: 0x00000030
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x02171E70, c, custom]
-      - [0x02172780, .rodata, custom]
-      - [0x02172790, data, custom]
-      - [0x021727A0, bss, custom]
+      - [auto, c, custom]
   - name: seqdat_header
     dir: overlays/seqdat
     type: bin

@@ -8,5 +8,6 @@
 
 void func_800DACD0();
 s32 func_800DAD10(void);
+void time_to_string(char*, s32);
 int func_800DB9B0(void);
 #endif
