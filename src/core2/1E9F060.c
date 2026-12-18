@@ -2,7 +2,6 @@
 
 
 //Some of this file pulled from code_94780.c from BK
-extern f32 D_801258AC;
 extern struct {
     f32 unk0;
     f32 unk4;
@@ -177,7 +176,7 @@ s32 func_800C6704(UNKfunc_800C68A0_ARG0* arg0) {
 
 s32 func_800C670C(UNKfunc_800C68A0_ARG0* arg0)
 {
-    if (D_801258AC == arg0->unk74)
+    if (-19000.0f == arg0->unk74)
     {
         return 0;
     }

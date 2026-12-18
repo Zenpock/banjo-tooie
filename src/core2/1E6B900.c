@@ -4,8 +4,6 @@ extern u8* D_80117E30[];
 
 extern u8 D_80117E3C[][2];
 
-extern f32 D_80124D40;
-
 s32 func_80092010(void)
 {
 	return sizeof(BaUnknown50);
@@ -543,7 +541,7 @@ void func_80093388(PlayerState* arg0)
 
     temp_f12 = arg0->unk50->unk3C - arg0->unk50->unk2C[1];
     temp_f0 = mlAbsF(temp_f12);
-    if (temp_f0 < D_80124D40)
+    if (temp_f0 < 0.009999999776f)
     {
         arg0->unk50->unk2C[1] = arg0->unk50->unk3C;
         return;

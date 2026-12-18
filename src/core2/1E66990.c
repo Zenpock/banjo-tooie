@@ -1,9 +1,5 @@
 #include "core2/1E66990.h"
 
-extern f32 D_80124AD0;
-extern f32 D_80124AD4;
-extern f32 D_80124AE4;
-
 //Can Beak Barge
 int player_canBeakBarge(PlayerState* arg0)
 {
@@ -115,7 +111,7 @@ int player_shouldRejoin(PlayerState* self)
         }
         player_getCoords(self, sp24);
         character_getCoords(_duo_getOtherCharacter(self), sp34);
-        return ml_vec3f_distance_sq(sp24, sp34) < D_80124AD0;
+        return ml_vec3f_distance_sq(sp24, sp34) < 8100.0f;
     }
     return 0;
 }
@@ -193,7 +189,7 @@ s32 player_canTalonTorpedo(PlayerState* arg0)
 	{
         player_getCoords(arg0, sp1C);
         //Restrict Talon Torpedo when in the waterfall
-        if ((map_getCurrent() == MAP_117_TDL_RIVER_PASSAGE) && (sp1C[2] < D_80124AD4))
+        if ((map_getCurrent() == MAP_117_TDL_RIVER_PASSAGE) && (sp1C[2] < -6130.0f))
         {
             return 0;
         }
@@ -330,7 +326,7 @@ int func_8008DF8C(PlayerState* arg0, s32 arg1)
 		return 1;
 	}
 	player_getFloorNormal(arg0, sp24);
-	if ((sp24[1] < D_80124AE4) && (sp24[1] >= 0.0f))
+	if ((sp24[1] < 0.349999994f) && (sp24[1] >= 0.0f))
 	{
 		return 0;
 	}

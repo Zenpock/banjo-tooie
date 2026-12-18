@@ -2,7 +2,6 @@
 
 extern s32 D_8011A3F0;
 extern s32 D_8011A3F4;
-extern f32 D_801255F8;
 extern D_80127630_unk D_80127630;
 extern s16 D_80127632;
 extern GraphicsBuffers D_80127658;
@@ -11,12 +10,10 @@ extern unkStruct800CA334* D_801276BC;
 extern f32 D_80127638;
 extern s32 D_80127650;
 extern u8 D_8012762C;
-extern f32 D_801255F0;
 extern f32 D_8012763C;
 extern u8 D_80127647;
 extern s32 D_80127678;
 extern s16 D_80127634;
-extern f32 D_801255F4;
 extern s32 D_8011A3F8[];
 extern s32 D_8011A418;
 
@@ -34,7 +31,7 @@ void func_800A718C(void)
 {
     func_800E3BFC(0, 0, 0);
     func_800E3C58(-30.0f, 30.0f, 0);
-    func_800E3900(D_801255F0);
+    func_800E3900(6000.0f);
     func_800E3CE8();
 }
 
@@ -244,7 +241,7 @@ void func_800A7840(s32 arg0) {
         sp18 = D_80127658.gfx;
         func_80015410();
         if (D_80127650 == 0) {
-            if (func_8001BD50(D_801255F4) != 0) {
+            if (func_8001BD50(0.400000006f) != 0) {
                 func_800A7FD4();
             }
         }
@@ -456,7 +453,7 @@ s32 func_800A7D84(void)
             break;
         case 3:
             D_80127630.unkC += time_getDelta();
-            if ((D_801255F8 < D_80127630.unkC) && (func_800C0A34() != 0))
+            if ((0.6000000238f < D_80127630.unkC) && (func_800C0A34() != 0))
             {
                 func_800A759C(4, 0U);
             }

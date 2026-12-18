@@ -3,9 +3,6 @@
 extern f32 D_80119340[][3];
 extern f32 D_80119430[][2];
 extern f32 D_801194D0[];
-extern f32 D_80125560;
-extern f32 D_80125564;
-extern f32 D_80125568;
 
 s32 func_800A26B0() 
 {
@@ -57,7 +54,7 @@ f32 player_getSpeedModifier(PlayerState* self)
     }
     if (player_wearingClawClambers(self) != 0)
     {
-        return D_80125560;
+        return 1.200000048f;
     }
     return D_801194D0[self->unkA0->transformation];
 }
@@ -305,7 +302,7 @@ void func_800A3644(PlayerState* self)
     }
     else
     {
-        sp3C = ml_map_f(slopeAngle, 20.0f, 60.0f, 0.6f, D_80125564);
+        sp3C = ml_map_f(slopeAngle, 20.0f, 60.0f, 0.6f, 1.299999952f);
         if ((func_80096518(self) == 0) && !(sp30 & 0x50))
         {
             sp2C = func_80096434(self);
@@ -339,7 +336,7 @@ void func_800A3644(PlayerState* self)
 
 void func_800A380C(PlayerState* self)
 {
-    self->unkA0->unk38 = D_80125568;
+    self->unkA0->unk38 = 0.9800000191f;
 }
 
 void func_800A3820(PlayerState* self)
