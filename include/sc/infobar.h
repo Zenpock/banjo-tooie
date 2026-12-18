@@ -19,6 +19,6 @@ s32 _scinfobar_entrypoint_19(s32);
 s32 _scinfobar_entrypoint_20(s32);
 s32 _scinfobar_entrypoint_22(s32);
 s32 _scinfobar_entrypoint_23(s32);
-
+void _scinfobar_entrypoint_24(GraphicsBuffers*, s32, s32, s32);
 
 #endif

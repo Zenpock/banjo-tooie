@@ -1,27 +1,29 @@
 #include "core2/1ED3900.h"
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
+    s16 unk0; //Ideal Horizontal Coord for when the coord should be considered fully shown
+    s16 unk2; //Ideal Vertical Coord
     u8 unk4;
     u8 unk5;
-    u16 unk6;
-    s16 unk8;
+    s16 unk6; //Current Horizontal Coord
+    s16 unk8; //Current Vertical Coord
     s8 unkA;
     s8 unkB;
-    s8 unkC;
+    s8 unkC; //Current Movement State Retracting/Idle/Expanding
     s8 unkD;
-    s8 unkE;
+    s8 unkE; //Icon
     s8 unkF;
-    s8 unk10;
+    s8 unk10; //Should Show Icon
     s8 unk11;
     u8 unk12;
     s8 unk13;
-    f32 unk14;
+    f32 unk14; //Timer
     s32 unk18;
 }UNKD_80123880;
 
 extern UNKD_80123880 D_80123880[];
+
+extern u8 D_801357B0;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED3900/func_800FA010.s")
 
@@ -32,7 +34,27 @@ extern UNKD_80123880 D_80123880[];
 //UI Update
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED3900/func_800FA2C0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED3900/func_800FA508.s")
+void func_800FA508(GraphicsBuffers* arg0)
+{
+    s32 var_v1;
+    s32 var_v1_2;
+    s32 index;
+    if (D_801357B0 != 0)
+    {
+        var_v1 = func_800A9C98() || func_800DB9B0();
+        for (index = 0; index < 0x30; index++)
+        {
+            if (D_80123880[index].unk18 != 0)
+            {
+                var_v1_2 = index != 0xB && index != 0xA && index != 0x2D;
+                if ((var_v1 == 0) || (var_v1_2 == 0))
+                {
+                    _scinfobar_entrypoint_24(arg0, D_80123880[index].unk18, D_80123880[index].unk6, D_80123880[index].unk8);
+                }
+            }
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED3900/func_800FA608.s")
 
