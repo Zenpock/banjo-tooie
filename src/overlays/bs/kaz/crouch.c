@@ -29,7 +29,16 @@ void func_808000FC_bskazcrouch(PlayerState *self, s32 arg1) {
     func_800A2CE8(self, 0.91f, 3);
 }
 
-BanjoStateId bskazcrouch_entrypoint_0(PlayerState* self, BanjoStateId arg1) {
+BanjoStateId bskazcrouch_entrypoint_0(PlayerState* self, BanjoStateId arg1) 
+{
+    if (bakey_pressed(self, BUTTON_D_RIGHT))
+    {
+        player_setTransformation(self, TRANSFORM_1_BK);
+		bs_setState(self, 0x74);
+		bs_setSplitStatus(SPLIT_STATE_NOTSPLIT);
+		func_80092778(self);
+    }
+
     if (bakey_released(self, BUTTON_Z) != 0) {
         arg1 = BS_STATE_BB;
         if (bakey_pressed(self, BUTTON_A) != 0) {
