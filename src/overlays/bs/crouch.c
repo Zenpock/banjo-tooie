@@ -1,5 +1,16 @@
 #include "bs/crouch.h"
 
+AbilityId abilitiesToGive[][2] = { 
+    {ABILITY_10_BK_TALON_TROT,ABILITY_0A_BK_FULL_JUMP_HEIGHT},
+    {ABILITY_1C_SPLIT_UP,-1},
+    {ABILITY_1D_WING_WHACK,ABILITY_29_PACK_WHACK},
+    {ABILITY_24_LEG_SPRING,ABILITY_08_BK_FLAP_FLIP},
+    {ABILITY_14_GRIP_GRAB,ABILITY_2A_SACK_PACK},
+    {ABILITY_22_GLIDE,ABILITY_12_BK_WONDERWING} 
+};
+
+int currentAbilityGroup = 0;
+
 BsScript D_80800990_bscrouch[] = {
 	_bscrouch_end,
 	_bscrouch_init,
@@ -215,6 +226,64 @@ s32 func_808006A4_bscrouch(PlayerState* self)
 }
 BanjoStateId bscrouch_entrypoint_4(PlayerState* self, BanjoStateId arg1)
 {
+
+    func_800FA708(currentAbilityGroup, 1, 0x5, 8);
+
+    if (bakey_pressed(self, BUTTON_D_LEFT))
+    {
+        if (currentAbilityGroup > 0)
+            currentAbilityGroup--;
+        else
+        {
+            switch (player_getTransformation(self))
+            {
+                case TRANSFORM_1_BK:
+                    player_setTransformation(self, TRANSFORM_B_KAZOOIE);
+                    bs_setSplitStatus(SPLIT_STATE_SPLIT);
+                    break;
+                case TRANSFORM_A_BANJO:
+                    player_setTransformation(self, TRANSFORM_1_BK);
+                    bs_setSplitStatus(SPLIT_STATE_NOTSPLIT);
+                    break;
+            }
+            bs_setState(self, 0x74);
+            func_80092778(self);
+        }
+    }
+    else if (bakey_pressed(self, BUTTON_D_RIGHT))
+    {
+        if (currentAbilityGroup < ARRLEN(abilitiesToGive)-1)
+        {
+            currentAbilityGroup++;
+        }
+        else
+        {
+            player_setTransformation(self, TRANSFORM_A_BANJO);
+            bs_setState(self, 0x74);
+            bs_setSplitStatus(SPLIT_STATE_SPLIT);
+        }
+    }
+    else if (bakey_pressed(self, BUTTON_D_UP))
+    {
+        int index = 0;
+        for (index = 0; index < ARRLEN(abilitiesToGive[currentAbilityGroup]); index++)
+        {
+            if (abilitiesToGive[currentAbilityGroup][index] == -1)
+                continue;
+            ability_setValue(abilitiesToGive[currentAbilityGroup][index],1);
+        }
+    }
+    else if (bakey_pressed(self, BUTTON_D_DOWN))
+    {
+        int index = 0;
+        for (index = 0; index < ARRLEN(abilitiesToGive[currentAbilityGroup]); index++)
+        {
+            if (abilitiesToGive[currentAbilityGroup][index] == -1)
+                continue;
+            ability_setValue(abilitiesToGive[currentAbilityGroup][index], 0);
+        }
+    }
+
     if (bakey_released(self, BUTTON_Z))
     {
         arg1 = BS_STATE_1_IDLE;
