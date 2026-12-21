@@ -8,7 +8,7 @@
 #include "bs.h"
 
 #include "ba/anim.h"
-#include "ba/assets.h"
+#include "assets.h"
 #include "ba/flag.h"
 #include "ba/timer.h"
 #include "ba/physics.h"

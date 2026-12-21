@@ -42,8 +42,8 @@ void player_destroy(PlayerState*);
 int func_800F38A8(PlayerState*, s32);
 s32 func_800F3930(PlayerState* , s32, s32);
 s32 func_800F3A78(PlayerState*, s32, s32);
-f32 func_800F3B3C(PlayerState*, f32*, s32);
-void func_800F3B90(PlayerState*, f32*);
+f32 func_800F3B3C(PlayerState*, f32[3], s32);
+void func_800F3B90(PlayerState*, f32[3]);
 void player_getCoords_Dupe(PlayerState*, f32*);
 void func_800F3BD0(PlayerState*, s32, f32*);
 //player_getRotation

@@ -56,7 +56,7 @@ f32 func_8009F308(PlayerState *);
 f32 func_8009F3BC(PlayerState *, f32, f32, f32, f32);
 s32 func_8009F440(PlayerState*, f32*, f32*, s32*, s32*, f32);
 s32 func_8009F678(PlayerState*, s32, s32, f32);
-s32 func_8009F860(PlayerState*, s32, s32, s32, f32, f32);
+s32 func_8009F860(PlayerState*, f32[3], f32, f32, f32, f32);
 // func_8009FA20
 s32 func_8009FBB0(PlayerState *, f32[3], f32);
 // func_8009FBE8

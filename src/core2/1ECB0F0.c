@@ -16,7 +16,7 @@ f32 func_800F1828(f32* arg0, f32* arg1) {
     return func_80013B7C(sp18, sqrtf(SQ(temp_f0) + SQ(temp_f2)));
 }
 
-s32 func_800F1884(f32* arg0, f32* arg1)
+s32 func_800F1884(f32 arg0[3], f32* arg1)
 {
     f32 temp_f0_2;
 
@@ -30,7 +30,7 @@ s32 func_800F1884(f32* arg0, f32* arg1)
     return 1;
 }
 
-void func_800F18FC(f32* arg0, f32* arg1, f32* arg2) {
+void func_800F18FC(f32 arg0[3], f32 arg1[3], f32 arg2[2]) {
     f32 sp24;
     f32 sp20;
     f32 sp1C;
@@ -81,7 +81,7 @@ void func_800F1A88(f32* arg0, f32* arg1)
     arg1[0] = func_80013B7C(arg0[1], sp1C);
 }
 
-void func_800F1AFC(f32* arg0, f32* arg1) {
+void func_800F1AFC(f32 arg0[3], f32 arg1[3]) {
     f32 sp1C;
     f32 temp_f0;
     f32 temp_f0_2;
@@ -165,7 +165,7 @@ f32 ml_balancedNormalizeAngle_diff_f(f32 arg0, f32 arg1)
     return ml_balancedNormalizeAngle_f(arg0 - arg1);
 }
 
-f32 func_800F1DF4(f32* arg0, f32* arg1)
+f32 func_800F1DF4(f32 arg0[3], f32 arg1[3])
 {
     return func_80013B7C(arg1[0] - arg0[0], arg1[2] - arg0[2]);
 }

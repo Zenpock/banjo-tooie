@@ -3,9 +3,18 @@
 
 #include "common.h"
 #include "core2/anctrl.h"
+#include "core1/1E29B60.h"
+#include "core2/1E6B900.h"
+#include "core2/1E875C0.h"
+#include "core2/1EAD6C0.h"
 #include "core2/1EB5980.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EBA250.h"
 #include "core2/1ED8C80.h"
 #include "core2/1EDA900.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDDA60.h"
 
 s32 func_80101BE0(Actor*, u32);
 void func_80101CDC(Actor*, f32);
@@ -21,7 +30,7 @@ void func_80101FDC(Actor*, u32);
 f32 func_8010203C(Actor*, u32);
 void func_801020DC(Actor*, s32);
 void func_80102190(Actor*, s32);
-s32 func_801022E4(Actor*);
+AssetId func_801022E4(Actor*);
 s32 func_80102320(Actor*, f32, f32);
 //Set actor state 
 void func_80102424(Actor*, s32);

@@ -2,7 +2,7 @@
 
 extern f32 D_80125EB4;
 
-void func_800EFE50(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
+void func_800EFE50(f32 arg0[3], f32 arg1[3], f32 arg2[3], f32 arg3)
 {
     s32 i;
 
@@ -13,7 +13,7 @@ void func_800EFE50(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
     }
 }
 
-int ml_vec3f_within_bounds(f32* bound0, f32* bound1, f32* point)
+int ml_vec3f_within_bounds(f32 bound0[3], f32 bound1[3], f32 point[3])
 {
     return bound0[0] < point[0]
         && point[0] < bound1[0]
@@ -23,7 +23,7 @@ int ml_vec3f_within_bounds(f32* bound0, f32* bound1, f32* point)
         && point[2] < bound1[2];
 }
 
-int position_isWithinRangeOf(f32* arg0, f32 arg1, f32* arg2)
+int position_isWithinRangeOf(f32 arg0[3], f32 arg1, f32 arg2[3])
 {
     f32 diff[3];
     //Get Diff
@@ -32,7 +32,7 @@ int position_isWithinRangeOf(f32* arg0, f32 arg1, f32* arg2)
     return ml_vec3f_magnitude_sq(diff) <= SQ(arg1);
 }
 
-int func_800F0008(f32* arg0, f32 arg1, f32* arg2, f32 arg3)
+int func_800F0008(f32 arg0[3], f32 arg1, f32 arg2[3], f32 arg3)
 {
     f32 diff[3];
     f32 temp_f2;
@@ -42,7 +42,7 @@ int func_800F0008(f32* arg0, f32 arg1, f32* arg2, f32 arg3)
     return ml_vec3f_magnitude_sq(diff) <= SQ(temp_f2);
 }
 
-int ml_vec3f_within_horizontal_distance(f32* point0, f32 dist, f32* point1)
+int ml_vec3f_within_horizontal_distance(f32 point0[3], f32 dist, f32 point1[3])
 {
     s32 var_v0;
 
@@ -50,7 +50,7 @@ int ml_vec3f_within_horizontal_distance(f32* point0, f32 dist, f32* point1)
     return ml_get_dist_sq_horiz_vec3f(point0, point1) < SQ(dist);
 }
 
-int func_800F00A4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32* arg4)
+int func_800F00A4(f32 arg0[3], f32 arg1, f32 arg2, f32 arg3, f32 arg4[3])
 {
     if ((arg4[1] < (arg0[1] + arg3)) || ((arg0[1] + arg2) < arg4[1]))
     {
@@ -69,7 +69,7 @@ int ml_vec3i_within_horizontal_distance(s32* point0, s32 dist, s32* point1)
     return (SQ(diff[0]) + SQ(diff[2])) < SQ(dist);
 }
 
-void func_800F018C(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
+void func_800F018C(f32 arg0[3], f32 arg1[3], f32 arg2[3], f32 arg3[3])
 {
     f32 sp34[3];
     f32 sp28[3];
@@ -133,7 +133,7 @@ void func_800F0274(f32* dst, f32* arg1, f32* arg2, f32* arg3)
     }
 }
 
-void func_800F03AC(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
+void func_800F03AC(f32 arg0[3], f32 arg1[3], f32 arg2[3], f32 arg3[3])
 {
     f32 sp1C[3];
 
@@ -142,7 +142,7 @@ void func_800F03AC(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
     ml_getdiff_vec3f(arg0, arg3, sp1C);
 }
 
-void func_800F0410(f32* arg0, f32 tri[3][3], f32* arg2)
+void func_800F0410(f32 arg0[3], f32 tri[3][3], f32 arg2[3])
 {
     f32 sp54;
     f32 sp50;
@@ -234,7 +234,7 @@ s32 func_800F05F8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3, f32* arg4)
         return 1;
 }
 
-s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5, f32* arg6) {
+s32 func_800F0734(f32 arg0[3], f32 arg1[3], f32 arg2[3], f32 arg3, f32 arg4, f32 arg5[3], f32 arg6[3]) {
     f32 sp74[3];
     f32 sp68[3];
     f32 sp5C[3];

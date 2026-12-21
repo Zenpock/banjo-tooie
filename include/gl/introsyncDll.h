@@ -7,5 +7,6 @@ void _glintrosyncDll_entrypoint_0(s32);
 void _glintrosyncDll_entrypoint_1(void);
 void _glintrosyncDll_entrypoint_2(f32);
 void _glintrosyncDll_entrypoint_4(f32);
+f32 _glintrosyncDll_entrypoint_5();
 
 #endif

@@ -4,7 +4,7 @@
 #include <ultra64.h>
 #include "common.h"
 
-#include "ba/assets.h"
+#include "assets.h"
 #include "bs/state.h"
 #include "ba/statetimer.h"
 #include "core2/1E6F080.h"

@@ -97,7 +97,7 @@ s32 func_800F3A78(PlayerState* self, s32 arg1, s32 arg2)
     return 1;
 }
 
-f32 func_800F3B3C(PlayerState* self, f32* arg1, s32 arg2)
+f32 func_800F3B3C(PlayerState* self, f32 arg1[3], s32 arg2)
 {
     s32* sp1C;
 
@@ -106,7 +106,7 @@ f32 func_800F3B3C(PlayerState* self, f32* arg1, s32 arg2)
     return sp1C[arg2];
 }
 
-void func_800F3B90(PlayerState* self, f32* arg1) {
+void func_800F3B90(PlayerState* self, f32 arg1[3]) {
     func_800F3B3C(self, arg1, 0);
 }
 

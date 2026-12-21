@@ -148,18 +148,18 @@ s32 func_800F4BE4(s32 arg0) {
     return var_v1;
 }
 
-s32 func_800F4C24(s32 arg0) {
+s32 func_800F4C24(s32 charIndex) {
     PlayerState* sp1C;
     s32 temp_v0;
 
-    sp1C = D_80135490.unk0[arg0];
-    if (func_800F6D24(arg0) != 0) {
+    sp1C = D_80135490.unk0[charIndex];
+    if (func_800F6D24(charIndex) != 0) {
         return 0;
     }
-    if (func_800F68B8(arg0) != 0) {
+    if (func_800F68B8(charIndex) != 0) {
         return 0;
     }
-    if (func_800F6CC8((u32) arg0) != 0) {
+    if (func_800F6CC8((u32)charIndex) != 0) {
         return 0;
     }
     temp_v0 = bs_getCurrentState(sp1C);
@@ -169,58 +169,58 @@ s32 func_800F4C24(s32 arg0) {
     return 1;
 }
 
-void func_800F4CC0(s32 arg0)
+void func_800F4CC0(s32 charIndex)
 {
-    func_80091E6C(D_80135490.unk0[arg0]);
+    func_80091E6C(D_80135490.unk0[charIndex]);
 }
 
-void func_800F4CEC(s32 arg0,u32 arg1)
+void func_800F4CEC(s32 charIndex,u32 arg1)
 {
-    func_80091E48(D_80135490.unk0[arg0],arg1);
+    func_80091E48(D_80135490.unk0[charIndex],arg1);
 }
 
-void func_800F4D18(s32 arg0, s32 arg1, s32 arg2) {
+void func_800F4D18(s32 charIndex, s32 arg1, s32 arg2) {
     PlayerState* sp1C;
 
-    sp1C = D_80135490.unk0[arg0];
+    sp1C = D_80135490.unk0[charIndex];
     func_8009F678(sp1C, arg1, arg2, player_getSpeedModifier(sp1C) * 1000.0f);
 }
 
-void func_800F4D74(s32 arg0, Vec3f* arg1, f32 arg2, f32 arg3, f32 arg4) {
+void func_800F4D74(s32 charIndex, Vec3f* arg1, f32 arg2, f32 arg3, f32 arg4) {
     f32 sp34[3];
     f32 sp28[3];
     PlayerState* sp24;
 
-    sp24 = D_80135490.unk0[arg0];
+    sp24 = D_80135490.unk0[charIndex];
     ml_vec3f_assign_value(sp34, arg1->pos.x - arg2, arg1->pos.y - arg3, arg1->pos.z - arg4);
     ml_vec3f_assign_value(sp28, arg1->pos.x + arg2, arg1->pos.y + arg3, arg1->pos.z + arg4);
     func_8009F678(sp24, sp34, sp28, player_getSpeedModifier(sp24) * 1000.0f);
 }
 
-void func_800F4E5C(s32 arg0, f32* arg1, f32* arg2, s32* arg3, s32* arg4) {
+void func_800F4E5C(s32 charIndex, f32* arg1, f32* arg2, s32* arg3, s32* arg4) {
     PlayerState* sp24;
 
-    sp24 = D_80135490.unk0[arg0];
+    sp24 = D_80135490.unk0[charIndex];
     func_8009F440(sp24, arg1, arg2, arg3, arg4, player_getSpeedModifier(sp24) * 1000.0f);
 }
 
-void func_800F4EC8(s32 arg0, s32 arg1, s32 arg2, volatile s32 arg3, f32 arg4) {
+void func_800F4EC8(s32 charIndex, f32 arg1[3], f32 arg2, f32 arg3, f32 arg4) {
     PlayerState* sp24;
 
-    sp24 = D_80135490.unk0[arg0];
+    sp24 = D_80135490.unk0[charIndex];
     func_8009F860(sp24, arg1, arg2, arg3, arg4, player_getSpeedModifier(sp24) * 1000.0f);
 }
 
-s32 func_800F4F34(s32 arg0, f32* arg1, f32 arg2, f32 arg3) {
+s32 func_800F4F34(s32 charIndex, f32* arg1, f32 arg2, f32 arg3) {
     PlayerState* sp24;
 
-    sp24 = D_80135490.unk0[arg0];
+    sp24 = D_80135490.unk0[charIndex];
     return func_8009FA20(sp24, arg1, arg2, arg3, player_getSpeedModifier(sp24) * 1000.0f);
 }
 
-void func_800F4F98(s32 arg0)
+void func_800F4F98(s32 charIndex)
 {
-    _baattach_entrypoint_5(D_80135490.unk0[arg0]);
+    _baattach_entrypoint_5(D_80135490.unk0[charIndex]);
 }
 
 void func_800F4FC4(void) {
@@ -467,15 +467,15 @@ u32 func_800F5754(s32 charIdx) {
     return 0;
 }
 
-void func_800F5794(s32 charIdx, s32 arg1, s32 arg2)
+f32 func_800F5794(s32 charIdx, f32 arg1[3], s32 arg2)
 {
-    func_800F3B3C(D_80135490.unk0[charIdx], arg1, arg2);
+    return func_800F3B3C(D_80135490.unk0[charIdx], arg1, arg2);
 }
 
-void func_800F57C0(s32 charIdx) {
+s32 func_800F57C0(s32 charIdx) {
     s32 sp18[2];
 
-    func_8008E9B8(D_80135490.unk0[charIdx], sp18);
+    return func_8008E9B8(D_80135490.unk0[charIdx], sp18);
 }
 
 void func_800F57F0(s32 charIdx, f32* arg1)
@@ -1759,7 +1759,7 @@ void func_800F84FC(void) {
             if (func_800F58F8(j) == 0) {
                 continue;
             }
-            func_800F4EC8(j, (s32) buf1, *(s32*) &out1, *(s32*) &out2, out3);
+            func_800F4EC8(j, buf1, out1, out2, out3);
         }
     }
 
@@ -1801,17 +1801,13 @@ void func_800F86C4(s32 arg0, TransformationId arg1) {
 }
 
 void func_800F86D8(void) {
-    PlayerState* temp;
-    PlayerState** ptr;
-    PlayerState** end;
+	s32 i;
 
-    ptr = D_80135490.unk0; end = (PlayerState**) &D_801354B0;
-    do {
-        if (*ptr != NULL) {
-            *ptr = (temp = player_defrag(*ptr));
-        }
-        ptr++;
-    } while (ptr != end);
+	for (i = 0; i < 8; i++) {
+		if (D_80135490.unk0[i] != NULL) {
+			D_80135490.unk0[i] = player_defrag(D_80135490.unk0[i]);
+		}
+	}
 }
 
 s32 func_800F8730(s32 arg0, s32 arg1) {

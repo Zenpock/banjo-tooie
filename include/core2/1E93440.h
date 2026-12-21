@@ -4,7 +4,7 @@
 #include "common.h"
 #include "core2/1E8DFA0.h"
 #include "core2/1EC8070.h"
-#include "ba/assets.h"
+#include "assets.h"
 
 typedef struct {
     u8 pad0[0x2];

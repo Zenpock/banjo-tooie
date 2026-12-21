@@ -153,7 +153,7 @@ void func_8008FE3C(s32 arg0)
     func_800F57F0(character_getActiveIndex(),arg0);
 }
 
-void activePlayer_getCoords(f32* arg0)
+void activePlayer_getCoords(f32 arg0[3])
 {
     character_getCoords(character_getActiveIndex(),arg0);
 }
@@ -183,9 +183,9 @@ void activePlayer_getRotation(f32* arg0)
     character_getRotation(character_getActiveIndex(),arg0);
 }
 
-void func_8008FF6C()
+s32 func_8008FF6C()
 {
-    func_800F5C94(character_getActiveIndex());
+    return func_800F5C94(character_getActiveIndex());
 }
 
 s32 func_8008FF94()
@@ -232,12 +232,12 @@ s32 activePlayer_getInventByProp(PropId arg0)
 
 s32 func_80090128()
 {
-    func_800F6438(character_getActiveIndex());
+    return func_800F6438(character_getActiveIndex());
 }
 
-void func_80090150()
+s32 func_80090150()
 {
-    func_800F6478(character_getActiveIndex());
+    return func_800F6478(character_getActiveIndex());
 }
 
 s32 activePlayer_includedInTransformMask(s32 arg0)

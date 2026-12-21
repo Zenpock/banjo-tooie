@@ -8,8 +8,9 @@
 #include "core2/1ECB9F0.h"
 
 f32 func_800F1828(f32*, f32*);
-void func_800F18FC(f32*, f32*, f32*);
+void func_800F18FC(f32[3], f32[3], f32[2]);
 void func_800F1A88(f32*, f32*);
+void func_800F1AFC(f32[3], f32[3]);
 s32 func_800F1B78(f32*, f32*, f32, f32);
 f32 func_800F1C98(f32[3], f32[3]);
 f32 func_800F1CF0(f32*, f32*);

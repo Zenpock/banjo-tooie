@@ -60,7 +60,16 @@ void func_80101FDC(Actor* arg0, u32 arg1)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDB4D0/func_80102204.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDB4D0/func_801022E4.s")
+AssetId func_801022E4(Actor* actor)
+{
+	AnimCtrl* temp_v0;
+
+	temp_v0 = func_80104248(actor);
+	if (temp_v0 != NULL) {
+		return anctrl_getIndex(temp_v0);
+	}
+	return 0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDB4D0/func_80102320.s")
 
