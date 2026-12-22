@@ -2,14 +2,17 @@
 
 extern FreeList* D_80136E70;
 
-void func_80104170(void)
+void animCtrlList_new(void)
 {
 	D_80136E70 = freelist_new(func_8008B4F4(), 0x20);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_801041A0.s")
+void animCtrlList_free(void) {
+	freelist_free(D_80136E70);
+	D_80136E70 = NULL;
+}
 
-void func_801041C8()
+void animCtrlList_defrag()
 {
     if(D_80136E70)
     {
@@ -17,15 +20,45 @@ void func_801041C8()
     }
 }
 
+AnimCtrl* animCtrlList_getAtIndex(s16 arg0)
+{
+	return arg0 ? freelist_at(D_80136E70, arg0) : NULL;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_80104200.s")
+AnimCtrl* actor_getAnimCtrl(Actor* arg0)
+{
+	return animCtrlList_getAtIndex(arg0->unk8C);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_80104248.s")
+AnimCtrl* func_80104268(s16* arg0)
+{
+	s32 sp1C;
+	AnimCtrl* sp18;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_80104268.s")
+	sp1C = 0;
+	sp18 = freelist_next(&D_80136E70, &sp1C);
+	func_8008B518(sp18, 0);
+	*arg0 = (s16)sp1C;
+	return sp18;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_801042B8.s")
+void func_801042B8(Actor* arg0) {
+	func_80104268(&arg0->unk8C);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_801042D8.s")
+void animCtrlList_erase(s16* arg0)
+{
+	AnimCtrl* temp_v0;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EDDA60/func_80104328.s")
+	temp_v0 = animCtrlList_getAtIndex(*arg0);
+	if (temp_v0 != NULL)
+	{
+		func_8008B5E8(temp_v0);
+		freelist_erase(D_80136E70, (s32)*arg0);
+		*arg0 = 0;
+	}
+}
+
+void actor_eraseAnimCtrl(Actor* arg0) {
+	animCtrlList_erase(&arg0->unk8C);
+}

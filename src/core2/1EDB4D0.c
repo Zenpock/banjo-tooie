@@ -36,7 +36,7 @@ void func_80101FDC(Actor* arg0, u32 arg1)
     sp1C = func_80101F64();
     if (func_80101BE0(arg0, arg1) != 0)
     {
-        temp_v0 = func_80104248(arg0);
+        temp_v0 = actor_getAnimCtrl(arg0);
         if ((temp_v0 != NULL) && (sp1C != 0))
         {
             anctrl_start(temp_v0);
@@ -64,7 +64,7 @@ AssetId func_801022E4(Actor* actor)
 {
 	AnimCtrl* temp_v0;
 
-	temp_v0 = func_80104248(actor);
+	temp_v0 = actor_getAnimCtrl(actor);
 	if (temp_v0 != NULL) {
 		return anctrl_getIndex(temp_v0);
 	}
@@ -93,14 +93,14 @@ void func_80102424(Actor* arg0, s32 arg1)
     s32 sp18;
 
     sp24 = func_80102394(arg0);
-    sp20 = func_80104248(arg0);
+    sp20 = actor_getAnimCtrl(arg0);
     if ((sp20 != NULL) && (sp24 != NULL))
     {
         s32 test = sp24[arg1].unk0[3] & 0x200;
         anctrl_setSmoothTransition(sp20, test ? 0 : 1);
     }
     func_80101FDC(arg0, arg1);
-    sp20 = func_80104248(arg0);
+    sp20 = actor_getAnimCtrl(arg0);
     if (sp20 != NULL)
     {
         sp18 = sp24[arg1].unk0[3];

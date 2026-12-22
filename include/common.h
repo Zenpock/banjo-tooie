@@ -194,7 +194,7 @@ typedef struct Actor {
     /* 0x86 */ s16 pad86;
 	/* 0x88 */ s16 unk88;
 	/* 0x88 */ s16 unk8A;
-    /* 0x8C */ s16 unk8C;
+    /* 0x8C */ s16 unk8C;//Anim Ctrl Index
 	/* 0x8E */ s16 unk8E;
     /* 0x90 */ s16 unk90;
     /* 0x92 */ s16 unk92;

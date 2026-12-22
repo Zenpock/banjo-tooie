@@ -59,7 +59,7 @@ void func_80800058_chpoolkids(Actor* arg0)
     s32 pad;
     f32 temp_f0;
 
-    if (func_80104248(arg0) != NULL)
+    if (actor_getAnimCtrl(arg0) != NULL)
     {
         if (func_801022E4(arg0) == 0x2B9)
         {

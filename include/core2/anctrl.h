@@ -5,11 +5,31 @@
 
 #include "assets.h"
 
+
+typedef struct AnimCtrl_2_s 
+{
+	void (*unk0)(s32, s32);
+	s32 unk4;
+	u8 unk8;
+	s8 unk9;
+	s16 unkA[2];
+	s16 unkE;
+	f32 unk10;
+	f32 unk14;
+	s16 unk18;
+	u8 unk1A;
+	u8 unk1B;
+	u8 unk1C;
+	u8 unk1D;
+	u8 unk1E;
+	u8 unk1F;
+}AnimCtrl_2;
+
 typedef struct anctrl_s {
 	f32 unk0;
 	f32 unk4;
 	f32 unk8;
-	f32 unkC;
+	f32 duration;
 	f32 unk10;
 	f32 unk14;
 	u16 unk18;
@@ -27,7 +47,7 @@ typedef struct anctrl_s {
 		};
 		s8 unk1B;
 	};
-	s32* unk1C;
+	AnimCtrl_2 unk1C;
 } AnimCtrl;
 
 void anctrl_setIndex(AnimCtrl *, AssetId);
@@ -36,7 +56,7 @@ void anctrl_setSmoothTransition(AnimCtrl *, s32);
 void anctrl_setDuration(AnimCtrl *, f32);
 void anctrl_setSubrange(AnimCtrl *, f32, f32);
 void anctrl_setPlaybackType(AnimCtrl *, s32);
-s32 func_8008AEDC(AnimCtrl*);
+AnimCtrl_2* func_8008AEDC(AnimCtrl*);
 void func_8008B10C(AnimCtrl *, f32);
 int anctrl_isAt(AnimCtrl *, f32);
 void anctrl_setStart(AnimCtrl *, f32);
@@ -54,9 +74,12 @@ AnimCtrl *func_8008AD80(s32);
 //Update Anim
 void func_8008ADE4(AnimCtrl*);
 AnimCtrl *func_8008AEB4(AnimCtrl *);
+void func_8008AEE4(AnimCtrl*, s32);
+void func_8008AF04(AnimCtrl*, s32);
 void func_8008B1C8(AnimCtrl *, f32);
 void func_8008B188(AnimCtrl *, s32);
 s32 func_8008B28C(AnimCtrl *);
+f32 anctrl_getDuration(AnimCtrl*);
 void func_8008B2E8(AnimCtrl *, s32);
 void func_8008B304(AnimCtrl*);
 void func_8008B4A8(AnimCtrl*, s32);

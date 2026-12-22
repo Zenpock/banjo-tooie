@@ -106,7 +106,7 @@ void func_80800160_chmolehill(Actor* arg0)
         case 7:
             break;
     }
-    if ((arg0->unk8C != 0) && (anctrl_getPlaybackType(func_80104248(arg0)) != 3))
+    if ((arg0->unk8C != 0) && (anctrl_getPlaybackType(actor_getAnimCtrl(arg0)) != 3))
     {
         switch (func_801022E4(arg0))
         {

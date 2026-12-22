@@ -40,6 +40,6 @@ typedef struct Vec3s32 {
     s32 x, y, z;
 } Vec3s32;
 void func_801026CC(Actor*, Vec3s32, f32);
-AnimCtrl* func_80104248(Actor*);
+AnimCtrl* actor_getAnimCtrl(Actor*);
 
 #endif

@@ -8,7 +8,7 @@ void func_800FF390(void)
 	//Create New Actor Vector
 	actorList_new();
 	//Create new freelist (func_8008B4F4(), 0x20)
-	func_80104170();
+	animCtrlList_new();
 	//Create new freelist (0x2C,8)
 	func_80104350();
 	//Create new freelist (0x48,8)
@@ -65,7 +65,7 @@ void func_800FF4A4(Actor* arg0)
 		func_80105634(arg0);
 	}
 	temp_s0->unk24_22 = 0;
-	func_80104328(arg0);
+	actor_eraseAnimCtrl(arg0);
 	_subaddieaudioloop_entrypoint_2(arg0);
 	func_80104504(arg0);
 	func_80106EE0(arg0);
@@ -136,7 +136,7 @@ void func_800FF62C(void)
 			if ((actor->unk8C != 0) && (actor->unk74_27))
 			{
 				//Animate Actors
-				func_8008ADE4(func_80104248(actor));
+				func_8008ADE4(actor_getAnimCtrl(actor));
 			}
 			if (actor->unk90 != 0)
 			{

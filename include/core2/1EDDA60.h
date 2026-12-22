@@ -3,9 +3,13 @@
 
 #include "common.h"
 #include "freelist.h"
+#include "core2/anctrl.h"
 
-void func_80104170();
-void func_801041C8();
-void func_80104328(Actor*);
+
+void animCtrlList_new();
+void animCtrlList_defrag();
+AnimCtrl* animCtrlList_getAtIndex(s16);
+AnimCtrl* actor_getAnimCtrl(Actor*);
+void actor_eraseAnimCtrl(Actor*);
 
 #endif

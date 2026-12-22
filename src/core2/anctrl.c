@@ -20,7 +20,7 @@ f32 func_8008A990(AnimCtrl* arg0)
 
 void func_8008AA0C(AnimCtrl* arg0)
 {
-	s32 sp1C;
+	AnimCtrl_2* sp1C;
 	f32 temp_f0;
 
 	if (arg0->unk1B_6)
@@ -42,14 +42,14 @@ void func_8008AA0C(AnimCtrl* arg0)
 
 void func_8008AAC0(AnimCtrl* arg0)
 {
-	s32 sp2C;
+	AnimCtrl_2* sp2C;
 	f32 var_f2;
 	f32 var_f0;
 
 	sp2C = func_8008AEDC(arg0);
 	func_8008AA0C(arg0);
 	arg0->unk0 = func_8008C0C8(sp2C);
-	var_f2 = func_8008A990(arg0) / func_8008B2AC(arg0);
+	var_f2 = func_8008A990(arg0) / anctrl_getDuration(arg0);
 	if (!arg0->unk1B_7)
 	{
 		var_f2 = -var_f2;
@@ -64,7 +64,7 @@ void func_8008AAC0(AnimCtrl* arg0)
 }
 void func_8008AB84(AnimCtrl* arg0)
 {
-	s32 sp34;
+	AnimCtrl_2* sp34;
 	f32 temp_f0;
 	f32 temp_f12;
 	f32 var_f14;
@@ -75,7 +75,7 @@ void func_8008AB84(AnimCtrl* arg0)
 	func_8008AA0C(arg0);
 	arg0->unk0 = func_8008C0C8(sp34);
 	sp20 = func_8008A990(arg0);
-	var_f2 = sp20 / func_8008B2AC(arg0);
+	var_f2 = sp20 / anctrl_getDuration(arg0);
 	if (!arg0->unk1B_7) {
 		var_f2 = -var_f2;
 	}
@@ -89,7 +89,7 @@ void func_8008AB84(AnimCtrl* arg0)
 }
 
 void func_8008AC4C(AnimCtrl* arg0) {
-	s32 sp2C;
+	AnimCtrl_2* sp2C;
 	f32 sp28;
 	f32 var_f2;
 	f32 sp20;
@@ -98,7 +98,7 @@ void func_8008AC4C(AnimCtrl* arg0) {
 	func_8008AA0C(arg0);
 	arg0->unk0 = func_8008C0C8(sp2C);
 	sp20 = func_8008A990(arg0);
-	var_f2 = sp20 / func_8008B2AC(arg0);
+	var_f2 = sp20 / anctrl_getDuration(arg0);
 	if (!arg0->unk1B_7) {
 		var_f2 = -var_f2;
 	}
@@ -173,19 +173,19 @@ void anctrl_setIndex(AnimCtrl* arg0, AssetId arg1)
 	arg0->unk18 = arg1;
 }
 
-s32 func_8008AEDC(AnimCtrl* arg0)
+AnimCtrl_2* func_8008AEDC(AnimCtrl* arg0)
 {
 	return &arg0->unk1C;
 }
 
-void func_8008AEE4(AnimCtrl* arg0) 
+void func_8008AEE4(AnimCtrl* arg0,s32 arg1) 
 {
-	func_8008C1D4(&arg0->unk1C);
+	func_8008C1D4(&arg0->unk1C,arg1);
 }
 
-void func_8008AF04(AnimCtrl* arg0)
+void func_8008AF04(AnimCtrl* arg0,s32 arg1)
 {
-	func_8008C1DC(&arg0->unk1C);
+	func_8008C1DC(&arg0->unk1C, arg1);
 }
 
 void anctrl_reset(AnimCtrl* arg0)
@@ -229,13 +229,13 @@ void anctrl_start(AnimCtrl* arg0)
 	if ((arg0->unk1B_6) && (func_8008C0C0(&arg0->unk1C) != 0))
 	{
 		func_8008C0AC(&arg0->unk1C);
-		func_8008C1B8(&arg0->unk1C, arg0->unk18);
+		func_8008C1B8(&arg0->unk1C, (s16)arg0->unk18);
 		func_8008AFCC(arg0);
 		func_8008C1E4(&arg0->unk1C, 0);
 		return;
 	}
 	func_8008C270(&arg0->unk1C);
-	func_8008C1B8(&arg0->unk1C, arg0->unk18);
+	func_8008C1B8(&arg0->unk1C, (s16)arg0->unk18);
 	func_8008AFCC(arg0);
 	func_8008C1E4(&arg0->unk1C, 1.0f);
 }
@@ -244,7 +244,21 @@ void func_8008B10C(AnimCtrl* arg0, f32 arg1) {
 	func_8008C1C0(&arg0->unk1C, arg1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/anctrl/anctrl_setPlaybackType.s")
+void anctrl_setPlaybackType(AnimCtrl* arg0, s32 arg1)
+{
+	arg0->unk1A = arg1 & 0xFF;
+	switch (arg1)
+	{
+		case 1:
+		case 3:
+			arg0->unk1B_2 = 0;
+			break;
+		case 2:
+		case 4:
+			arg0->unk1B_2 = 1;
+			break;
+	}
+}
 
 void func_8008B188(AnimCtrl* arg0, s32 arg1) {
 	arg0->unk1B_7 = arg1;
@@ -255,7 +269,7 @@ void anctrl_setSmoothTransition(AnimCtrl* arg0, s32 arg1) {
 }
 
 void anctrl_setDuration(AnimCtrl* arg0, f32 arg1) {
-	arg0->unkC = arg1;
+	arg0->duration = arg1;
 }
 
 void func_8008B1C8(AnimCtrl* arg0, f32 arg1) {
@@ -299,8 +313,8 @@ u32 func_8008B29C(AnimCtrl* arg0) {
 	return arg0->unk1B_6;
 }
 
-f32 func_8008B2AC(AnimCtrl* arg0) {
-	return arg0->unkC;
+f32 anctrl_getDuration(AnimCtrl* arg0) {
+	return arg0->duration;
 }
 
 f32 anctrl_getAnimTimer(AnimCtrl* arg0) {
@@ -367,9 +381,11 @@ s32 func_8008B4D4(AnimCtrl* arg0) {
 	return func_8008C27C(&arg0->unk1C);
 }
 
-s32 func_8008B4F4(void) {
-	return &((AnimCtrl*)func_8008C0B8())->unk1C;
+s32 func_8008B4F4(void)
+{
+	return func_8008C0B8() + 0x1C;
 }
+
 void func_8008B518(AnimCtrl* arg0, s32 arg1)
 {
 	func_8008C124(&arg0->unk1C, 1);
