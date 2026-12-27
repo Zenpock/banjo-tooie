@@ -1,0 +1,37 @@
+#ifndef __CH_FPSGAME_H__
+#define __CH_FPSGAME_H__
+
+#include "common.h"
+#include "ba/deathmatch.h"
+#include "ba/invisible.h"
+#include "bs/firstp.h"
+#include "core1/1E29B60.h"
+#include "core2/1E6B900.h"
+#include "core2/1E76360.h"
+#include "core2/1E7AB30.h"
+#include "core2/1E7BFA0.h"
+#include "core2/1E7D460.h"
+#include "core2/1E91790.h"
+#include "core2/1EA1DA0.h"
+#include "core2/1EB2840.h"
+#include "core2/1EC3810.h"
+#include "core2/1EC4CC0.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECD170.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED4E30.h"
+#include "core2/1ED68A0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDFED0.h"
+#include "core2/1EE4020.h"
+#include "fx/dialog.h"
+#include "gc/cubesearch.h"
+#include "gc/frontend.h"
+#include "gc/statusDll.h"
+#include "su/baddiedialog.h"
+#include "su/deathmatch.h"
+
+
+#endif

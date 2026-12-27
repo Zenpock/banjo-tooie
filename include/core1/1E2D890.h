@@ -19,6 +19,7 @@ u8 controller_getError();
 void func_80016864();
 //Get Number of Frames button held for
 s32 func_80016B30(u8, s32);
+s32 func_80016BBC(s32, u16);
 void func_80016BDC(s32);
 
 #endif

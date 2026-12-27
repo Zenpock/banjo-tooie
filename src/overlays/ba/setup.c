@@ -258,7 +258,21 @@ s32 func_808006F0_basetup(s32 arg0)
     return _gccubesearch_entrypoint_14(_gemarkersDll_entrypoint_1(arg0), 0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ba/setup/func_8080071C_basetup.s")
+Prop* func_8080071C_basetup(s32 arg0)
+{
+    s32 var_a2;
+
+    var_a2 = 0x52;
+    if (func_800A9C98() != 0)
+    {
+        return 0;
+    }
+    if ((arg0 > 0) && (arg0 < 0x29))
+    {
+        var_a2 += arg0;
+    }
+    return _gccubesearch_entrypoint_14(var_a2, 0);
+}
 
 TransformationId func_80800778_basetup(s32 arg0)
 {

@@ -1575,10 +1575,10 @@ void character_startPoleClimb(u32 charIndex, f32* bottom, f32* top, f32 thicknes
     player_startPoleClimb(player, bottom, top, thickness, arg4, arg5);
 }
 
-void func_800F7F98(u32 arg0, s32 arg1) {
+void func_800F7F98(u32 charIndex, s32 arg1) {
     PlayerState* sp1C;
 
-    sp1C = D_80135490.unk0[arg0];
+    sp1C = D_80135490.unk0[charIndex];
     if (arg1 != 0) {
         bakey_func_80091C14(sp1C, 1);
         bastick_func_8009F18C(sp1C, 1);
@@ -1588,23 +1588,23 @@ void func_800F7F98(u32 arg0, s32 arg1) {
     }
 }
 
-int func_800F8004(s32 arg0) {
+int func_800F8004(s32 charIndex) {
     s32 sp24;
     PlayerState* temp_s0;
     s32 var_a1_2;
 
-    temp_s0 = D_80135490.unk0[arg0];
+    temp_s0 = D_80135490.unk0[charIndex];
     sp24 = bakey_getBitfield(temp_s0) != 0 || bakey_func_80091964(temp_s0) != 0;
     var_a1_2 = bastick_func_8009F1A4(temp_s0) != 0 ||  bastick_func_8009EEF8(temp_s0) != 0;
     return sp24 != 0 && var_a1_2 != 0;
 }
 
-int func_800F8088(s32 arg0) {
+int func_800F8088(s32 charIndex) {
     s32 sp24;
     s32 temp_v1;
     PlayerState* sp1C;
 
-    sp1C = D_80135490.unk0[arg0];
+    sp1C = D_80135490.unk0[charIndex];
     sp24 = bakey_getBitfield(sp1C);
     temp_v1 = bastick_func_8009F1A4(sp1C);
     return sp24 != 0 && temp_v1 != 0;
@@ -1614,11 +1614,11 @@ void func_800F80D8(u32 arg0) {
 	D_801354DC = arg0;
 }
 
-void func_800F80E4(s32 arg0, u32 arg1) {
+void func_800F80E4(s32 charIndex, u32 arg1) {
     PlayerState* sp1C;
     s32 var_a2;
 
-    sp1C = D_80135490.unk0[arg0];
+    sp1C = D_80135490.unk0[charIndex];
     if (arg1 != 0) {
         var_a2 = 0;
     } else {
@@ -1632,43 +1632,43 @@ void func_800F8128(s32 arg0)
     func_800F80D8(arg0);
     func_800A91A8(arg0);
 }
-void func_800F8150(s32 arg0, s32 arg1)
+void func_800F8150(s32 charIndex, s32 arg1)
 {
-    func_80093370(D_80135490.unk0[arg0], arg1);
+    func_80093370(D_80135490.unk0[charIndex], arg1);
 }
 
-void func_800F817C(s32 arg0, s32 arg1)
+void func_800F817C(s32 charIndex, s32 arg1)
 {
-    func_8009337C(D_80135490.unk0[arg0], arg1);
+    func_8009337C(D_80135490.unk0[argcharIndex0], arg1);
 }
 
-void func_800F81A8(s32 arg0)
+void func_800F81A8(s32 charIndex)
 {
-    player_setCurrentHealth(D_80135490.unk0[arg0]);
+    player_setCurrentHealth(D_80135490.unk0[charIndex]);
 }
 
-void func_800F81D4(s32 arg0)
+void func_800F81D4(s32 charIndex)
 {
-    _bafpctrl_entrypoint_12(D_80135490.unk0[arg0]);
+    _bafpctrl_entrypoint_12(D_80135490.unk0[charIndex]);
 }
 
-void func_800F8200(s32 arg0,s32 arg1)
+void func_800F8200(s32 charIndex,s32 arg1)
 {
-    func_800F4524(D_80135490.unk0[arg0],arg1);
+    func_800F4524(D_80135490.unk0[charIndex],arg1);
 }
 
-void func_800F822C(s32 arg0, f32 arg1, f32 arg2) {
-    _bahold_entrypoint_7(D_80135490.unk0[arg0], arg1, arg2);
+void func_800F822C(s32 charIndex, f32 arg1, f32 arg2) {
+    _bahold_entrypoint_7(D_80135490.unk0[charIndex], arg1, arg2);
 }
 
-void func_800F8268(s32 arg0,s32 a1, s32 a2)
+void func_800F8268(s32 charIndex,s32 a1, s32 a2)
 {
-    func_800A38F0(D_80135490.unk0[arg0],a1,a2);
+    func_800A38F0(D_80135490.unk0[charIndex],a1,a2);
 }
 
-void func_800F8294(s32 arg0,f32* a1)
+void func_800F8294(s32 charIndex,f32* a1)
 {
-    func_800F452C(D_80135490.unk0[arg0],a1);
+    func_800F452C(D_80135490.unk0[charIndex],a1);
 }
 void func_800F82C0(s32 arg0) {
 	D_80135490.unk20[arg0] = 1;
