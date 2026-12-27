@@ -82,10 +82,26 @@ BanjoStateId func_80800248_bswalk(PlayerState* self, BanjoStateId arg1)
     {
         if (baphysics_get_target_horizontal_velocity(self) > 225.0f)
         {
-            arg1 = func_800A04F4(self, arg1);
+            if (player_isSplitUp(self) != 0)
+            {
+                if (player_canPackWhack(self) != 0)
+                {
+                    arg1 = BS_STATE_E4_PACK_WHACK;
+                }
+            }
+            else if (player_canRoll(self) != 0)
+            {
+                arg1 = BS_STATE_31_ROLL;
+            }
+            else
+            {
+                //Just use standing moves if we can't use the moving attacks
+                goto standingMoves;
+            }
         }
         else
         {
+            standingMoves:
             //RANDOMIZER CHANGE TRY AND BASH IF WE ARE BK and DONT HAVE PECK
             if (player_isSplitUp(self) || player_canPeck(self))
             {

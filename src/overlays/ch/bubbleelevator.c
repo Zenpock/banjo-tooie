@@ -35,7 +35,7 @@ void func_80800000_chbubbleelevator(Actor* arg0)
         arg0->unk79_4 = 1;
     }
     //If world 7 is unlocked
-    if (_sujiggy_entrypoint_20(7) != 0 || (flag_getValue(FLAG_3D8_WARP_CK_UNUSED_3) == 1 && func_800D035C(1)>= _world_getJiggyRequirement(7)))
+    if (_sujiggy_entrypoint_20(7) != 0 || (flag_getValue(FLAG_3D8_AUTO_OPEN_WORLD) == 1 && func_800D035C(1)>= _world_getJiggyRequirement(7)))
     {
         flag_setValueTrue(FLAG_399_PROGRESS_OPENED_WORLD_CCL);
     }
@@ -234,7 +234,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
         func_800C3F48(0x665F44B1);
         func_800FC6B0(0x4A);
         //Set Bubbled Flag True
-        flag_setValueTrue(FLAG2_6CA_USING_BUBBLEELEVATOR);
+        //flag_setValueTrue(FLAG2_6CA_USING_BUBBLEELEVATOR);
         arg0->unk58 = 0.0f;
         func_808008A8_chbubbleelevator(arg0);
         //Set Bubbled Animation State

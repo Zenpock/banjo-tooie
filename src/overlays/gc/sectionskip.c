@@ -242,23 +242,20 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             }
             break;
         case 12:
-            if (func_800DA9E4(FLAG_409_RANDOMISER_CCL_SKULL_SET, 1) == 0)
-            {
-                flag_setValue(FLAG_40A_RANDOMISER_CCL_SKULL_1, rand_percentChance(0.5f) != 0 ? 0 : 1);
-            }
+       
             switch (map_getCurrent())
             {
             case MAP_136_CCL_CLOUD_CUCKOOLAND:
                 switch (mapToEnter)
                 {
                 case MAP_13E_CCL_MUMBO:
-                    if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
+                    //if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
                     {
                         mapToEnter = MAP_13F_CCL_MINGY_JONGO;
                     }
                     break;
                 case MAP_13F_CCL_MINGY_JONGO:
-                    if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
+                    //if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
                     {
                         mapToEnter = MAP_13E_CCL_MUMBO;
                     }
@@ -268,13 +265,13 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
                 }
                 break;
             case MAP_13E_CCL_MUMBO:
-                if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
+                //if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
                 {
                     mapEntranceToUse = 9;
                 }
                 break;
             case MAP_13F_CCL_MINGY_JONGO:
-                if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
+                //if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
                 {
                     mapEntranceToUse = 0x16;
                 }

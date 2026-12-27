@@ -8,7 +8,7 @@ s32 chlavaentrydoor_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     Actor* temp_v0;
     
-    if (flag_getValue(FLAG_398_PROGRESS_OPENED_WORLD_HFP) == 0 && (flag_getValue(FLAG_3D8_WARP_CK_UNUSED_3) == 1 && func_800D035C(1) >= _world_getJiggyRequirement(6)))
+    if (flag_getValue(FLAG_398_PROGRESS_OPENED_WORLD_HFP) == 0 && (flag_getValue(FLAG_3D8_AUTO_OPEN_WORLD) == 1 && func_800D035C(1) >= _world_getJiggyRequirement(6)))
     {
         flag_setValueTrue(FLAG_398_PROGRESS_OPENED_WORLD_HFP);
         actor_mark_delete(arg0);

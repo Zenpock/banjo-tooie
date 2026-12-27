@@ -71,6 +71,7 @@ typedef enum bs_state_e {
     BS_STATE_2E_SWIM_PADDLE = 0x2E,
     BS_STATE_2F_FALL = 0x2F,
 	BS_STATE_30_DIVE = 0x30,
+    BS_STATE_31_ROLL = 0x31,
     BS_STATE_3D_FALL_TUMBLING = 0x3D,
     BS_STATE_41_FALL_DEATH = 0x41,
     BS_STATE_48 = 0x48,
